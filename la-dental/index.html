@@ -75,9 +75,57 @@ footer{padding:40px 0 90px;font-size:13px;color:var(--g);border-top:1px solid #d
  .barra a{text-align:center;padding:14px;border-radius:99px;font-weight:600;text-decoration:none;background:#fff;color:var(--v);box-shadow:0 8px 24px rgba(0,0,0,.2)}.barra a+a{background:var(--t)}
  .muestra{bottom:auto;top:70px;left:20px;font-size:10px}
 }
+
+/* ===== Intro de cine (scroll) ===== */
+.cine{position:relative;height:420vh;background:#020f0e;padding:0!important}
+.cine .esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#020f0e}
+.cine .capa{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.cine .capa img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
+.cine .capa:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(2,15,14,.75) 100%),linear-gradient(0deg,rgba(2,15,14,.85),transparent 40%)}
+.cine .grano{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grano 1s steps(4) infinite}
+@keyframes grano{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
+.cine .luz{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(99,199,189,.16) 50%,transparent 65%);transform:translateX(var(--lx,-60%));mix-blend-mode:screen}
+.cine .txt{position:absolute;left:0;right:0;bottom:14vh;padding:0 6vw;color:#fff;pointer-events:none}
+.cine .txt .l{display:block;overflow:hidden;padding-bottom:.08em}
+.cine .txt .l>span{display:inline-block;transform:translateY(110%);will-change:transform}
+.cine .txt h2{font-size:clamp(46px,8.4vw,150px);line-height:.95}
+.cine .txt .etq{color:var(--t);margin-bottom:18px;opacity:0}
+.cine .marca{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;pointer-events:none}
+.cine .marca b{font:400 clamp(64px,13vw,220px)/1 "Kaushan Script";letter-spacing:-.01em;text-shadow:0 20px 80px rgba(0,0,0,.5)}
+.cine .marca span{text-shadow:0 2px 14px rgba(0,0,0,.9);font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--t);margin-top:18px}
+.cine .baja{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;display:flex;flex-direction:column;align-items:center;gap:10px}
+.cine .baja i{width:1px;height:46px;background:linear-gradient(var(--t),transparent);animation:baja 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes baja{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.cine .pts{position:absolute;right:3vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+.cine .pts span{display:flex;align-items:center;gap:10px;justify-content:flex-end;color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.35;transition:opacity .4s}
+.cine .pts span:after{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--t);transition:background .4s}
+.cine .pts span.on{opacity:1}.cine .pts span.on:after{background:var(--t)}
+.cine .cnt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0;pointer-events:none}
+.cine .cnt b{font:300 clamp(110px,20vw,320px)/.9 Fraunces;letter-spacing:-.04em}
+.cine .cnt b em{font-style:normal}
+.cine .cnt p{font:300 italic clamp(24px,3vw,44px) Fraunces;margin-top:10px}.cine .cnt small{display:block;color:#d8a93b;letter-spacing:6px;margin-top:16px;font-size:18px}
+.cine .velo{position:absolute;inset:0;background:var(--v);opacity:0;pointer-events:none}
+@media(max-width:900px){.cine .pts{display:none}.cine .txt{bottom:20vh}.cine .capa img{object-position:50% 50%}.cine .capa[data-i="0"] img{object-position:66% 50%}.cine .capa[data-i="2"] img{object-position:50% 40%}}
+@media(prefers-reduced-motion:reduce){.cine{height:auto}.cine .esc{position:relative}.cine .capa:first-child{opacity:1}.cine .grano{animation:none}}
 </style></head><body>
 <div class="muestra">Muestra, no es la web oficial · Propuesta de Vitrina Studio para La Dental</div>
 <nav id="nav"><div class="m">La Dental</div><ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#resenas">Reseñas</a></li><li><a href="seguimiento.html">Mi tratamiento</a></li><li><a href="#donde">Visítanos</a></li></ul><a class="btn" href="#cita">Agendar valoración</a></nav>
+
+<section class="cine" id="cine" aria-label="Presentación">
+ <div class="esc">
+  <div class="capa" data-i="0"><img src="img/cine-diente.jpg" alt=""></div>
+  <div class="capa" data-i="1"><img src="img/cine-alineador.jpg" alt=""></div>
+  <div class="capa" data-i="2"><img src="img/cine-implante.jpg" alt=""></div>
+  <div class="luz"></div><div class="grano"></div>
+  <div class="marca" data-t="0"><b>La Dental</b><span>Centro odontológico · Entre Ríos, Samborondón</span></div>
+  <div class="txt" data-t="1"><div class="etq">01 · Ortodoncia</div><h2><span class="l"><span>Alineadores</span></span><span class="l"><span><em>que casi no se ven.</em></span></span></h2></div>
+  <div class="txt" data-t="2"><div class="etq">02 · Implantes</div><h2><span class="l"><span>Tu plan, explicado</span></span><span class="l"><span><em>antes de empezar.</em></span></span></h2></div>
+  <div class="cnt" data-t="3"><b><em id="cnum">0</em></b><small>★★★★★</small><p>reseñas en Google. Nota 5,0.</p></div>
+  <div class="velo"></div>
+  <div class="pts"><span data-p="0">La Dental</span><span data-p="1">Ortodoncia</span><span data-p="2">Implantes</span><span data-p="3">Reseñas</span></div>
+  <div class="baja"><span>Desliza</span><i></i></div>
+ </div>
+</section>
 
 <header class="hero">
   <div class="izq">
@@ -148,7 +196,7 @@ footer{padding:40px 0 90px;font-size:13px;color:var(--g);border-top:1px solid #d
 <div class="barra"><a href="tel:+593963694728">Llamar</a><a href="#cita">Agendar valoración</a></div>
 <script>
 const h=document.querySelector('.hero'),nav=document.getElementById('nav');
-function sc(){const p=Math.min(1,scrollY/(innerHeight*.8));h.style.setProperty('--p',p);nav.classList.toggle('fija',scrollY>innerHeight*.6)}
+function sc(){const p=Math.min(1,Math.max(0,(scrollY-h.offsetTop)/(innerHeight*.8)));h.style.setProperty('--p',p);nav.classList.toggle('fija',scrollY>h.offsetTop-80)}
 addEventListener('scroll',sc,{passive:true});sc();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.tc,.r,.t3d,.equipo>*,.cab,.fin,.donde>div').forEach(el=>{el.classList.add('rv');io.observe(el)});
@@ -160,5 +208,30 @@ document.getElementById('form').onsubmit=e=>{e.preventDefault();const n=document
 const f=dia.value?new Date(dia.value+'T12:00').toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'}):'';
 const msg=`Hola, soy ${n}. Quisiera agendar una valoración de ${t} el ${f} a las ${hora.value}. ¿Tienen disponibilidad?`;
 open('https://wa.me/593963694728?text='+encodeURIComponent(msg),'_blank')};
+
+// ===== Intro de cine =====
+(()=>{const c=document.getElementById('cine');if(!c)return;
+const capas=[...c.querySelectorAll('.capa')],marca=c.querySelector('.marca'),txts=[...c.querySelectorAll('.txt')],cnt=c.querySelector('.cnt'),velo=c.querySelector('.velo'),baja=c.querySelector('.baja'),luz=c.querySelector('.luz'),pts=[...c.querySelectorAll('.pts span')],num=document.getElementById('cnum');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,win=(x,a,b,f)=>cl((x-a)/f)*cl((b-x)/f);
+let obj=0,cur=0,mx=0,my=0,cmx=0,cmy=0;
+function med(){const r=c.getBoundingClientRect(),tot=c.offsetHeight-innerHeight;obj=cl(-r.top/tot)}
+addEventListener('scroll',med,{passive:true});addEventListener('resize',med);med();
+addEventListener('pointermove',ev=>{mx=ev.clientX/innerWidth-.5;my=ev.clientY/innerHeight-.5},{passive:true});
+function pinta(){cur+= (obj-cur)*(red?1:.09);cmx+=(mx-cmx)*.05;cmy+=(my-cmy)*.05;const p=cur*4; // 0..4
+ capas.forEach((el,i)=>{const lp=p-i; // local
+  const vis=i===0?cl(1-(p-0.85)/.5):i===2?cl((p-i+.35)/.5)*cl((3.35-p)/.5):cl((p-i+.35)/.5)*cl((i+1.35-p)/.5);
+  const s=1.04+cl((lp+.4)/1.8)*.32;el.style.opacity=vis;
+  el.style.transform=`translate3d(${cmx*-18}px,${cmy*-12+cl(lp+.4)*-20}px,0) scale(${s})`});
+ const m0=cl(1-p/.6);marca.style.opacity=m0;marca.style.transform=`translateY(${(1-m0)*-60}px) scale(${1+(1-m0)*.15})`;baja.style.opacity=.7*cl(1-p/.25);
+ txts.forEach((t,k)=>{const i=k+1,a=e(cl((p-i+.15)/.35)),b=e(cl((p-i-.55)/.3));const v=a*(1-b);
+  t.querySelectorAll('.l>span').forEach((sp,j)=>{const d=cl(a*1.25-j*.25);sp.style.transform=`translateY(${(1-e(d))*110 - b*110}%)`});
+  t.querySelector('.etq').style.opacity=v;t.style.opacity=a>0.001?(1-b):0});
+ const cv=e(cl((p-3.05)/.35));cnt.style.opacity=cv*cl((4.05-p)/.3);cnt.style.transform=`scale(${.9+cv*.1})`;num.textContent=Math.round(536*e(cl((p-3.05)/.5)));
+ velo.style.opacity=cl((p-3.7)/.3);
+ luz.style.setProperty('--lx',`${-60+((p*0.5)%1)*160}%`);
+ const st=Math.min(3,Math.floor(p+.4));pts.forEach((s,i)=>s.classList.toggle('on',i===st));
+ requestAnimationFrame(pinta)}
+pinta()})();
 </script>
 </body></html>
