@@ -1,0 +1,86 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RAFAG Fitness · Entrenamiento guiado + nutrición en Entre Ríos, Samborondón</title><meta name="description" content="Entrenamiento en grupos pequeños con coach y plan de nutrición, en Entre Ríos, Samborondón. Agenda tu primera sesión por WhatsApp."><meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.jpg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070c;--ink:#f2f3ff;--ac:#3d4bff;--ac2:#7d86ff;--soft:#11121d;--dark:#000;--card:#10111b;--mut:#a5a8c8;--line:#22243a}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--ink);font-family:'Archivo',sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:'Archivo',sans-serif;line-height:1.02;font-weight:900}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:.35s}nav .w{display:flex;align-items:center;justify-content:space-between;height:78px}
+nav.fija{background:rgba(7,7,12,.85);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.marca{display:flex;align-items:center;gap:12px;font-weight:700;color:#fff}nav.fija .marca{color:var(--ink)}.marca img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.links{display:flex;gap:28px;font-size:14px;font-weight:500;color:rgba(255,255,255,.85)}nav.fija .links{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:999px;font-weight:600;font-size:15px;background:var(--ac);color:#fff;border:0;cursor:pointer;transition:.25s}.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -8px var(--ac)}
+.btn.lin{background:transparent;border:1.5px solid rgba(255,255,255,.6)}
+.muestra{position:fixed;left:16px;bottom:16px;z-index:30;background:#111;color:#fff;font-size:11px;padding:7px 12px;border-radius:99px;opacity:.85}
+.hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;color:#fff;overflow:hidden}
+.hero .fondo{position:absolute;inset:0}.hero .fondo img{width:100%;height:100%;object-fit:cover;transform:scale(calc(1.08 - var(--p,0)*.08))}
+.hero .fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 55%,rgba(0,0,0,.15)),linear-gradient(0deg,rgba(0,0,0,.6),transparent 50%)}
+.hero .w{position:relative;width:100%;padding-bottom:90px;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end}
+.kick{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac2);margin-bottom:22px;font-weight:600}
+.hero h1{font-size:clamp(48px,7.4vw,104px)}.hero h1 em{color:var(--ac2)}
+.hero p{max-width:540px;font-size:18px;margin:24px 0 34px;color:rgba(255,255,255,.85)}.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.nota{justify-self:end;background:rgba(255,255,255,.1);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.2);border-radius:22px;padding:22px 26px;display:flex;gap:18px;align-items:center}
+.nota b{font-size:44px;font-family:'Archivo',sans-serif;line-height:1}.nota .st{color:#f5c04a;letter-spacing:2px}.nota small{display:block;opacity:.8;font-size:13px}
+.cinta{background:var(--dark);color:#fff}.cinta .w{display:grid;grid-template-columns:repeat(4,1fr)}.cinta div div{padding:26px 22px;border-left:1px solid rgba(255,255,255,.12)}
+.cinta b{display:block;color:var(--ac2);font-size:16px}.cinta span{font-size:13px;opacity:.75}
+section{padding:110px 0}.k{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ac);font-weight:700;margin-bottom:14px}
+h2{font-size:clamp(38px,5vw,64px)}h2 em{color:var(--ac);font-style:normal}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:54px}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:1px solid var(--line);transition:.35s}.card:hover{transform:translateY(-6px)}
+.card .ph{aspect-ratio:4/5;overflow:hidden}.card .ph img{width:100%;height:100%;object-fit:cover;transition:.6s}.card:hover img{transform:scale(1.06)}
+.card .tx{padding:20px 22px 24px}.card small{color:var(--ac);font-weight:700}.card h3{font-size:24px;margin:6px 0 8px}.card p{font-size:14px;color:var(--mut)}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}.paso{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.paso span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ac);color:#fff;font-weight:700;margin-bottom:18px}.paso h3{font-size:24px;margin-bottom:8px}.paso p{color:var(--mut);font-size:15px}
+.cita-q{background:var(--soft);border-radius:28px;padding:50px;margin-top:60px;display:grid;grid-template-columns:auto 1fr;gap:34px;align-items:center}
+.cita-q img{width:120px;height:120px;border-radius:50%;object-fit:cover}.cita-q p{font-family:'Archivo',sans-serif;font-size:clamp(24px,3vw,38px);line-height:1.15}.cita-q small{display:block;margin-top:12px;color:var(--mut)}
+.revs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}.rev{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.rev .st{color:#f5b800;letter-spacing:3px}.rev blockquote{font-size:17px;margin:14px 0 18px}.rev figcaption{font-size:13px;color:var(--mut)}
+#reserva{background:var(--dark);color:#fff}#reserva .w{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:center}#reserva h2 em{color:var(--ac2)}#reserva p{opacity:.8;margin-top:18px}
+form{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:26px;padding:30px}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.op{padding:15px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:transparent;color:#fff;font:600 15px 'Archivo',sans-serif;cursor:pointer;text-align:left}.op.on{background:var(--ac);border-color:var(--ac)}
+label{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin:14px 0 6px}
+input,select{width:100%;padding:14px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font:15px 'Archivo',sans-serif}select option{color:#000}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px}form .btn{width:100%;justify-content:center;margin-top:22px;padding:17px}
+.donde{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;border-top:1px solid var(--line);padding-top:40px;margin-top:30px}.donde small{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}.donde b{display:block;font-size:20px;margin-top:6px}.donde span{font-size:14px;color:var(--mut)}
+footer{padding:40px 0 100px;font-size:12px;color:var(--mut);border-top:1px solid var(--line)}
+.barra{display:none}
+.rv{opacity:0;transform:translateY(30px);transition:.8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.links{display:none}.hero .w{grid-template-columns:1fr;padding-bottom:110px}.nota{justify-self:start}.hero h1{font-size:50px}
+.cinta .w,.grid4{grid-template-columns:1fr 1fr}.pasos,.revs,#reserva .w,.donde{grid-template-columns:1fr}.cita-q{grid-template-columns:1fr;padding:32px}section{padding:80px 0}nav .btn{display:none}
+.barra{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;position:fixed;left:12px;right:12px;bottom:12px;z-index:25}.barra a{text-align:center;padding:16px;border-radius:99px;font-weight:700;background:#fff;color:#111;box-shadow:0 8px 30px rgba(0,0,0,.25)}.barra a+a{background:var(--ac);color:#fff}.muestra{bottom:80px}}
+.hero h1{text-transform:uppercase;letter-spacing:-.02em}.hero h1 em{font-style:normal;color:var(--ac);text-shadow:0 0 28px rgba(61,75,255,.7)}.card,.rev,.paso{border-color:#22243a!important}
+</style></head><body>
+<nav id="nav"><div class="w"><a class="marca" href="#"><img src="img/logo.jpg" alt="RAFAG Fitness">RAFAG Fitness</a>
+<div class="links"><a href="#clases">Clases</a><a href="#empezar">Cómo empiezo</a><a href="#resenas">Reseñas</a><a href="#donde">Ubicación</a></div>
+<a class="btn" href="#reserva">Agenda tu clase</a></div></nav>
+<div class="muestra">Muestra, no es la web oficial · Propuesta de Vitrina Studio</div>
+<header class="hero"><div class="fondo"><img src="img/guiado.jpg" alt="RAFAG Fitness"></div><div class="w"><div>
+<div class="kick">Entrenamiento + nutrición · Entre Ríos</div><h1>Prove them<br><em>wrong.</em></h1><p>Entrenas en grupos pequeños, con un coach que te enseña la técnica, y con un plan de nutrición hecho para ti. No tienes que llegar sabiendo entrenar.</p>
+<div class="cta"><a class="btn" href="#reserva">Agenda tu clase de prueba →</a><a class="btn lin" href="https://wa.me/593968645688">WhatsApp</a></div></div>
+<div class="nota"><b>5,0</b><div><div class="st">★★★★★</div><small>52 reseñas en Google</small></div></div></div></header>
+<div class="cinta"><div class="w"><div><b>Grupos pequeños</b><span>coach pendiente de tu técnica</span></div><div><b>Nutrición incluida</b><span>un plan que funciona también el fin de semana</span></div><div><b>Sin esperar máquinas</b><span>llegas sabiendo qué hacer</span></div><div><b>Online</b><span>atención en Ecuador y EE. UU.</span></div></div></div>
+<section id="clases"><div class="w"><div class="k rv">Cómo trabajamos</div><h2 class="rv">One more <em>rep.</em></h2><div class="grid4"><article class="card rv"><div class="ph"><img src="img/neon.jpg" alt="Entrenamiento guiado" loading="lazy"></div><div class="tx"><small>01</small><h3>Entrenamiento guiado</h3><p>Grupos pequeños y rutinas adaptadas a tu nivel.</p></div></article><article class="card rv"><div class="ph"><img src="img/nutricion.jpg" alt="Consulta de nutrición" loading="lazy"></div><div class="tx"><small>02</small><h3>Consulta de nutrición</h3><p>Qué comer, cuánto y qué hacer cuando sales.</p></div></article><article class="card rv"><div class="ph"><img src="img/rack.jpg" alt="Fuerza de verdad" loading="lazy"></div><div class="tx"><small>03</small><h3>Fuerza de verdad</h3><p>Rack, mancuernas y un programa con progresión.</p></div></article><article class="card rv"><div class="ph"><img src="img/pesas-cardio.jpg" alt="Pesas + cardio" loading="lazy"></div><div class="tx"><small>04</small><h3>Pesas + cardio</h3><p>Músculo y resistencia, en el orden correcto.</p></div></article></div></div></section>
+<section id="empezar" style="padding-top:0"><div class="w"><div class="k rv">¿Cómo empiezo?</div><h2 class="rv">Tres pasos y <em>ya estás dentro</em></h2><div class="pasos"><div class="paso rv"><span>1</span><h3>Agenda tu primera sesión</h3><p>Elige día y franja; te confirmamos por WhatsApp.</p></div><div class="paso rv"><span>2</span><h3>Evaluación con el coach</h3><p>Revisamos tu objetivo, tu técnica y tu alimentación.</p></div><div class="paso rv"><span>3</span><h3>Tu plan, semana a semana</h3><p>Entrenamiento y comida que encajan en tu vida.</p></div></div>
+<div class="cita-q rv"><img src="img/logo.jpg" alt=""><p>«Abrí RAFAG Fitness para que llegaras sabiendo qué hacer, sin perder tiempo esperando máquinas.»<small>Rafael, coach y nutricionista</small></p></div></div></section>
+<section id="resenas" style="padding-top:0"><div class="w"><div class="k rv">Lo que dicen</div><h2 class="rv">52 reseñas. <em>Nota 5,0.</em></h2><div class="revs"><figure class="rev rv"><div class="st">★★★★★</div><blockquote>«¡Este gimnasio es increíble! 100 % personalizado, se enfocan en la técnica correcta y tienen nutrición, así llegas a tu meta más rápido.»</blockquote><figcaption>Melissa N. · Google</figcaption></figure><figure class="rev rv"><div class="st">★★★★★</div><blockquote>«Excelente lugar, cómodo y personalizado; coaches profesionales y atentos a tus necesidades. 10/10.»</blockquote><figcaption>Luigi M. · Google</figcaption></figure><figure class="rev rv"><div class="st">★★★★★</div><blockquote>«Excelentes instalaciones y un entrenamiento personalizado para llevarte al siguiente nivel.»</blockquote><figcaption>Dimas V. · Google</figcaption></figure></div></div></section>
+<section id="reserva"><div class="w"><div><div class="k" style="color:var(--ac2)">Agenda en 1 minuto</div><h2>Tu clase de prueba, <em>hoy mismo</em></h2>
+<p>Elige qué quieres, el día y la franja. Se abre WhatsApp con tu mensaje escrito y te confirmamos el cupo.</p></div>
+<form id="f"><div class="ops"><button type="button" class="op on" data-t="Primera sesión">Primera sesión</button><button type="button" class="op" data-t="Entrenamiento guiado">Entrenamiento guiado</button><button type="button" class="op" data-t="Consulta de nutrición">Consulta de nutrición</button><button type="button" class="op" data-t="Plan online">Plan online</button></div><div class="dos"><div><label>Día</label><input type="date" id="dia" required></div><div><label>Franja</label><select id="hora"><option>Mañana</option><option>Mediodía</option><option>Tarde</option><option>Noche</option></select></div></div>
+<label>Tu nombre</label><input id="nom" placeholder="Nombre" required><button class="btn" type="submit">Confirmar por WhatsApp</button></form></div></section>
+<section id="donde" style="padding-bottom:60px"><div class="w"><div class="k">Visítanos</div><h2>Te esperamos en <em>RAFAG Fitness</em></h2>
+<div class="donde"><div><small>Dónde</small><b>Av. Primera, Entre Ríos y Av. Samborondón</b><span><a href="https://www.google.com/maps/search/RAFAG+FITNESS+Samborondón" target="_blank" rel="noopener">Cómo llegar →</a></span></div><div><small>Horario</small><b>Pregunta por WhatsApp</b><span>te contestamos con los cupos libres</span></div>
+<div><small>Contacto</small><b><a href="tel:0968645688">096 864 5688</a></b><span><a href="https://instagram.com/rafag_fitness" target="_blank" rel="noopener">@rafag_fitness</a></span></div></div></div></section>
+<footer><div class="w">© 2026 RAFAG Fitness · Fotos del Instagram de RAFAG Fitness · Muestra de Vitrina Studio, no indexada en Google</div></footer>
+<div class="barra"><a href="tel:0968645688">Llamar</a><a href="#reserva">Agendar clase</a></div>
+<script>
+const n=document.getElementById('nav'),h=document.querySelector('.hero');addEventListener('scroll',()=>{n.classList.toggle('fija',scrollY>40);h.style.setProperty('--p',Math.min(scrollY/innerHeight,1))});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+let t=document.querySelector('.op.on').dataset.t;document.querySelectorAll('.op').forEach(b=>b.onclick=()=>{document.querySelectorAll('.op').forEach(o=>o.classList.remove('on'));b.classList.add('on');t=b.dataset.t});
+document.getElementById('dia').min=new Date().toISOString().slice(0,10);
+document.getElementById('f').onsubmit=ev=>{ev.preventDefault();const d=new Date(document.getElementById('dia').value+'T12:00').toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'});
+const m=`Hola, soy ${document.getElementById('nom').value}. Quisiera agendar: ${t}, el ${d} (${document.getElementById('hora').value}). ¿Tienen cupo?`;
+open('https://wa.me/593968645688?text='+encodeURIComponent(m),'_blank')};
+</script></body></html>
