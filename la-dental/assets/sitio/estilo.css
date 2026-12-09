@@ -1,0 +1,118 @@
+/* La Dental Centro Odontológico · tokens y piezas propias (sobre base.css) */
+:root{
+  --fondo:#f3f2ec; --fondo-2:#dfebe7; --tinta:#0a2523; --tinta-2:#36504d; --suave:#5d706d;
+  --acento:#0b6e69; --acento-2:#e3b53b; --sobre-acento:#f6f5ef; --linea:rgba(10,37,35,.14);
+  --oscuro:#06302e; --sobre-oscuro:#e9f1ee;
+  --f-display:"Fraunces", Georgia, serif; --f-texto:"Instrument Sans", system-ui, sans-serif;
+  --f-script:"Kaushan Script", "Brush Script MT", cursive;
+}
+/* Hero + escena 3D */
+.hero-3d{height:420svh}
+.hero-3d .escena__fija{background:radial-gradient(120% 80% at 70% 40%,#f8faf6 0%,var(--fondo) 45%,var(--fondo-2) 100%)}
+.hero-3d .escena__poster{background:radial-gradient(closest-side at 68% 48%,rgba(255,255,255,.9),transparent 60%)}
+.hero-3d .pasos{margin-top:-100svh}
+.hero__primero{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,8vh,90px)}
+.hero__titulo{max-width:11.5ch}
+.hero__pie{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-top:34px}
+.hero__pie .entradilla{max-width:34ch}
+.hero__botones{display:flex;gap:10px;flex-wrap:wrap}
+.hero__meta{position:absolute;right:var(--margen);bottom:42px;text-align:right;font-size:var(--t-xs);letter-spacing:.12em;text-transform:uppercase;color:var(--suave);line-height:1.9}
+.paso:nth-child(odd) .contenedor{display:flex;justify-content:flex-start}
+.paso:nth-child(even) .contenedor{display:flex;justify-content:flex-end}
+.paso h2{font-size:clamp(2rem,3.4vw,3rem);margin-bottom:14px}
+.paso__dato{display:flex;gap:26px;margin-top:20px;padding-top:18px;border-top:1px solid var(--linea)}
+.paso__dato b{display:block;font:400 2rem/1 var(--f-display)}
+.paso__dato span{font-size:var(--t-xs);color:var(--suave)}
+@media (max-width:760px){
+  .hero-3d .escena__lienzo{top:-6svh}
+  .hero__titulo{font-size:clamp(2.6rem,12vw,4.2rem)}
+  .hero__primero{padding-bottom:28px}
+  .hero__pie{margin-top:18px;gap:18px}
+  .hero__pie .entradilla{font-size:1.02rem}
+  .hero__meta{display:none}
+  .paso{align-items:flex-end;padding-bottom:9svh}
+  .paso .contenedor{justify-content:center!important}
+}
+/* Manifiesto */
+.manifiesto{font:300 clamp(1.9rem,4.1vw,3.9rem)/1.12 var(--f-display);letter-spacing:-.03em;max-width:24ch}
+.manifiesto em{color:var(--acento)}
+.cifras{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:clamp(60px,8vw,110px)}
+.cifra{border-top:1px solid var(--linea);padding-top:20px}
+.cifra b{display:block;font:300 clamp(3.4rem,7vw,6.4rem)/1 var(--f-display);letter-spacing:-.04em}
+.cifra > span{color:var(--suave);font-size:.95rem}
+@media (max-width:760px){.cifras{grid-template-columns:1fr}}
+/* Tratamientos en carril */
+.carril-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:46px}
+.tarjeta-t{width:clamp(280px,30vw,440px);flex:none;display:flex;flex-direction:column;gap:16px}
+.tarjeta-t .marco{aspect-ratio:4/5}
+.tarjeta-t h3{font-size:clamp(1.7rem,2.2vw,2.2rem)}
+.tarjeta-t .n{font-size:var(--t-xs);letter-spacing:.14em;color:var(--suave)}
+.tarjeta-t p{color:var(--tinta-2);margin:0;max-width:34ch}
+.tarjeta-t--texto{justify-content:flex-end;padding:34px;border-radius:var(--radio-g);background:var(--acento);color:var(--sobre-acento)}
+.tarjeta-t--texto p{color:inherit;opacity:.8}
+/* Primera visita */
+.visita{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,100px);align-items:start}
+.visita__fija{position:sticky;top:120px}
+.visita ol{list-style:none;margin:0;padding:0;counter-reset:v}
+.visita li{counter-increment:v;display:grid;grid-template-columns:90px 1fr;gap:10px;padding:34px 0;border-top:1px solid var(--linea)}
+.visita li::before{content:"0" counter(v);font:300 2.6rem/1 var(--f-display);color:var(--acento-2)}
+.visita li h3{font-size:1.75rem;margin-bottom:8px}
+.visita li p{color:var(--tinta-2);margin:0}
+@media (max-width:860px){.visita{grid-template-columns:1fr}.visita__fija{position:static}.visita li{grid-template-columns:60px 1fr}}
+/* Seguimiento teaser */
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
+.seg__movil{max-width:380px;margin-left:auto;border-radius:38px;padding:14px;background:#0d3b38;box-shadow:0 60px 120px -40px rgba(0,0,0,.6)}
+.seg__pantalla{border-radius:28px;background:var(--fondo);color:var(--tinta);padding:26px 22px}
+.seg__pantalla .linea-tiempo li{padding-bottom:18px}
+@media (max-width:860px){.seg{grid-template-columns:1fr}.seg__movil{margin:0 auto}}
+/* Ubicación */
+.ubicacion{display:grid;grid-template-columns:5fr 7fr;gap:clamp(24px,4vw,60px);align-items:stretch}
+.mapa{position:relative;border-radius:var(--radio-g);overflow:hidden;background:#dfe9e4;min-height:420px}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa .pin{position:absolute;left:58%;top:46%;transform:translate(-50%,-100%);background:var(--tinta);color:var(--fondo);border-radius:999px;padding:10px 16px;font-size:.9rem;white-space:nowrap}
+.mapa .pin::after{content:"";position:absolute;left:50%;bottom:-6px;width:12px;height:12px;background:inherit;transform:translateX(-50%) rotate(45deg)}
+.horario{width:100%;border-collapse:collapse;margin:22px 0}
+.horario td{padding:12px 0;border-bottom:1px solid var(--linea)}
+.horario td:last-child{text-align:right;font-feature-settings:"tnum"}
+@media (max-width:860px){.ubicacion{grid-template-columns:1fr}}
+/* Cabecera de páginas interiores */
+.cabecera{padding:clamp(150px,20vw,230px) 0 clamp(50px,7vw,90px)}
+.cabecera .titulo-xl{max-width:14ch}
+/* Lista de tratamientos */
+.trat{display:grid;grid-template-columns:80px 1.2fr 1fr 1.3fr;gap:24px;padding:40px 0;border-top:1px solid var(--linea);align-items:start}
+.trat .n{font:300 1.5rem/1 var(--f-display);color:var(--acento-2)}
+.trat h2{font-size:clamp(1.9rem,3vw,2.8rem)}
+.trat ul{margin:0;padding-left:1.1em;color:var(--tinta-2)}
+.trat .marco{aspect-ratio:4/3}
+@media (max-width:900px){.trat{grid-template-columns:50px 1fr}.trat>*:nth-child(n+3){grid-column:2}}
+.faq details{border-top:1px solid var(--linea);padding:22px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;font:400 clamp(1.25rem,1.8vw,1.6rem)/1.25 var(--f-display)}
+.faq summary::after{content:"+";font-family:var(--f-texto);transition:transform .4s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--tinta-2);max-width:62ch;margin:14px 0 0}
+/* Cita */
+.cita{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(20px,3vw,40px);align-items:start}
+@media (max-width:900px){.cita{grid-template-columns:1fr}}
+.pestanas{display:inline-flex;padding:5px;border-radius:999px;border:1px solid var(--linea);margin-bottom:28px;gap:4px}
+.pestanas button{border:0;background:transparent;padding:.85em 1.3em;border-radius:999px;cursor:pointer;font-weight:500}
+.pestanas button[aria-selected="true"]{background:var(--tinta);color:var(--fondo)}
+.info-cal{font:400 1.25rem/1.3 var(--f-display);margin:6px 0 16px;min-height:1.3em;text-transform:none}
+
+/* Marca: logotipo manuscrito en la línea de su logo (sustituir por el SVG oficial) */
+.marca-script{font-family:var(--f-script);font-weight:400;letter-spacing:0;color:var(--acento)}
+.nav__marca .marca-script{font-size:1.35rem}
+.nav__sub{font-weight:400;font-size:.85rem;margin-left:.35em}
+.pie .marca-script{color:var(--sobre-oscuro)}
+.pie__grande.marca-script{letter-spacing:0;line-height:1.1}
+[data-oscuro] .marca-script{color:inherit}
+@media (max-width:760px){.nav__sub{display:none}}
+/* Reseñas reales de Google */
+.resena__fuente{display:flex;align-items:center;gap:8px;font-size:var(--t-xs);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
+.resena blockquote{quotes:"«" "»"}
+.resenas--6{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.resenas--6{grid-template-columns:1fr}}
+/* Primera visita contada por pacientes */
+.visita li .cita-paciente{font:italic 300 1.15rem/1.45 var(--f-display);color:var(--tinta-2);margin:0}
+.visita li .autor{display:block;margin-top:8px;font-size:var(--t-xs);letter-spacing:.1em;text-transform:uppercase;color:var(--suave)}
+.cifra b.num--txt{font-size:clamp(3rem,6vw,5.6rem)}
+.nota-fuente{font-size:var(--t-xs);color:var(--suave);margin-top:18px}

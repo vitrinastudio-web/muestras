@@ -1,0 +1,17 @@
+{
+  "fases": [
+    {"nombre": {"es": "Valoración", "en": "Assessment"}, "desc": {"es": "Revisamos tu caso", "en": "We review your case"}},
+    {"nombre": {"es": "Plan aprobado", "en": "Plan approved"}, "desc": {"es": "Lo revisas y lo apruebas", "en": "You review and approve it"}},
+    {"nombre": {"es": "En tratamiento", "en": "In treatment"}, "desc": {"es": "Controles según tu plan", "en": "Check-ups as planned"}},
+    {"nombre": {"es": "Listo para recoger", "en": "Ready to collect"}, "desc": {"es": "Te escribimos para agendar", "en": "We message you to book"}},
+    {"nombre": {"es": "Retenedores", "en": "Retainers"}, "desc": {"es": "Fase final", "en": "Final stage"}}
+  ],
+  "registros": {
+    "LD-2417": {"titulo": {"es": "Ejemplo · Alineadores · tanda 3 de 8", "en": "Example · Aligners · batch 3 of 8"}, "fase": 2,
+      "nota": {"es": "Código de ejemplo de esta muestra. Aquí iría la nota de la doctora para el paciente.", "en": "Sample code for this demo. The doctor's note for the patient would go here."},
+      "fechas": ["2026-10-02", "2026-10-09", "2026-11-12", null, null]},
+    "LD-1180": {"titulo": {"es": "Ejemplo · Ortodoncia con brackets", "en": "Example · Braces"}, "fase": 3,
+      "nota": {"es": "Código de ejemplo de esta muestra. Aquí iría el aviso de que la siguiente pieza está lista.", "en": "Sample code for this demo. A notice that the next piece is ready would go here."},
+      "fechas": ["2026-06-02", "2026-06-10", "2026-06-20", "2026-12-04", null]}
+  }
+}
