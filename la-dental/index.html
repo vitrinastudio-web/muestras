@@ -19,7 +19,7 @@ nav .m{font:400 26px "Kaushan Script"}nav ul{display:flex;gap:30px;list-style:no
 .hero .acc{display:flex;gap:14px;margin-top:34px;align-items:center}
 .hero .foto{position:relative}.hero .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
 .hero .foto:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--v),transparent 35%)}
-.nota{position:absolute;right:40px;bottom:9vh;z-index:3;background:rgba(6,43,41,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px 22px;display:flex;gap:14px;align-items:center}
+.nota{position:absolute;right:40px;bottom:6vh;z-index:3;background:rgba(6,43,41,.75);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:18px 22px;display:flex;gap:14px;align-items:center}
 .nota b{font:300 44px Fraunces}.nota span{font-size:13px;opacity:.8}
 .higgs{position:absolute;left:40px;top:110px;z-index:3;border:1px dashed var(--t);color:var(--t);font-size:12px;padding:8px 12px;border-radius:8px;max-width:330px}
 .cinta{background:var(--v2);color:#fff}.cinta .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -43,10 +43,16 @@ section{padding:120px 0}.cab{display:flex;justify-content:space-between;align-it
 
 .muestra{position:fixed;left:12px;bottom:12px;z-index:20;font-size:11px;background:rgba(6,43,41,.85);color:#fff;padding:6px 10px;border-radius:99px}
 nav a{color:inherit;text-decoration:none}nav{position:fixed;transition:background .4s,padding .4s}nav.fija{background:rgba(6,43,41,.92);backdrop-filter:blur(12px);padding:14px 40px}
-.hero{display:block}.hero .izq{position:absolute;inset:0;max-width:720px}
-.fondo{position:absolute;inset:0}.fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - var(--p,0)*.12)) translateY(calc(var(--p,0)*-3%))}
+.hero{display:grid;grid-template-columns:46% 54%;height:100vh;height:100svh;min-height:640px}
+.hero .izq{position:relative;padding:120px 56px 8vh 40px;justify-content:center}
+.hero h1{font-size:clamp(52px,5.6vw,92px)}
+.hero .acc .btn:first-child{box-shadow:0 14px 34px -12px rgba(99,199,189,.6);transition:transform .25s,box-shadow .25s}.hero .acc .btn:first-child:hover{transform:translateY(-2px);box-shadow:0 18px 40px -12px rgba(99,199,189,.8)}
+.hero .acc .btn span{transition:transform .25s}.hero .acc .btn:hover span{transform:translateX(4px)}
+.hero .lugar{display:flex;gap:8px;align-items:center;margin-top:30px;font-size:14px;color:#fff;opacity:.9}.hero .lugar:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--t)}
+.fondo{position:relative;inset:auto;overflow:hidden;border-radius:0 0 0 36px}
+.fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(calc(1.12 - var(--p,0)*.12)) translateY(calc(var(--p,0)*-3%))}
 .fondo .b{opacity:var(--p,0)}
-.fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,43,41,.94) 0%,rgba(6,43,41,.6) 42%,rgba(6,43,41,.05) 75%),linear-gradient(0deg,rgba(6,43,41,.85),transparent 45%)}
+.fondo:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,43,41,.55),transparent 30%),linear-gradient(0deg,rgba(6,43,41,.55),transparent 40%)}
 .caras{display:flex;margin-right:2px}.caras img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:50% 20%;border:2px solid var(--v);margin-left:-9px}.caras img:first-child{margin-left:0}
 button.op{text-align:left;color:#fff;background:none;cursor:pointer;font:inherit}
 .form{display:flex;flex-direction:column;gap:14px}.form label{display:flex;flex-direction:column;gap:6px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
@@ -56,11 +62,12 @@ footer{padding:40px 0 90px;font-size:13px;color:var(--g);border-top:1px solid #d
 .barra{display:none}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}.rv.in{opacity:1;transform:none}
 .tc .im img{transition:transform 1.2s}.tc:hover .im img{transform:scale(1.06)}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.fondo img{transform:none!important}.barra{transition:none}}
 @media(max-width:900px){
  .wrap{padding:0 20px}nav{padding:16px 20px}nav ul{display:none}nav .btn{padding:10px 16px;font-size:14px}nav.fija{padding:12px 20px}
- .hero{min-height:700px;height:100svh}.hero .izq{padding:0 20px 168px}.hero h1{font-size:44px;margin:14px 0 16px}.hero p{font-size:16px}
+ .hero{display:block;min-height:700px;height:100svh}.hero .izq{position:absolute;inset:0;padding:0 20px 150px;justify-content:flex-end}.fondo{position:absolute;inset:0;border-radius:0}.hero .lugar{margin-top:18px}.hero h1{font-size:44px;margin:14px 0 16px}.hero p{font-size:16px}
  .fondo img{object-position:52% 50%}
- .fondo:after{background:linear-gradient(0deg,rgba(6,43,41,.97) 48%,rgba(6,43,41,.4) 72%,rgba(6,43,41,.05))}
+ .fondo:after{background:linear-gradient(0deg,rgba(6,43,41,.97) 50%,rgba(6,43,41,.45) 74%,rgba(6,43,41,.1))}
  .nota{left:20px;right:20px;bottom:84px;padding:10px 14px;justify-content:center}.nota b{font-size:30px}
  .hero .acc{margin-top:22px}.hero .acc .btn{padding:13px 20px;font-size:15px}
  .cinta .wrap{grid-template-columns:1fr 1fr}.cinta div div{padding:18px 14px}
@@ -71,71 +78,25 @@ footer{padding:40px 0 90px;font-size:13px;color:var(--g);border-top:1px solid #d
  .res{grid-template-columns:1fr}.fin{flex-direction:column;align-items:flex-start;gap:20px;padding:32px 26px}.fin h3{font-size:30px}
  .cita .g{grid-template-columns:1fr;gap:30px}.cita h2{font-size:44px!important}
  .donde{grid-template-columns:1fr;gap:20px}
- .barra{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:30}
+ .barra{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;transform:translateY(140%);transition:transform .45s cubic-bezier(.16,1,.3,1)}.barra.ver{transform:none}
  .barra a{text-align:center;padding:14px;border-radius:99px;font-weight:600;text-decoration:none;background:#fff;color:var(--v);box-shadow:0 8px 24px rgba(0,0,0,.2)}.barra a+a{background:var(--t)}
  .muestra{bottom:auto;top:70px;left:20px;font-size:10px}
 }
 
-/* ===== Intro de cine (scroll) ===== */
-.cine{position:relative;height:420vh;background:#020f0e;padding:0!important}
-.cine .esc{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#020f0e}
-.cine .capa{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
-.cine .capa img{width:100%;height:100%;object-fit:cover;object-position:50% 50%}
-.cine .capa:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 30%,rgba(2,15,14,.75) 100%),linear-gradient(0deg,rgba(2,15,14,.85),transparent 40%)}
-.cine .grano{position:absolute;inset:-50%;opacity:.07;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grano 1s steps(4) infinite}
-@keyframes grano{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(0,0)}}
-.cine .luz{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(99,199,189,.16) 50%,transparent 65%);transform:translateX(var(--lx,-60%));mix-blend-mode:screen}
-.cine .txt{position:absolute;left:0;right:0;bottom:14vh;padding:0 6vw;color:#fff;pointer-events:none}
-.cine .txt .l{display:block;overflow:hidden;padding-bottom:.08em}
-.cine .txt .l>span{display:inline-block;transform:translateY(110%);will-change:transform}
-.cine .txt h2{font-size:clamp(46px,8.4vw,150px);line-height:.95}
-.cine .txt .etq{color:var(--t);margin-bottom:18px;opacity:0}
-.cine .marca{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;pointer-events:none}
-.cine .marca b{font:400 clamp(64px,13vw,220px)/1 "Kaushan Script";letter-spacing:-.01em;text-shadow:0 20px 80px rgba(0,0,0,.5)}
-.cine .marca span{text-shadow:0 2px 14px rgba(0,0,0,.9);font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--t);margin-top:18px}
-.cine .baja{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);color:#fff;font-size:12px;letter-spacing:.3em;text-transform:uppercase;opacity:.7;display:flex;flex-direction:column;align-items:center;gap:10px}
-.cine .baja i{width:1px;height:46px;background:linear-gradient(var(--t),transparent);animation:baja 1.8s ease-in-out infinite;transform-origin:top}
-@keyframes baja{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.cine .pts{position:absolute;right:3vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
-.cine .pts span{display:flex;align-items:center;gap:10px;justify-content:flex-end;color:#fff;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.35;transition:opacity .4s}
-.cine .pts span:after{content:"";width:8px;height:8px;border-radius:50%;border:1px solid var(--t);transition:background .4s}
-.cine .pts span.on{opacity:1}.cine .pts span.on:after{background:var(--t)}
-.cine .cnt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;opacity:0;pointer-events:none}
-.cine .cnt b{font:300 clamp(110px,20vw,320px)/.9 Fraunces;letter-spacing:-.04em}
-.cine .cnt b em{font-style:normal}
-.cine .cnt p{font:300 italic clamp(24px,3vw,44px) Fraunces;margin-top:10px}.cine .cnt small{display:block;color:#d8a93b;letter-spacing:6px;margin-top:16px;font-size:18px}
-.cine .velo{position:absolute;inset:0;background:var(--v);opacity:0;pointer-events:none}
-@media(max-width:900px){.cine .pts{display:none}.cine .txt{bottom:20vh}.cine .capa img{object-position:50% 50%}.cine .capa[data-i="0"] img{object-position:66% 50%}.cine .capa[data-i="2"] img{object-position:50% 40%}}
-@media(prefers-reduced-motion:reduce){.cine{height:auto}.cine .esc{position:relative}.cine .capa:first-child{opacity:1}.cine .grano{animation:none}}
 </style></head><body>
 <div class="muestra">Muestra, no es la web oficial · Propuesta de Vitrina Studio para La Dental</div>
 <nav id="nav"><div class="m">La Dental</div><ul><li><a href="#tratamientos">Tratamientos</a></li><li><a href="#equipo">Equipo</a></li><li><a href="#resenas">Reseñas</a></li><li><a href="seguimiento.html">Mi tratamiento</a></li><li><a href="#donde">Visítanos</a></li></ul><a class="btn" href="#cita">Agendar valoración</a></nav>
 
-<section class="cine" id="cine" aria-label="Presentación">
- <div class="esc">
-  <div class="capa" data-i="0"><img src="img/cine-diente.jpg" alt=""></div>
-  <div class="capa" data-i="1"><img src="img/cine-alineador.jpg" alt=""></div>
-  <div class="capa" data-i="2"><img src="img/cine-implante.jpg" alt=""></div>
-  <div class="luz"></div><div class="grano"></div>
-  <div class="marca" data-t="0"><b>La Dental</b><span>Centro odontológico · Entre Ríos, Samborondón</span></div>
-  <div class="txt" data-t="1"><div class="etq">01 · Ortodoncia</div><h2><span class="l"><span>Alineadores</span></span><span class="l"><span><em>que casi no se ven.</em></span></span></h2></div>
-  <div class="txt" data-t="2"><div class="etq">02 · Implantes</div><h2><span class="l"><span>Tu plan, explicado</span></span><span class="l"><span><em>antes de empezar.</em></span></span></h2></div>
-  <div class="cnt" data-t="3"><b><em id="cnum">0</em></b><small>★★★★★</small><p>reseñas en Google. Nota 5,0.</p></div>
-  <div class="velo"></div>
-  <div class="pts"><span data-p="0">La Dental</span><span data-p="1">Ortodoncia</span><span data-p="2">Implantes</span><span data-p="3">Reseñas</span></div>
-  <div class="baja"><span>Desliza</span><i></i></div>
- </div>
-</section>
-
 <header class="hero">
   <div class="izq">
     <div class="etq" style="color:var(--t)">Centro odontológico · Entre Ríos, Samborondón</div>
-    <h1>Aquí nadie te juzga.<br><em>Aquí te acompañamos.</em></h1>
+    <h1>Aquí nadie<br>te juzga.<br><em>Aquí te acompañamos.</em></h1>
     <p>Ortodoncia, alineadores, implantes, diseño de sonrisa y limpieza, con un equipo que te explica cada paso.</p>
-    <div class="acc"><a class="btn" href="#cita">Agendar valoración →</a><a class="btn o" href="https://wa.me/593963694728">WhatsApp</a></div>
+    <div class="acc"><a class="btn" href="#cita">Agendar valoración <span>→</span></a><a class="btn o" href="https://wa.me/593963694728">WhatsApp</a></div>
+    <div class="lugar">Av. Principal, Entre Ríos · lunes a viernes, 8:30 a 19:00</div>
   </div>
   <div class="fondo"><img class="a" src="img/h1.jpg" alt=""><img class="b" src="img/h2.jpg" alt=""></div>
-  <div class="nota"><span class="caras"><img src="img/hero-doctor.jpg" alt=""><img src="img/odontologa.jpg" alt=""><img src="img/alineadores.jpg" alt=""></span><b>5,0</b><div><span style="color:#d8a93b;letter-spacing:3px">★★★★★</span><br><span>536 reseñas en Google</span></div></div>
+  <div class="nota"><span class="caras"><img src="img/hero-doctor.jpg" alt=""><img src="img/odontologa.jpg" alt=""><img src="img/alineadores.jpg" alt=""></span><b>5,0</b><div><span style="color:#d8a93b;letter-spacing:3px">★★★★★</span><br><span><span id="cnum">536</span> reseñas en Google</span></div></div>
 </header>
 
 <div class="cinta"><div class="wrap">
@@ -148,8 +109,8 @@ footer{padding:40px 0 90px;font-size:13px;color:var(--g);border-top:1px solid #d
 <section id="tratamientos"><div class="wrap">
   <div class="cab"><div><div class="etq">Tratamientos</div><h2>Lo que hacemos <em>por tu sonrisa</em></h2></div><p>Cada caso empieza con una valoración, donde te explicamos todo paso a paso.</p></div>
   <div class="trat">
-    <div class="tc"><div class="im"><img src="img/alineadores.jpg" alt=""></div><div class="tx"><div class="etq">01</div><h3>Ortodoncia y alineadores</h3><p>Brackets o alineadores transparentes, discretos y cómodos.</p></div></div>
-    <div class="tc"><div class="im"><img src="img/t-implantes.jpg" alt=""></div><div class="tx"><div class="etq">02</div><h3>Implantes</h3><p>Para recuperar las piezas que faltan, con el plan explicado antes de empezar.</p></div></div>
+    <div class="tc"><div class="im"><img src="img/cine-alineador.jpg" alt="Alineador transparente"></div><div class="tx"><div class="etq">01</div><h3>Ortodoncia y alineadores</h3><p>Brackets o alineadores transparentes, discretos y cómodos.</p></div></div>
+    <div class="tc"><div class="im"><img src="img/cine-implante.jpg" alt="Implante dental con corona"></div><div class="tx"><div class="etq">02</div><h3>Implantes</h3><p>Para recuperar las piezas que faltan, con el plan explicado antes de empezar.</p></div></div>
     <div class="tc"><div class="im"><img src="img/odontologa.jpg" alt=""></div><div class="tx"><div class="etq">03</div><h3>Diseño de sonrisa</h3><p>Te orientan en cada detalle que quieras corregir.</p></div></div>
     <div class="tc"><div class="im"><img src="img/consultorio.jpg" alt=""></div><div class="tx"><div class="etq">04</div><h3>Limpieza dental</h3><p>Elimina el sarro y ayuda a recuperar la salud de tus encías.</p></div></div>
   </div>
@@ -196,8 +157,14 @@ footer{padding:40px 0 90px;font-size:13px;color:var(--g);border-top:1px solid #d
 <div class="barra"><a href="tel:+593963694728">Llamar</a><a href="#cita">Agendar valoración</a></div>
 <script>
 const h=document.querySelector('.hero'),nav=document.getElementById('nav');
-function sc(){const p=Math.min(1,Math.max(0,(scrollY-h.offsetTop)/(innerHeight*.8)));h.style.setProperty('--p',p);nav.classList.toggle('fija',scrollY>h.offsetTop-80)}
+function sc(){const p=Math.min(1,Math.max(0,(scrollY-h.offsetTop)/(innerHeight*.8)));h.style.setProperty('--p',p);nav.classList.toggle('fija',scrollY>40)}
 addEventListener('scroll',sc,{passive:true});sc();
+const barra=document.querySelector('.barra'),cita=document.getElementById('cita');let tras=false,enCita=false;
+const pb=()=>barra.classList.toggle('ver',tras&&!enCita);
+new IntersectionObserver(([e])=>{tras=!e.isIntersecting;pb()},{threshold:.25}).observe(h);
+new IntersectionObserver(([e])=>{enCita=e.isIntersecting;pb()},{threshold:.15}).observe(cita);
+(()=>{const n=document.getElementById('cnum');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const t0=performance.now();
+(function f(t){const k=Math.min(1,(t-t0)/1400);n.textContent=Math.round(536*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)})();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.tc,.r,.t3d,.equipo>*,.cab,.fin,.donde>div').forEach(el=>{el.classList.add('rv');io.observe(el)});
 let t='Ortodoncia / alineadores';const ops=[...document.querySelectorAll('.op')];
@@ -209,29 +176,6 @@ const f=dia.value?new Date(dia.value+'T12:00').toLocaleDateString('es-EC',{weekd
 const msg=`Hola, soy ${n}. Quisiera agendar una valoración de ${t} el ${f} a las ${hora.value}. ¿Tienen disponibilidad?`;
 open('https://wa.me/593963694728?text='+encodeURIComponent(msg),'_blank')};
 
-// ===== Intro de cine =====
-(()=>{const c=document.getElementById('cine');if(!c)return;
-const capas=[...c.querySelectorAll('.capa')],marca=c.querySelector('.marca'),txts=[...c.querySelectorAll('.txt')],cnt=c.querySelector('.cnt'),velo=c.querySelector('.velo'),baja=c.querySelector('.baja'),luz=c.querySelector('.luz'),pts=[...c.querySelectorAll('.pts span')],num=document.getElementById('cnum');
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,win=(x,a,b,f)=>cl((x-a)/f)*cl((b-x)/f);
-let obj=0,cur=0,mx=0,my=0,cmx=0,cmy=0;
-function med(){const r=c.getBoundingClientRect(),tot=c.offsetHeight-innerHeight;obj=cl(-r.top/tot)}
-addEventListener('scroll',med,{passive:true});addEventListener('resize',med);med();
-addEventListener('pointermove',ev=>{mx=ev.clientX/innerWidth-.5;my=ev.clientY/innerHeight-.5},{passive:true});
-function pinta(){cur+= (obj-cur)*(red?1:.09);cmx+=(mx-cmx)*.05;cmy+=(my-cmy)*.05;const p=cur*4; // 0..4
- capas.forEach((el,i)=>{const lp=p-i; // local
-  const vis=i===0?cl(1-(p-0.85)/.5):i===2?cl((p-i+.35)/.5)*cl((3.35-p)/.5):cl((p-i+.35)/.5)*cl((i+1.35-p)/.5);
-  const s=1.04+cl((lp+.4)/1.8)*.32;el.style.opacity=vis;
-  el.style.transform=`translate3d(${cmx*-18}px,${cmy*-12+cl(lp+.4)*-20}px,0) scale(${s})`});
- const m0=cl(1-p/.6);marca.style.opacity=m0;marca.style.transform=`translateY(${(1-m0)*-60}px) scale(${1+(1-m0)*.15})`;baja.style.opacity=.7*cl(1-p/.25);
- txts.forEach((t,k)=>{const i=k+1,a=e(cl((p-i+.15)/.35)),b=e(cl((p-i-.55)/.3));const v=a*(1-b);
-  t.querySelectorAll('.l>span').forEach((sp,j)=>{const d=cl(a*1.25-j*.25);sp.style.transform=`translateY(${(1-e(d))*110 - b*110}%)`});
-  t.querySelector('.etq').style.opacity=v;t.style.opacity=a>0.001?(1-b):0});
- const cv=e(cl((p-3.05)/.35));cnt.style.opacity=cv*cl((4.05-p)/.3);cnt.style.transform=`scale(${.9+cv*.1})`;num.textContent=Math.round(536*e(cl((p-3.05)/.5)));
- velo.style.opacity=cl((p-3.7)/.3);
- luz.style.setProperty('--lx',`${-60+((p*0.5)%1)*160}%`);
- const st=Math.min(3,Math.floor(p+.4));pts.forEach((s,i)=>s.classList.toggle('on',i===st));
- requestAnimationFrame(pinta)}
-pinta()})();
+
 </script>
 </body></html>
