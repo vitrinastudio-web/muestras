@@ -1,0 +1,10 @@
+{
+ "origen": "3d",
+ "total": 60,
+ "grande": "g-{n}.webp",
+ "peque": "p-{n}.webp",
+ "ancho": 820,
+ "alto": 820,
+ "fondo": "#f6eedf",
+ "ajuste": "contain"
+}
