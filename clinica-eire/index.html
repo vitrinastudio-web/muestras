@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es" class="cat-dental">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Clínica Eire · Clínica dental · Barrio de Salamanca, Madrid</title>
+<meta name="description" content="Clínica Eire, calle del Conde de Aranda 20, Madrid. Periodoncia con láser y mantenimientos. 5,0 en Google (140 reseñas).">
+<meta name="theme-color" content="#F6F4EF">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Tokens: web-premium/diseno/design-clinica-dental.md */
+:root{
+  --fondo:#F6F4EF;--papel:#FFFFFF;--linea:#E4DFD5;--tinta:#1E2A2B;--mut:#5B6766;
+  --prim:#0F5C57;--suave:#D7E7E3;--acento:#2BB39A;--sobre:#06231F;
+  --ft:'Fraunces',Georgia,serif;--fb:'Inter',system-ui,sans-serif;
+  --r:6px;--sombra:0 1px 3px rgba(30,42,43,.10),0 2px 8px rgba(30,42,43,.06);--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:18px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+a{color:inherit}img,svg{display:block;max-width:100%}
+::selection{background:var(--suave)}
+:focus-visible{outline:2.5px solid var(--prim);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--ft);font-weight:400;letter-spacing:-.01em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:clamp(20px,2vw,24px);font-weight:500}
+p{text-wrap:pretty}
+mark{background:none;color:var(--prim);font-style:italic}
+.w{max-width:1140px;margin:0 auto;padding:0 48px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mut);margin:0 0 20px}
+.mut{color:var(--mut)}
+section{padding:120px 0}
+[data-r]{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js [data-r]:not(.in){opacity:0;transform:translateY(20px)}
+
+.dueno{background:var(--tinta);color:#D9DEDC;font-size:13px;line-height:1.4;text-align:center;padding:9px 16px}
+.dueno b{color:#fff;font-weight:600}
+
+/* nav fija, sólida */
+.nav{position:sticky;top:0;z-index:40;background:var(--fondo);border-bottom:1px solid var(--linea)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1140px;margin:0 auto;padding:12px 48px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--ft);font-weight:500;font-size:20px;min-width:0;white-space:nowrap}
+.links{display:flex;gap:26px;font-size:15px}.links a{text-decoration:none;color:var(--mut)}.links a:hover{color:var(--tinta)}
+
+.btn{--bg:var(--prim);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:var(--r);background:var(--bg);color:var(--fg);font:600 16px/1 var(--fb);text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:active{transform:scale(.98)}
+.btn.ac{--bg:var(--acento);--fg:var(--sobre)}.btn.ac:hover{--bg:#25A08A}
+.btn.gh{--bg:transparent;--fg:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea)}.btn.gh:hover{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.btn.sm{padding:11px 16px;font-size:14.5px}
+
+/* portada asimétrica: texto a la izquierda, foto real a la derecha */
+.hero{padding:72px 0 96px}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(44px,6vw,72px);max-width:10em}
+.lede{margin:28px 0 32px;max-width:30em;padding-left:18px;border-left:2px solid var(--acento)}
+.lede q{display:block;font-family:var(--ft);font-size:clamp(19px,1.8vw,22px);line-height:1.35;quotes:"«" "»"}
+.lede small{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--mut)}
+.trust b{color:var(--tinta)}
+.vivo{width:8px;height:8px;border-radius:50%;background:#2F8F5B}
+.vivo.no{background:#B4442C}
+.panel{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--linea);box-shadow:var(--sombra)}
+.panel img{width:100%;height:100%;object-fit:cover}
+.panel figcaption{position:absolute;left:12px;bottom:12px;background:var(--papel);border-radius:var(--r);padding:6px 10px;font-size:13px;color:var(--mut)}
+
+/* cinta de frases de sus reseñas */
+.cinta{padding:26px 0;overflow:hidden;border-block:1px solid var(--linea)}
+.pista{display:flex;width:max-content;animation:cinta 70s linear infinite}
+.cinta:hover .pista{animation-play-state:paused}
+.pista span{font-family:var(--ft);font-style:italic;font-size:clamp(20px,2.4vw,28px);white-space:nowrap;padding:0 32px;border-right:1px solid var(--linea)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* bento */
+.cab{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:40px}
+.cab p{margin:0;color:var(--mut);max-width:30em}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(170px,auto);gap:12px}
+.cel{background:var(--papel);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;border:1px solid var(--linea)}
+.cel.ancha{grid-column:span 2}.cel.alta{grid-row:span 2}
+.cel.osc{background:var(--prim);color:#fff;border:0}.cel.ac{background:var(--suave);border:0}
+.num{font-family:var(--ft);font-size:clamp(56px,7vw,96px);line-height:.9}
+.cel small{font-size:14.5px;opacity:.8}
+.cel blockquote{margin:0;font-family:var(--ft);font-size:clamp(22px,2.3vw,30px);line-height:1.15}
+.cel .rasgo{font-weight:600;font-size:17px;line-height:1.5}
+.hor-c{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font-size:16px}.hor-c span:nth-child(odd){color:var(--mut)}
+
+/* tratamientos en filas numeradas */
+.serv{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.serv li{display:grid;grid-template-columns:72px 1fr 1.2fr;gap:24px;align-items:baseline;padding:28px 0;border-bottom:1px solid var(--linea);transition:background .25s,padding .3s var(--ease)}
+.serv li:hover{background:var(--papel);padding-left:14px;padding-right:14px}
+.serv .n{font-family:var(--ft);font-size:20px;color:var(--prim)}
+.serv h3{font-size:clamp(22px,2.4vw,30px);font-weight:400}
+.serv p{margin:0;color:var(--mut)}
+.serv p i{color:var(--tinta)}
+
+/* quién le atiende */
+.equipo{display:grid;grid-template-columns:1.2fr .8fr;gap:64px;align-items:center}
+.nombres{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linea)}
+.nombres li{padding:22px 0;border-bottom:1px solid var(--linea)}
+.nombres b{display:block;font-family:var(--ft);font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1}
+.nombres span{font-size:14.5px;color:var(--mut)}
+.equipo .panel{aspect-ratio:3/4}
+
+/* reseñas */
+.resenas{background:var(--prim);color:#fff;border-radius:var(--r);margin:0 16px}
+.resenas .cab p{color:#CFE3DE}
+.nota-g{display:flex;align-items:flex-end;gap:18px}
+.nota-g .num{font-size:clamp(80px,10vw,140px)}
+.qs{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.q{grid-column:span 2;margin:0;padding:26px;border-radius:var(--r);background:#13675F;border:1px solid #2A7A72;display:flex;flex-direction:column}
+.q.g{grid-column:span 3}
+.q blockquote{margin:0 0 22px;font-size:17px;line-height:1.55;flex:1}
+.q.g blockquote{font-family:var(--ft);font-size:21px;line-height:1.4}
+.q figcaption{font-size:14px;color:#CFE3DE}.q figcaption b{color:#fff;font-weight:600;margin-right:8px}
+.fuente{font-size:13px;margin:22px 0 0;color:#B5D2CC}
+
+/* pedir cita */
+.reserva{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.pasos{list-style:none;margin:32px 0 0;padding:0;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:48px 1fr;gap:14px;padding:18px 0;border-top:1px solid var(--linea)}
+.pasos li:before{content:counter(p,decimal-leading-zero);font-family:var(--ft);font-size:22px;color:var(--prim)}
+.pasos b{display:block;font-size:17px}.pasos span{color:var(--mut);font-size:15.5px}
+.form{background:var(--papel);border-radius:var(--r);padding:32px;border:1px solid var(--linea);box-shadow:var(--sombra);position:sticky;top:90px}
+.form .et{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.opt{font:500 15px/1 var(--fb);padding:12px 15px;border-radius:var(--r);border:0;box-shadow:inset 0 0 0 1.5px var(--linea);background:transparent;color:var(--tinta);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.opt:hover{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.opt.on{background:var(--prim);color:#fff;box-shadow:none}
+.campo{display:block;margin-bottom:18px}.campo span{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.campo input{width:100%;font:16px var(--fb);padding:14px 14px;border:0;box-shadow:inset 0 0 0 1.5px var(--linea);border-radius:2px;background:var(--fondo);color:var(--tinta)}
+.campo input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--prim)}
+.form .btn{width:100%;padding:18px}
+.nota{font-size:13px;color:var(--mut);margin:12px 0 0;text-align:center}
+
+/* dónde */
+.donde{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:stretch}
+.hor{width:100%;border-collapse:collapse;font-size:16px;margin-top:8px}
+.hor th,.hor td{text-align:left;padding:12px 0;border-bottom:1px solid var(--linea);font-weight:400}
+.hor td{text-align:right;font-variant-numeric:tabular-nums}
+.hor tr.hoy th,.hor tr.hoy td{font-weight:600}.hor tr.hoy th:after{content:"hoy";margin-left:10px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--suave);color:var(--prim);padding:3px 7px;border-radius:2px}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.datos dt{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.datos dd{margin:3px 0 0;font-size:15.5px}
+.mapa{border-radius:var(--r);overflow:hidden;min-height:420px;background:var(--linea);position:relative}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35)}
+
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(18px,1.8vw,21px);font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:26px;font-weight:400;transition:transform .3s var(--ease)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:var(--mut);max-width:44em}
+
+.fin{padding:120px 0}
+.fin h2{font-size:clamp(34px,5vw,52px);max-width:14em;margin:0 0 30px}
+footer{border-top:1px solid var(--linea);padding:30px 0 120px;font-size:13.5px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.legal{flex-basis:100%;display:flex;gap:8px 22px;flex-wrap:wrap}.legal details{font-size:13px}.legal summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.legal details[open]{flex-basis:100%}.legal p{margin:8px 0 0;max-width:70ch;line-height:1.55}
+
+.flotante{position:fixed;right:20px;bottom:20px;z-index:50;box-shadow:var(--sombra)}
+.barra{display:none}
+
+@media (max-width:900px){
+  body{font-size:17px}section{padding:72px 0}
+  .w,.navin{padding-left:20px;padding-right:20px}
+  .links{display:none}
+  .hero{padding:32px 0 56px}.hero .w{grid-template-columns:1fr;gap:36px}
+  .hero h1{font-size:clamp(38px,10.5vw,52px)}
+  .lede{margin:20px 0 24px}
+  .panel{aspect-ratio:4/5}
+  .cab,.reserva,.donde,.equipo{grid-template-columns:1fr;gap:22px}
+  .qs{grid-template-columns:1fr}.q,.q.g{grid-column:auto}.q.g blockquote{font-size:18px}
+}
+@media (max-width:600px){
+  .ctas .btn{flex:1 1 100%}
+  .bento{grid-template-columns:1fr 1fr}.cel.ancha,.cel.horario,.cel.m2{grid-column:span 2}.cel.alta{grid-row:auto}
+  .serv li{grid-template-columns:40px 1fr;gap:6px 12px;padding:22px 0}.serv li p{grid-column:2}
+  .serv li:hover{padding:22px 0}
+  .nombres{grid-template-columns:1fr 1fr}
+  .resenas{margin:0 8px}
+  .form{position:static;padding:22px}
+  .mapa{min-height:320px}
+  .flotante{display:none}
+  .barra{display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;padding:7px;border-radius:var(--r);background:var(--tinta);box-shadow:var(--sombra)}
+  .barra .btn{flex:1;padding:14px 10px}.barra .btn.gh{--fg:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+  .fin{padding:80px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js [data-r]:not(.in){opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="dueno">Muestra para <b>Clínica Eire</b>: así le verían quienes le buscan en Google. Preparada por Vitrina Studio con sus datos públicos. No es la web oficial.</div>
+
+<header class="nav"><div class="navin">
+<a class="marca" href="#inicio">Clínica Eire</a>
+<nav class="links" aria-label="Secciones"><a href="#tratamientos">Tratamientos</a><a href="#equipo">Equipo</a><a href="#resenas">Reseñas</a><a href="#donde">Horario</a></nav>
+<a class="btn ac sm" href="#reservar">Pedir cita</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero"><div class="w">
+<div>
+<p class="eyebrow"><span class="vivo" id="vivo"></span><span id="estado">Clínica dental · Barrio de Salamanca</span></p>
+<h1>Encías tratadas con <mark>láser</mark>, sin dolor</h1>
+<p class="lede"><q>Nada de dolor en tratamientos periodontales y la recuperación ha sido increíblemente rápida.</q><small>Beatriz G., paciente · reseña en Google</small></p>
+<div class="ctas"><a class="btn ac" href="https://wa.me/34600543007?text=Hola%20Cl%C3%ADnica%20Eire%2C%20les%20escribo%20desde%20su%20p%C3%A1gina%20web."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg><span>Pedir cita por WhatsApp</span></a><a class="btn gh" href="tel:+34600543007"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>600 54 30 07</span></a></div>
+<ul class="trust"><li><b>5,0</b> en Google</li><li><b>140</b> reseñas</li><li>Conde de Aranda, 20</li></ul>
+</div>
+<figure class="panel"><img src="entrada.webp" width="800" height="1065" alt="Entrada de Clínica Eire con el sillón al fondo, bajo un arco"><figcaption>Foto de su ficha de Google</figcaption></figure>
+</div></section>
+
+<div class="cinta" aria-hidden="true"><div class="pista"><span>Nada de dolor en tratamientos periodontales</span><span>Pensé que perdía 4 dientes</span><span>Paciente desde 1997</span><span>Láser no invasivo</span><span>Mi madre de 97 años</span><span>Un gran equipo: Mariluz, Gabriel, Andrea y Rubén</span><span>Nada de dolor en tratamientos periodontales</span><span>Pensé que perdía 4 dientes</span><span>Paciente desde 1997</span><span>Láser no invasivo</span><span>Mi madre de 97 años</span><span>Un gran equipo: Mariluz, Gabriel, Andrea y Rubén</span></div></div>
+
+<section id="porque"><div class="w">
+<div class="cab"><h2 data-r>Por qué vuelven, <mark>durante décadas</mark></h2><p data-r>Datos de su ficha de Google y frases de sus pacientes, sin cambiar una palabra.</p></div>
+<div class="bento">
+<div class="cel osc alta"><div class="num">5,0</div><small>de 5 en Google, con 140 opiniones</small></div>
+<div class="cel ac"><div class="num">140</div><small>reseñas en Google</small></div>
+<div class="cel ancha"><blockquote>Paciente desde 1997</blockquote><small class="mut">«No puedo estar más satisfecho con los resultados obtenidos.» Fernando P.</small></div>
+<div class="cel ancha horario"><div class="hor-c"><span>Lun a jue</span><span>10:30 – 20:00</span><span>Viernes</span><span>10:30 – 14:30</span><span>Sábado</span><span>12:00 – 16:00</span><span>Domingo</span><span>Cerrado</span></div><small class="mut">Horario · abren los sábados</small></div>
+<div class="cel m2"><blockquote>97 años</blockquote><small class="mut">La edad de la madre de Nancy M., a la que atienden «teniendo siempre en cuenta su estado físico».</small></div>
+</div>
+</div></section>
+
+<section id="tratamientos" style="padding-top:0"><div class="w">
+<div class="cab"><h2 data-r>Lo que cuentan sus pacientes</h2><p data-r>Cada fila sale de una reseña de Google. Para cualquier otra consulta, escríbales.</p></div>
+<ul class="serv">
+<li data-r><span class="n">01</span><h3>Periodoncia con láser</h3><p>«Tenía un problema de encías brutal y pensé que perdía 4 dientes»: con el láser, <i>Beatriz G. ha conservado 3</i>.</p></li>
+<li data-r><span class="n">02</span><h3>Mantenimientos y curetajes</h3><p>«Los mantenimientos periódicos/ curetajes los realizan […] utilizando láser no invasivo.» <i>Fernando P., paciente desde 1997.</i></p></li>
+<li data-r><span class="n">03</span><h3>Pacientes mayores</h3><p>El tratamiento se adapta a lo que cada paciente puede tolerar, y explican cada paso y las opciones. <i>Nancy M., cuya madre tiene 97 años.</i></p></li>
+<li data-r><span class="n">04</span><h3>Si viene de otra clínica</h3><p>Marta llegó tras años de «una mala atención en mi boca por parte de otros Odontólogos». <i>Reseña firmada como Clau.</i></p></li>
+</ul>
+</div></section>
+
+<section id="equipo" style="padding-top:0"><div class="w equipo">
+<div>
+<h2 data-r>Quién le atiende</h2>
+<p class="mut" data-r style="margin:14px 0 0">Los nombres que dan sus pacientes en Google.</p>
+<ul class="nombres">
+<li data-r><b>Mariluz</b><span>Citada por Beatriz G.</span></li>
+<li data-r><b>Gabriel</b><span>Citado por Beatriz G.</span></li>
+<li data-r><b>Andrea</b><span>Citada por Beatriz G. y Valeria T.</span></li>
+<li data-r><b>Rubén</b><span>Citado por Beatriz G.</span></li>
+</ul>
+</div>
+<figure class="panel" data-r><img src="gabinete.webp" width="800" height="1067" loading="lazy" alt="Gabinete de Clínica Eire con sillón naranja y cuadro al óleo"><figcaption>Foto de su ficha de Google</figcaption></figure>
+</div></section>
+
+<section class="resenas" id="resenas"><div class="w">
+<div class="cab"><div class="nota-g" data-r><span class="num">5,0</span><div style="padding-bottom:12px;color:#CFE3DE">140 reseñas en Google</div></div>
+<p data-r>Lo que escriben sus pacientes, tal cual. Recortadas donde Google las corta.</p></div>
+<div class="qs">
+<figure class="q g" data-r><blockquote>Un gran equipo: Mariluz, Gabriel, Andrea y Rubén. Gracias a sus tratamientos con láser mi experiencia ha sido estupenda, nada de dolor en tratamientos periodontales y la recuperación ha sido increíblemente rápida. Tenía un problema de encías brutal y pensé que perdía 4 dientes y gracias al láser y su magnífico trabajo he conseguido mantener 3. Los recomiendo sin duda.</blockquote><figcaption><b>Beatriz G.</b>hace 3 semanas</figcaption></figure>
+<figure class="q g" data-r><blockquote>Soy paciente en Clínica Dental Eire desde 1997 y no puedo estar más satisfecho con los resultados obtenidos. Todas y cada una de las intervenciones han resuelto mis problemas dentales entre ellos la periodontitis. Los mantenimientos periódicos/ curetajes los realizan con los instrumentos y técnicas más avanzadas utilizando láser no invasivo. El trato es muy cordial y no puede ser más amable…</blockquote><figcaption><b>Fernando P.</b>hace 2 meses</figcaption></figure>
+<figure class="q" data-r><blockquote>Están atendiendo a mi madre de 97 años y no solo admiro la profesionalidad de todo el equipo, sino también la humanidad y el cariño con los que trabajan. En cada visita se aseguran de que el tratamiento sea el más adecuado para ella, teniendo siempre en cuenta su estado físico y su capacidad para tolerarlo…</blockquote><figcaption><b>Nancy M.</b>hace 2 meses</figcaption></figure>
+<figure class="q" data-r><blockquote>Mi reseña es principalmente en agradecimiento a la Clínica Eire por su profesionalidad y calidad humana. Es un equipo de profesionales que me han atendido con todo el cariño y profesionalidad que les caracteriza del primero al último ante un problema que yo les presentaba de una mala atención en mi boca por parte de otros Odontólogos que me estuvieron tratando durante años…</blockquote><figcaption><b>Clau</b>hace 3 semanas</figcaption></figure>
+<figure class="q" data-r><blockquote>Desde el primer momento se nota la gran profesionalidad y el cuidado con el que trabaja todo el equipo. La ubicación es inmejorable, las instalaciones están muy cuidadas, y cuentan con tecnología y medios de última generación, algo que transmite mucha confianza y seguridad. El trato en la clínica es inmejorable. En mi caso, estoy realizando mi tratamiento con Andrea y no puedo estar más contenta…</blockquote><figcaption><b>Valeria T.</b>hace 3 meses</figcaption></figure>
+</div>
+<p class="fuente">Reseñas públicas de Google Maps. Nombres abreviados.</p>
+</div></section>
+
+<section id="reservar"><div class="w reserva">
+<div>
+<h2 data-r>Pida su cita</h2>
+<p class="mut" data-r style="margin:16px 0 0">Dos preguntas y se abre WhatsApp con el mensaje escrito.</p>
+<ol class="pasos">
+<li data-r><div><b>¿Qué necesita?</b><span>Elija una opción. Si no está, «Otra cosa».</span></div></li>
+<li data-r><div><b>¿Qué día prefiere?</b><span>Solo aparecen los días que abre Clínica Eire.</span></div></li>
+<li data-r><div><b>Usted solo pulsa enviar</b><span>El mensaje le llega directo a la clínica.</span></div></li>
+</ol>
+</div>
+<form class="form" id="f" data-r>
+<p class="et">1 · ¿Qué necesita?</p><div class="opts" id="o1"><button type="button" class="opt" data-v="periodoncia con láser">Periodoncia con láser</button><button type="button" class="opt" data-v="un mantenimiento o curetaje">Mantenimiento / curetaje</button><button type="button" class="opt" data-v="un familiar mayor">Para un familiar mayor</button><button type="button" class="opt" data-v="una si viene de otra clínica">Si viene de otra clínica</button><button type="button" class="opt" data-v="otra consulta">Otra cosa</button></div>
+<p class="et">2 · ¿Qué día prefiere?</p><div class="opts" id="o2"></div>
+<label class="campo"><span>Su nombre</span><input id="fn" autocomplete="given-name" required></label>
+<button class="btn ac" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg><span>Pedir cita por WhatsApp</span></button>
+<p class="nota">Se abre WhatsApp con su mensaje. No guardamos ningún dato.</p>
+</form>
+</div></section>
+
+<section id="donde" style="padding-top:0"><div class="w donde">
+<div>
+<h2 data-r>Horario y ubicación</h2>
+<table class="hor"><tr data-d="0"><th>Lunes</th><td>10:30 – 20:00</td></tr><tr data-d="1"><th>Martes</th><td>10:30 – 20:00</td></tr><tr data-d="2"><th>Miércoles</th><td>10:30 – 20:00</td></tr><tr data-d="3"><th>Jueves</th><td>10:30 – 20:00</td></tr><tr data-d="4"><th>Viernes</th><td>10:30 – 14:30</td></tr><tr data-d="5"><th>Sábado</th><td>12:00 – 16:00</td></tr><tr data-d="6"><th>Domingo</th><td>Cerrado</td></tr></table>
+<dl class="datos">
+<div><dt>Dirección</dt><dd>C. del Conde de Aranda, 20, 1.º derecha (planta 1), 28001 Madrid · Salamanca</dd></div>
+<div><dt>Teléfono</dt><dd><a href="tel:+34600543007">+34 600 54 30 07</a></dd></div>
+<div><dt>Cómo llegar</dt><dd><a href="https://www.google.com/maps/place/Cl%C3%ADnica+Eire/@40.4215953,-3.6854474,17z/data=!3m1!4b1!4m6!3m5!1s0xd422899ae3e2a4b:0x8a6511770cf59556!8m2!3d40.4215953!4d-3.6854474!16s%2Fg%2F1td5sl66" rel="noopener">Abrir en Google Maps</a></dd></div>
+</dl>
+</div>
+<div class="mapa" data-r><iframe loading="lazy" title="Mapa de Clínica Eire" src="https://maps.google.com/maps?q=Cl%C3%ADnica%20Eire%2C%20C.%20del%20Conde%20de%20Aranda%2C%2020%2C%201%20derecha%20Planta%201%2C%20Salamanca%2C%2028001%20Madrid%2C%20Espa%C3%B1a&z=16&output=embed"></iframe></div>
+</div></section>
+
+<section id="preguntas" style="padding-top:0"><div class="w">
+<h2 data-r style="margin-bottom:24px">Preguntas</h2>
+<div class="faq"><details><summary>¿Cuál es el horario?</summary><p>De lunes a jueves, de 10:30 a 20:00. Viernes, de 10:30 a 14:30. Sábado, de 12:00 a 16:00. Domingo, cerrado.</p></details><details><summary>¿Dónde están?</summary><p>C. del Conde de Aranda, 20, 1.º derecha, planta 1, 28001 Madrid (barrio de Salamanca). En Google Maps aparece como «Clínica Eire».</p></details><details><summary>¿Cómo pido una cita?</summary><p>Desde esta página: elija qué necesita y el día, y se abre WhatsApp con el mensaje ya escrito. También puede llamar al +34 600 54 30 07.</p></details></div>
+</div></section>
+
+<section class="fin"><div class="w">
+<h2 data-r>Clínica Eire, en Conde de Aranda 20 y a <mark>un mensaje</mark>.</h2>
+<div class="ctas" data-r><a class="btn ac" href="https://wa.me/34600543007?text=Hola%20Cl%C3%ADnica%20Eire%2C%20les%20escribo%20desde%20su%20p%C3%A1gina%20web."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg><span>Pedir cita por WhatsApp</span></a></div>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Clínica Eire · Madrid</span><span>Muestra de Vitrina Studio · no indexada en Google · se borra si lo pide</span><div class="legal"><details><summary>Aviso legal</summary><p>En cumplimiento del artículo 10 de la Ley 34/2002 (LSSI), esta web es de <b>Clínica Eire</b>, C. del Conde de Aranda, 20, 1 derecha Planta 1, Salamanca, 28001 Madrid, España. Teléfono: +34 600 54 30 07. Titular, NIF y correo de contacto: <i>se completan al publicar la web</i>.</p><p>Los textos, fotos y reseñas son del propio negocio y de su ficha pública de Google. Esta versión es una muestra preparada por Vitrina Studio: no es la web oficial y se borra si el negocio lo pide.</p></details><details><summary>Política de privacidad</summary><p>Esta web no tiene formularios que guarden datos. Si pide cita, se abre WhatsApp (o el teléfono) con el mensaje ya escrito, y el mensaje lo recibe directamente Clínica Eire, que lo usa solo para darle la cita (RGPD, art. 6.1.b). Puede pedir acceso, rectificación o supresión de sus datos escribiendo al mismo número, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p></details><details><summary>Política de cookies</summary><p>Esta web no usa cookies propias, ni de analítica, ni de publicidad. Carga tipografías de Google Fonts, que no instalan cookies. El mapa es de Google Maps: al cargarlo, Google puede usar sus propias cookies (policies.google.com). Si no quiere, puede abrir la dirección en su aplicación de mapas.</p></details></div></div></footer>
+<a class="btn ac flotante" href="https://wa.me/34600543007?text=Hola%20Cl%C3%ADnica%20Eire%2C%20les%20escribo%20desde%20su%20p%C3%A1gina%20web."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg><span>Escríbanos</span></a>
+<div class="barra"><a class="btn ac" href="https://wa.me/34600543007?text=Hola%20Cl%C3%ADnica%20Eire%2C%20les%20escribo%20desde%20su%20p%C3%A1gina%20web."><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.8 1 .9 1.8 1.1 2.1 1.3.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.2 1.3z"/></svg><span>WhatsApp</span></a><a class="btn gh" href="tel:+34600543007"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar</span></a></div>
+
+<script>window.CFG={"wa": "34600543007", "tel": "+34600543007", "nombre": "Clínica Eire", "msg": "Hola {nombre}, quisiera una cita para {serv} {dia}. Mi nombre es {cli}.", "extra_def": "coche", "horario": {"0": [[630, 1200]], "1": [[630, 1200]], "2": [[630, 1200]], "3": [[630, 1200]], "4": [[630, 870]], "5": [[720, 960]], "6": []}};</script>
+<script>
+/* Lo útil (estado abierto/cerrado, formulario) sin librerías externas. */
+(function(){
+  const C=window.CFG, h=C.horario, ahora=new Date(), d=(ahora.getDay()+6)%7, min=ahora.getHours()*60+ahora.getMinutes();
+  const DIAS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+  const f=m=>{m%=1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+  const fila=document.querySelector('.hor tr[data-d="'+d+'"]'); if(fila) fila.classList.add('hoy');
+  let txt=null, abierto=false;
+  if(h&&Array.isArray(h[d])){
+    const tr=h[d], a=tr.find(([x,y])=>min>=x&&min<y);
+    if(a){txt='Abierto ahora · cierra a las '+f(a[1]);abierto=true}
+    else{const s=tr.find(([x])=>x>min); if(s) txt='Cerrado ahora · abre hoy a las '+f(s[0]);
+      else for(let k=1;k<8;k++){const dd=(d+k)%7;if(h[dd]&&h[dd].length){txt='Cerrado ahora · abre '+(k===1?'mañana':'el '+DIAS[dd])+' a las '+f(h[dd][0][0]);break}}}
+  }
+  const est=document.getElementById('estado'), vivo=document.getElementById('vivo');
+  if(txt){est.textContent=txt; if(!abierto) vivo.classList.add('no')} else vivo.style.display='none';
+  const corto=['dom','lun','mar','mié','jue','vie','sáb'], largo=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], o2=document.getElementById('o2');
+  for(let k=0,n=0;k<12&&n<5;k++){const x=new Date(ahora);x.setDate(x.getDate()+k);const dd=(x.getDay()+6)%7;
+    if(h&&Array.isArray(h[dd])&&!h[dd].length) continue;
+    const b=document.createElement('button');b.type='button';b.className='opt';
+    b.dataset.v=k===0?'hoy':k===1?'mañana':'el '+largo[x.getDay()]+' '+x.getDate();
+    b.textContent=k===0?'Hoy':k===1?'Mañana':corto[x.getDay()]+' '+x.getDate();o2.appendChild(b);n++}
+  document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+  document.getElementById('f').addEventListener('submit',ev=>{ev.preventDefault();
+    const v=id=>(document.querySelector('#'+id+' .on')||{dataset:{v:''}}).dataset.v;
+    const m=C.msg.replace('{nombre}',C.nombre).replace('{serv}',v('o1')||'una consulta').replace('{dia}',v('o2')||'el día que me indiquen')
+      .replace('{cli}',document.getElementById('fn').value.trim()||'—');
+    location.href=C.wa?'https://wa.me/'+C.wa+'?text='+encodeURIComponent(m):'tel:'+C.tel});
+  if(location.hash==='#medir'){const av=()=>{const a=document.documentElement.scrollHeight;document.documentElement.setAttribute('data-alto',a);if(parent!==window)parent.postMessage({alto:a},'*')};addEventListener('load',av);document.fonts.ready.then(av);setTimeout(av,1500)}
+
+  /* Microinteracciones (4): aparición al bajar, cinta, filas de tratamientos al pasar el ratón, FAQ. */
+  const quieto=location.hash==='#captura'||location.hash==='#medir'||!('IntersectionObserver' in window);
+  if(!quieto){
+    document.documentElement.classList.add('js');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
