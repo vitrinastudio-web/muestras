@@ -1,0 +1,271 @@
+/* HR Constructora · hr.js · Vitrina Studio
+   JS propio y ligero (sin librerías). Microinteracciones elegidas (diseno/microinteracciones.md):
+   3 pulso del WhatsApp cada 6 s (CSS) · 4 check y sacudida en el formulario ·
+   5 aviso "Mensaje listo" antes de abrir WhatsApp.
+   Firma de la web: el hero "del plano a la obra" (arrastrable) y la obra 3D que avanza con el scroll (obra3d.js).
+   ?captura o prefers-reduced-motion = todo quieto y visible. */
+(() => {
+  const html = document.documentElement;
+  const params = new URLSearchParams(location.search);
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('captura');
+  html.classList.add('js');
+  if (quieto) html.classList.add('quieto');
+  const es = (html.lang || 'es').startsWith('es');
+  const t = (a, b) => (es ? a : b);
+  window.HR = { quieto, es };
+
+  /* ---- Aviso ("Mensaje listo") ---- */
+  const aviso = document.querySelector('.aviso');
+  let avisoT;
+  const avisar = (txt) => {
+    if (!aviso) return;
+    aviso.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' + txt;
+    aviso.classList.add('visible'); clearTimeout(avisoT);
+    avisoT = setTimeout(() => aviso.classList.remove('visible'), 2200);
+  };
+
+  /* ---- Navegación ---- */
+  const nav = document.querySelector('.nav');
+  const waFlot = document.querySelector('.wa-flotante');
+  let ultimaY = 0;
+  const alScroll = () => {
+    const y = scrollY;
+    if (nav) {
+      nav.classList.toggle('is-scrolled', y > 30);
+      if (!nav.classList.contains('nav--abierto')) {
+        if (y > 500 && y > ultimaY + 4) nav.classList.add('is-hidden');
+        else if (y < ultimaY - 4 || y < 500) nav.classList.remove('is-hidden');
+      }
+    }
+    if (waFlot) waFlot.classList.toggle('visible', y > innerHeight * 0.5);
+    ultimaY = y;
+  };
+  addEventListener('scroll', alScroll, { passive: true }); alScroll();
+  const bMenu = nav && nav.querySelector('.nav__menu');
+  if (bMenu) {
+    bMenu.addEventListener('click', () => {
+      const ab = nav.classList.toggle('nav--abierto');
+      bMenu.setAttribute('aria-expanded', ab);
+      document.body.style.overflow = ab ? 'hidden' : '';
+    });
+    addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('nav--abierto')) bMenu.click(); });
+  }
+  const aqui = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.nav__links a').forEach((a) => {
+    const h = (a.getAttribute('href') || '').split('/').pop();
+    if (h === aqui) a.setAttribute('aria-current', 'page');
+  });
+
+  /* ---- Contadores (dígitos escalonados, 900 ms) ---- */
+  const contar = (el) => {
+    const fin = parseFloat(el.dataset.count); if (isNaN(fin)) return;
+    if (quieto) { el.textContent = fin.toLocaleString(html.lang); return; }
+    const t0 = performance.now(), d = 900;
+    const paso = (ahora) => {
+      const k = Math.min(1, (ahora - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(fin * e).toLocaleString(html.lang);
+      if (k < 1) requestAnimationFrame(paso);
+    };
+    requestAnimationFrame(paso);
+  };
+
+  /* ---- Apariciones ---- */
+  const vistos = '[data-reveal]';
+  if ('IntersectionObserver' in window && !quieto) {
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      const el = en.target; el.classList.add('visto');
+      if (el.dataset.count) contar(el);
+      io.unobserve(el);
+    }), { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    document.querySelectorAll(vistos).forEach((el) => {
+      io.observe(el);
+    });
+  } else document.querySelectorAll(vistos).forEach((el) => el.classList.add('visto'));
+  // Red de seguridad para lo que ya se ve al cargar
+  requestAnimationFrame(() => document.querySelectorAll('.hero [data-reveal],.cabecera [data-reveal]').forEach((el) => el.classList.add('visto')));
+
+  /* ---- Hero: del plano a la obra (barrido al cargar y luego arrastrable) ---- */
+  const visual = document.querySelector('[data-plano]');
+  if (visual) {
+    const set = (pct) => visual.style.setProperty('--corte', pct.toFixed(2) + '%');
+    const finalPct = innerWidth < 900 ? 46 : 40;
+    if (quieto) { set(finalPct); visual.classList.add('listo'); }
+    else {
+      set(100);
+      const anim = (de, a, dur, luego) => {
+        const t0 = performance.now();
+        const f = (n) => {
+          if (visual.classList.contains('tocado')) return;
+          const k = Math.min(1, (n - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+          set(de + (a - de) * e);
+          if (k < 1) requestAnimationFrame(f); else if (luego) luego();
+        };
+        requestAnimationFrame(f);
+      };
+      const empezar = () => setTimeout(() => anim(100, 0, 1900, () => setTimeout(() => anim(0, finalPct, 900, () => visual.classList.add('listo')), 500)), 900);
+      const img = visual.querySelector('.capa-obra img');
+      if (img && !img.complete) img.addEventListener('load', empezar, { once: true }); else empezar();
+    }
+    let arrastrando = false;
+    const mover = (e) => {
+      const r = visual.getBoundingClientRect();
+      set(Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100)));
+    };
+    visual.addEventListener('pointerdown', (e) => { arrastrando = true; visual.classList.add('tocado', 'listo'); mover(e); });
+    addEventListener('pointermove', (e) => { if (arrastrando) mover(e); }, { passive: true });
+    addEventListener('pointerup', () => { arrastrando = false; });
+    addEventListener('pointercancel', () => { arrastrando = false; });
+  }
+
+  /* ---- Carril de obras ---- */
+  const pista = document.querySelector('[data-carril]');
+  if (pista) {
+    const dx = () => (pista.querySelector('.obra-card')?.getBoundingClientRect().width || 320) + 24;
+    document.querySelector('[data-carril-adelante]')?.addEventListener('click', () => pista.scrollBy({ left: dx(), behavior: quieto ? 'auto' : 'smooth' }));
+    document.querySelector('[data-carril-atras]')?.addEventListener('click', () => pista.scrollBy({ left: -dx(), behavior: quieto ? 'auto' : 'smooth' }));
+  }
+
+  /* ---- Galería: filtros ---- */
+  const botonesF = document.querySelectorAll('[data-filtro]');
+  const figs = document.querySelectorAll('[data-galeria] figure');
+  const filtrar = (cat) => {
+    botonesF.forEach((b) => b.setAttribute('aria-pressed', b.dataset.filtro === cat));
+    figs.forEach((f) => { f.hidden = !(cat === 'todas' || (f.dataset.cat || '').split(' ').includes(cat)); });
+  };
+  botonesF.forEach((b) => b.addEventListener('click', () => filtrar(b.dataset.filtro)));
+  if (botonesF.length) {
+    const ver = params.get('ver');
+    if (ver && [...botonesF].some((b) => b.dataset.filtro === ver)) { filtrar(ver); document.getElementById('galeria')?.scrollIntoView(); }
+  }
+
+  /* ---- Visor de fotos ---- */
+  const conVisor = [...document.querySelectorAll('[data-visor] figure, figure[data-visor]')];
+  if (conVisor.length) {
+    const v = document.createElement('div'); v.className = 'visor'; v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', t('Foto ampliada', 'Enlarged photo'));
+    v.innerHTML = '<button class="visor__cerrar" type="button" aria-label="' + t('Cerrar', 'Close') + '">×</button><img alt=""><div class="visor__pie"><span></span><div class="visor__nav"><button type="button" data-v="-1" aria-label="' + t('Anterior', 'Previous') + '">‹</button><button type="button" data-v="1" aria-label="' + t('Siguiente', 'Next') + '">›</button></div></div>';
+    document.body.appendChild(v);
+    const vi = v.querySelector('img'), vp = v.querySelector('.visor__pie span');
+    let idx = 0, origen = null;
+    const lista = () => conVisor.filter((f) => !f.hidden);
+    const mostrar = (i) => {
+      const l = lista(); idx = (i + l.length) % l.length; const f = l[idx], im = f.querySelector('img');
+      vi.src = im.currentSrc || im.src; vi.alt = im.alt;
+      const enlace = f.dataset.enlace ? ' · <a href="' + f.dataset.enlace + '" target="_blank" rel="noopener">' + t('Ver en Instagram', 'View on Instagram') + '</a>' : '';
+      vp.innerHTML = (f.dataset.pie || im.alt) + enlace;
+    };
+    const abrir = (f) => { origen = document.activeElement; mostrar(lista().indexOf(f)); v.classList.add('abierto'); document.body.style.overflow = 'hidden'; v.querySelector('.visor__cerrar').focus(); };
+    const cerrar = () => { v.classList.remove('abierto'); document.body.style.overflow = ''; if (origen) origen.focus(); };
+    conVisor.forEach((f) => {
+      f.tabIndex = 0; f.setAttribute('role', 'button');
+      f.addEventListener('click', () => abrir(f));
+      f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(f); } });
+    });
+    v.querySelector('.visor__cerrar').addEventListener('click', cerrar);
+    v.addEventListener('click', (e) => { if (e.target === v) cerrar(); });
+    v.querySelectorAll('[data-v]').forEach((b) => b.addEventListener('click', () => mostrar(idx + +b.dataset.v)));
+    addEventListener('keydown', (e) => {
+      if (!v.classList.contains('abierto')) return;
+      if (e.key === 'Escape') cerrar(); if (e.key === 'ArrowRight') mostrar(idx + 1); if (e.key === 'ArrowLeft') mostrar(idx - 1);
+    });
+  }
+
+  /* ---- Cotiza por pasos → WhatsApp ---- */
+  const form = document.querySelector('form[data-cotiza]');
+  if (form) {
+    const pasos = [...form.querySelectorAll('.paso-f')];
+    const barras = [...form.querySelectorAll('.progreso i')];
+    const err = form.querySelector('.error');
+    const burbuja = document.querySelector('[data-burbuja]');
+    const wa = form.dataset.wa;
+    let actual = 0;
+    const val = (n) => { const el = form.elements[n]; if (!el) return ''; if (el instanceof RadioNodeList) return el.value; return (el.value || '').trim(); };
+    const etiqueta = (n) => { const c = form.querySelector('input[name="' + n + '"]:checked'); return c ? c.dataset.txt || c.value : ''; };
+    const mensaje = () => {
+      const nombre = val('nombre'), tipo = etiqueta('tipo'), terreno = etiqueta('terreno'), zona = etiqueta('zona');
+      const m2 = val('m2'), hab = etiqueta('habitaciones'), plazo = etiqueta('plazo'), det = val('detalle');
+      const L = [];
+      L.push(t('Hola HR Constructora', 'Hi HR Constructora') + (nombre ? t(', soy ', ', this is ') + nombre : '') + '.');
+      L.push(t('Quiero cotizar: ', 'I would like a quote for: ') + (tipo || '…'));
+      if (terreno) L.push(t('Terreno: ', 'Plot: ') + terreno + (zona ? ' · ' + zona : ''));
+      if (m2 || hab) L.push(t('Tamaño: ', 'Size: ') + [m2 ? m2 + ' m²' : '', hab ? hab + t(' habitaciones', ' bedrooms') : ''].filter(Boolean).join(' · '));
+      if (plazo) L.push(t('Plazo: ', 'Timeline: ') + plazo);
+      if (det) L.push(det);
+      L.push(t('(Enviado desde la web)', '(Sent from the website)'));
+      return L.join('\n');
+    };
+    const pintar = () => { if (burbuja) burbuja.textContent = mensaje(); };
+    form.addEventListener('input', pintar); form.addEventListener('change', pintar);
+    const ir = (i) => {
+      actual = i;
+      pasos.forEach((p, k) => { p.hidden = k !== i; });
+      barras.forEach((b, k) => b.classList.toggle('on', k <= i));
+      if (err) err.textContent = '';
+      const foco = pasos[i].querySelector('h2'); if (foco) { foco.tabIndex = -1; foco.focus({ preventScroll: true }); }
+      const top = form.getBoundingClientRect().top + scrollY - 120; if (scrollY > top) scrollTo({ top, behavior: quieto ? 'auto' : 'smooth' });
+    };
+    const fallo = (txt) => {
+      if (err) err.textContent = txt;
+      const p = pasos[actual]; p.classList.remove('sacude'); void p.offsetWidth; p.classList.add('sacude');
+    };
+    const valido = () => {
+      const req = (pasos[actual].dataset.requiere || '').split(' ').filter(Boolean);
+      for (const n of req) {
+        if (n === 'consiente') { if (!form.elements.consiente.checked) { fallo(t('Marca la casilla de privacidad para continuar.', 'Tick the privacy box to continue.')); return false; } continue; }
+        if (!val(n)) { fallo(n === 'nombre' ? t('Escribe tu nombre para que HR sepa con quién habla.', 'Add your name so HR knows who they are talking to.') : t('Elige una opción para seguir.', 'Pick an option to continue.')); return false; }
+      }
+      return true;
+    };
+    form.querySelectorAll('[data-siguiente]').forEach((b) => b.addEventListener('click', () => { if (valido()) ir(actual + 1); }));
+    form.querySelectorAll('[data-atras]').forEach((b) => b.addEventListener('click', () => ir(Math.max(0, actual - 1))));
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!valido()) return;
+      const txt = mensaje();
+      const url = 'https://wa.me/' + wa + '?text=' + encodeURIComponent(txt);
+      try { localStorage.setItem('hr-consentimiento', JSON.stringify({ fecha: new Date().toISOString(), pagina: location.pathname, version: 'privacidad-v1-muestra', finalidad: 'cotizacion' })); } catch (_) {}
+      const fin = form.querySelector('[data-final]');
+      fin.querySelector('[data-abrir]').href = url;
+      fin.querySelector('[data-resumen]').textContent = txt;
+      ir(pasos.indexOf(fin));
+      requestAnimationFrame(() => fin.classList.add('visible-ok'));
+      avisar(t('Mensaje listo para HR', 'Message ready for HR'));
+      setTimeout(() => { window.open(url, '_blank', 'noopener'); }, 1100);
+    });
+    const tipo = params.get('tipo');
+    if (tipo) { const r = form.querySelector('input[name="tipo"][value="' + tipo + '"]'); if (r) r.checked = true; }
+    ir(0); pintar();
+  }
+
+  /* ---- Mi obra: seguimiento por código (datos de ejemplo) ---- */
+  const seg = document.querySelector('form[data-seguimiento]');
+  if (seg) {
+    const D = {
+      'HR-0412': { pct: 72, nombre: t('Casa en Isla Mocolí (ejemplo)', 'Home in Isla Mocolí (example)'), nota: t('Esta semana: porcelanato de planta baja y muebles de cocina.', 'This week: ground-floor tiles and kitchen units.'),
+        fases: [['hecho', t('Planos aprobados', 'Plans approved'), t('Enero 2026', 'January 2026')], ['hecho', t('Cimentación', 'Foundations'), t('Febrero 2026', 'February 2026')], ['hecho', t('Estructura y obra gris', 'Structure and shell'), t('Abril 2026', 'April 2026')], ['actual', t('Acabados', 'Finishes'), t('En curso', 'In progress')], ['pendiente', t('Entrega de llaves', 'Key handover'), t('Te avisamos por WhatsApp', 'We will message you on WhatsApp')]] },
+      'HR-1120': { pct: 18, nombre: t('Casa en terreno propio (ejemplo)', 'Home on own plot (example)'), nota: t('Replanteo listo. Fundiendo plintos y cadenas.', 'Setting out done. Pouring footings and ground beams.'),
+        fases: [['hecho', t('Planos aprobados', 'Plans approved'), t('Octubre 2026', 'October 2026')], ['actual', t('Cimentación', 'Foundations'), t('En curso', 'In progress')], ['pendiente', t('Estructura y obra gris', 'Structure and shell'), ''], ['pendiente', t('Acabados', 'Finishes'), ''], ['pendiente', t('Entrega de llaves', 'Key handover'), '']] },
+      'HR-0907': { pct: 100, nombre: t('Casa en Isla Celeste (ejemplo)', 'Home in Isla Celeste (example)'), nota: t('¡Entregada! Gracias por confiar en nosotros.', 'Handed over! Thank you for trusting us.'),
+        fases: [['hecho', t('Planos aprobados', 'Plans approved'), ''], ['hecho', t('Cimentación', 'Foundations'), ''], ['hecho', t('Estructura y obra gris', 'Structure and shell'), ''], ['hecho', t('Acabados', 'Finishes'), ''], ['hecho', t('Entrega de llaves', 'Key handover'), t('Septiembre 2026', 'September 2026')]] },
+    };
+    const out = document.querySelector('[data-resultado]');
+    const errS = seg.querySelector('.error');
+    const buscar = (cod) => {
+      cod = (cod || '').trim().toUpperCase().replace(/\s+/g, '');
+      if (!/^HR-/.test(cod) && /^\d+$/.test(cod)) cod = 'HR-' + cod;
+      const o = D[cod];
+      if (!o) { errS.textContent = t('No encontramos ese código. Prueba con uno de ejemplo.', "We couldn't find that code. Try one of the examples."); seg.classList.remove('sacude'); void seg.offsetWidth; seg.classList.add('sacude'); return; }
+      errS.textContent = '';
+      out.hidden = false;
+      out.querySelector('[data-r-nombre]').textContent = o.nombre;
+      out.querySelector('[data-r-codigo]').textContent = cod;
+      const p = out.querySelector('[data-r-pct]'); p.dataset.count = o.pct; contar(p);
+      const m = out.querySelector('.medidor'); m.style.setProperty('--pct', '0%'); requestAnimationFrame(() => requestAnimationFrame(() => m.style.setProperty('--pct', o.pct + '%')));
+      out.querySelector('[data-r-nota]').textContent = o.nota;
+      out.querySelector('.tiempo').innerHTML = o.fases.map(([c, n, f]) => '<li class="' + c + '"><strong>' + n + '</strong><span>' + (f || (c === 'pendiente' ? t('Pendiente', 'Pending') : '')) + '</span></li>').join('');
+    };
+    seg.addEventListener('submit', (e) => { e.preventDefault(); buscar(seg.elements.codigo.value); });
+    document.querySelectorAll('[data-codigo]').forEach((b) => b.addEventListener('click', () => { seg.elements.codigo.value = b.dataset.codigo; buscar(b.dataset.codigo); }));
+    if (params.get('codigo')) { seg.elements.codigo.value = params.get('codigo'); buscar(params.get('codigo')); }
+  }
+})();
