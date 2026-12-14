@@ -244,3 +244,13 @@ h1,h2,h3{font-weight:500;letter-spacing:-.01em;line-height:1.05}
 .mapa__rotulo{position:absolute;left:14px;bottom:12px;font-size:.78rem;color:var(--tinta-2);background:var(--superficie);padding:4px 8px;border-radius:4px}
 @media (min-width:921px){.nav__links li:last-child{display:none}}
 @media (min-width:761px){.fila__ir{grid-column:4}}
+
+/* Arreglos juez ronda 2 (14-dic) */
+.resena footer span:last-child{color:var(--acento);letter-spacing:.5px}
+@media (max-width:760px){
+  .cal__rejilla{grid-template-columns:repeat(7,minmax(0,1fr));gap:0}
+  .cal__rejilla > *{min-height:44px}
+  .panel{padding-left:14px;padding-right:14px}
+  .nav--abierto .nav__links a{display:flex;align-items:center;min-height:44px;padding:0 4px}
+  label:has(input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:44px}
+}
