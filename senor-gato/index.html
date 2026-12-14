@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="es" class="cat-barberia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Barbería / peluquería de caballeros &quot;Señor gato&quot; · Barbería de caballeros · Retiro</title>
+<meta name="description" content="Barbería / peluquería de caballeros &quot;Señor gato&quot;: Barbería de caballeros · Retiro. 4,9 en Google (267 reseñas).">
+<meta name="theme-color" content="#f2eee7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Tokens (cumple web-premium/diseno/prohibiciones.md): un acento, sin degradados, radios 6-8 px, sombras pequeñas, sin cristal. */
+:root{
+  --fondo:#f2eee7;--tinta:#17140f;--oscuro:#17140f;--acento:#b8402b;--marca:#f0c24b;
+  --papel:#fff;--mut:color-mix(in srgb,var(--tinta) 62%,var(--fondo));--linea:color-mix(in srgb,var(--tinta) 13%,var(--fondo));
+  --ft:'Bricolage Grotesque',system-ui,sans-serif;--fb:'Inter Tight',system-ui,sans-serif;--fm:inherit;--pt:800;--tt:-.045em;--tx:none;
+  --r:8px;--rs:6px;--sombra:0 1px 3px rgba(0,0,0,.10),0 2px 8px rgba(0,0,0,.06);--ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:17px/1.55 var(--fb);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:inherit}img,svg{display:block;max-width:100%}
+::selection{background:var(--marca);color:var(--oscuro)}
+:focus-visible{outline:2.5px solid var(--acento);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--ft);font-weight:var(--pt);letter-spacing:var(--tt);text-transform:var(--tx);line-height:1;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,60px)}
+h3{font-size:clamp(20px,2vw,25px);line-height:1.15;letter-spacing:-.01em}
+p{text-wrap:pretty}
+mark{background:none;color:var(--acento);font-family:var(--fm);font-style:normal}
+.w{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;letter-spacing:.02em;color:var(--mut);margin:0 0 22px}
+.mut{color:var(--mut)}
+section{padding:104px 0}
+[data-r]{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js [data-r]:not(.in){opacity:0;transform:translateY(18px)}
+
+/* aviso para el dueño */
+.dueno{background:var(--oscuro);color:color-mix(in srgb,#fff 72%,var(--oscuro));font-size:13px;line-height:1.4;text-align:center;padding:9px 16px}
+.dueno b{color:#fff;font-weight:600}
+
+/* nav fija y sólida */
+.nav{position:sticky;top:0;z-index:40;background:var(--fondo);border-bottom:1px solid var(--linea)}
+.navin{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1180px;margin:0 auto;padding:12px 28px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--ft);font-weight:var(--pt);font-size:18px;min-width:0}
+.marca span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.links{display:flex;gap:26px;font-size:14.5px;font-weight:500}.links a{text-decoration:none;color:var(--mut);transition:color .2s}.links a:hover{color:var(--tinta)}
+
+.btn{--bg:var(--oscuro);--fg:#fff;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 22px;border-radius:var(--rs);background:var(--bg);color:var(--fg);font:600 15.5px/1 var(--fb);text-decoration:none;border:0;cursor:pointer;transition:background .2s,transform .2s,box-shadow .2s;white-space:nowrap}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{box-shadow:var(--sombra)}.btn:active{transform:scale(.98)}
+.btn.ac{--bg:var(--acento)}
+.btn.gh{--bg:transparent;--fg:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea)}.btn.gh:hover{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.btn.sm{padding:11px 16px;font-size:14px}
+
+/* portada asimétrica: texto a la izquierda, foto real o bloque tipográfico a la derecha */
+.hero{padding:72px 0 88px}
+.hero .w{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.hero h1{font-size:clamp(42px,6vw,80px);max-width:11em}
+.lede{margin:28px 0 32px;max-width:32em;padding-left:18px;border-left:2px solid var(--acento)}
+.lede q{display:block;font-size:clamp(18px,1.7vw,21px);line-height:1.4;quotes:"«" "»"}
+.lede small{display:block;margin-top:8px;font-size:14px;color:var(--mut)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.trust{list-style:none;padding:0;margin:28px 0 0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--mut)}
+.trust b{color:var(--tinta)}
+.vivo{width:8px;height:8px;border-radius:50%;background:#2f8f5b}
+.vivo.no{background:#b4442c}
+.panel{position:relative;margin:0;border-radius:var(--r);overflow:hidden;background:var(--oscuro);color:#fff;box-shadow:var(--sombra)}
+.panel.foto{aspect-ratio:4/5}
+.panel.foto img{width:100%;height:100%;object-fit:cover;object-position:center}
+.panel figcaption{position:absolute;left:12px;bottom:12px;background:var(--papel);color:var(--mut);border-radius:var(--rs);padding:6px 10px;font-size:13px}
+.panel.tipo{padding:34px;display:flex;flex-direction:column;gap:26px;min-height:420px;justify-content:space-between}
+.tipo .k{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,#fff 62%,var(--oscuro))}
+.tipo .big{font-family:var(--ft);font-weight:var(--pt);text-transform:var(--tx);letter-spacing:var(--tt);font-size:clamp(40px,4.6vw,64px);line-height:.95;margin:0;color:var(--marca);overflow-wrap:anywhere}
+.tipo blockquote{margin:0;font-size:18px;line-height:1.45;quotes:"«" "»"}
+.tipo blockquote small{display:block;margin-top:8px;font-size:13.5px;color:color-mix(in srgb,#fff 60%,var(--oscuro))}
+.tipo .pnota{display:flex;align-items:baseline;gap:12px;border-top:1px solid color-mix(in srgb,#fff 16%,var(--oscuro));padding-top:18px;font-size:14.5px;color:color-mix(in srgb,#fff 70%,var(--oscuro))}
+.tipo .pnota b{font-family:var(--ft);font-size:44px;line-height:1;color:#fff;font-weight:var(--pt)}
+
+/* cinta de frases de sus reseñas */
+.cinta{padding:26px 0;overflow:hidden;border-block:1px solid var(--linea)}
+.pista{display:flex;width:max-content;animation:cinta 70s linear infinite}
+.cinta:hover .pista{animation-play-state:paused}
+.pista span{font-family:var(--ft);font-weight:var(--pt);text-transform:var(--tx);letter-spacing:var(--tt);font-size:clamp(20px,2.4vw,30px);white-space:nowrap;padding:0 26px;display:flex;align-items:center;gap:26px}
+.pista span:after{content:"";width:26px;height:2px;background:var(--acento)}
+@keyframes cinta{to{transform:translateX(-50%)}}
+
+/* por qué: rejilla de datos reales, celdas de distinto tamaño */
+.cab{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end;margin-bottom:42px}
+.cab p{margin:0;color:var(--mut);font-size:18px;max-width:30em}
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(170px,auto);gap:12px}
+.cel{background:var(--papel);border-radius:var(--r);padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;border:1px solid var(--linea)}
+.cel.ancha{grid-column:span 2}.cel.alta{grid-row:span 2}
+.cel.osc{background:var(--oscuro);color:#fff;border:0}.cel.ac{background:var(--marca);border:0;color:var(--oscuro)}
+.num{font-family:var(--ft);font-weight:var(--pt);font-size:clamp(60px,7vw,100px);line-height:.85;letter-spacing:-.03em}
+.cel small{font-size:14.5px;color:inherit;opacity:.75}
+.cel blockquote{margin:0;font-family:var(--ft);font-size:clamp(20px,2vw,26px);line-height:1.25;font-weight:var(--pt);text-transform:none;letter-spacing:-.01em}
+.cel .rasgo{font-weight:600;font-size:18px;line-height:1.25}
+.cel .ico{width:40px;height:40px;border-radius:var(--rs);background:var(--fondo);display:grid;place-items:center;color:var(--acento)}
+.cel .ico svg{width:22px;height:22px}
+
+/* servicios o lo que destacan: filas numeradas */
+.serv{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.serv li{display:grid;grid-template-columns:70px 1fr 1.25fr;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--linea);transition:background .3s,padding .3s var(--ease)}
+.serv li:hover{background:var(--papel);padding-left:14px;padding-right:14px}
+.serv .n{font-family:var(--ft);font-weight:var(--pt);font-size:19px;color:var(--acento)}
+.serv h3{font-size:clamp(22px,2.4vw,32px)}
+.serv p{margin:0;color:var(--mut)}
+.serv p i{font-style:normal;font-size:14px;opacity:.85}
+
+/* reseñas */
+.resenas{background:var(--oscuro);color:#fff}
+.resenas .cab p{color:color-mix(in srgb,#fff 66%,var(--oscuro))}
+.nota-g{display:flex;align-items:flex-end;gap:18px}
+.nota-g .num{font-size:clamp(80px,11vw,150px)}
+.qs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-items:start}
+.q{margin:0;padding:26px;border-radius:var(--r);background:color-mix(in srgb,#fff 5%,var(--oscuro));border:1px solid color-mix(in srgb,#fff 12%,var(--oscuro));display:flex;flex-direction:column}
+.q:first-child{grid-row:span 2}
+.q blockquote{margin:0 0 20px;font-size:16.5px;line-height:1.55}
+.q:first-child blockquote{font-family:var(--ft);font-size:21px;line-height:1.4;text-transform:none;letter-spacing:0}
+.q figcaption{font-size:14px;color:color-mix(in srgb,#fff 62%,var(--oscuro))}
+.q figcaption b{color:#fff;font-weight:600;margin-right:8px}
+.fuente{font-size:13px;margin:22px 0 0;color:color-mix(in srgb,#fff 52%,var(--oscuro))}
+
+/* galería */
+.gal{display:grid;grid-template-columns:1.3fr 1fr;grid-auto-rows:1fr;gap:12px;height:min(72vh,620px)}
+.gal figure{margin:0;border-radius:var(--r);overflow:hidden;position:relative;background:var(--linea)}
+.gal.g3 figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:12px;bottom:12px;background:var(--papel);border-radius:var(--rs);padding:6px 10px;font-size:13px;font-weight:600}
+
+/* reservar */
+.reserva{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:start}
+.pasos{list-style:none;margin:32px 0 0;padding:0;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--linea)}
+.pasos li:before{content:counter(p,decimal-leading-zero);font-family:var(--ft);font-weight:var(--pt);font-size:22px;color:var(--acento)}
+.pasos b{display:block;font-size:17px}.pasos span{color:var(--mut);font-size:15.5px}
+.form{background:var(--papel);border-radius:var(--r);padding:32px;border:1px solid var(--linea);box-shadow:var(--sombra)}
+.form .et{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:0 0 12px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.opt{font:500 15px/1 var(--fb);padding:12px 16px;border-radius:var(--rs);border:0;box-shadow:inset 0 0 0 1.5px var(--linea);background:transparent;color:var(--tinta);cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.opt:hover{box-shadow:inset 0 0 0 1.5px var(--tinta)}
+.opt.on{background:var(--oscuro);color:#fff;box-shadow:none}
+.campo{display:block;margin-bottom:18px}.campo span{display:block;font-size:14px;font-weight:600;margin-bottom:7px}
+.campo input{width:100%;font:16px var(--fb);padding:14px 16px;border:0;box-shadow:inset 0 0 0 1.5px var(--linea);border-radius:var(--rs);background:var(--fondo);color:var(--tinta)}
+.campo input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--acento)}
+.form .btn{width:100%;margin-top:4px;padding:18px}
+.nota{font-size:13px;color:var(--mut);margin:12px 0 0;text-align:center}
+.telgrande{font-family:var(--ft);font-weight:var(--pt);font-size:clamp(30px,3.6vw,44px);letter-spacing:-.01em;text-decoration:none;display:block;margin:6px 0 18px}
+
+/* dónde */
+.donde{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:stretch}
+.hor{width:100%;border-collapse:collapse;font-size:16px;margin-top:18px}
+.hor th,.hor td{text-align:left;padding:12px 0;border-bottom:1px solid var(--linea);font-weight:400}
+.hor td{text-align:right;font-variant-numeric:tabular-nums}
+.hor tr.hoy th,.hor tr.hoy td{font-weight:700}.hor tr.hoy th:after{content:"hoy";margin-left:10px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--marca);color:var(--oscuro);padding:3px 7px;border-radius:4px}
+.datos{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:30px}
+.datos dt{font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.datos dd{margin:3px 0 0;font-size:15.5px}
+.mapa{border-radius:var(--r);overflow:hidden;min-height:420px;background:var(--linea);position:relative}
+.mapa iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.35) contrast(1.05)}
+
+/* preguntas */
+.faq{max-width:860px}
+.faq details{border-bottom:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:clamp(18px,1.8vw,21px);font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:28px;font-weight:300;transition:transform .35s var(--ease)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:var(--mut);max-width:44em}
+
+/* cierre */
+.fin{padding:120px 0}
+.fin h2{font-size:clamp(40px,6.5vw,92px);max-width:12em;margin:0 0 32px}
+footer{border-top:1px solid var(--linea);padding:30px 0 120px;font-size:13.5px;color:var(--mut)}
+footer .w{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.legal{flex-basis:100%;display:flex;gap:8px 22px;flex-wrap:wrap}.legal details{font-size:13px}.legal summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px}.legal details[open]{flex-basis:100%}.legal p{margin:8px 0 0;max-width:70ch;line-height:1.55}
+
+/* botón flotante y barra móvil */
+.flotante{position:fixed;right:20px;bottom:20px;z-index:50;box-shadow:var(--sombra)}
+.barra{display:none}
+
+@media (max-width:900px){
+  body{font-size:16px}section{padding:72px 0}
+  .w{padding:0 20px}.navin{padding:10px 20px}
+  .links{display:none}
+  .hero{padding:40px 0 56px}.hero .w{grid-template-columns:1fr;gap:36px}.hero h1{font-size:clamp(38px,10.5vw,60px)}
+  .ctas .btn{flex:1 1 100%}
+  .cab,.reserva,.donde{grid-template-columns:1fr;gap:20px}
+}
+@media (max-width:600px){
+  .panel.foto{aspect-ratio:4/3}.panel.tipo{min-height:0;padding:26px;gap:20px}.tipo .big{font-size:clamp(30px,9vw,42px)}
+  .bento{grid-template-columns:1fr 1fr}.cel.ancha{grid-column:span 2}.cel.alta{grid-row:auto}
+  .serv li{grid-template-columns:40px 1fr;gap:6px 12px;padding:20px 0}.serv li p{grid-column:2}
+  .serv li:hover{padding:20px 0}
+  .qs,.gal{grid-template-columns:1fr}.q:first-child{grid-row:auto}.gal{height:auto;grid-auto-rows:auto}.gal figure{aspect-ratio:4/3}.gal.g3 figure:first-child{grid-row:auto}
+  .form{padding:22px}
+  .mapa{min-height:320px}
+  .flotante{display:none}
+  .barra{display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:10px;z-index:50;padding:7px;border-radius:var(--r);background:var(--oscuro);box-shadow:var(--sombra)}
+  .barra .btn{flex:1;padding:14px 10px}.barra .btn.gh{--fg:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.25)}
+  .fin{padding:84px 0}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="dueno">Muestra para <b>Señor Gato</b>: así le verían quienes le buscan en Google. Preparada por Vitrina Studio con sus datos públicos. No es la web oficial.</div>
+
+<header class="nav"><div class="navin">
+<a class="marca" href="#inicio"><span>Señor Gato</span></a>
+<nav class="links" aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#resenas">Reseñas</a><a href="#reservar">Llamar</a><a href="#donde">Horario</a></nav>
+<a class="btn ac sm" href="#reservar">Llamar</a>
+</div></header>
+
+<main id="inicio">
+<section class="hero"><div class="w">
+<div>
+<p class="eyebrow"><span class="vivo" id="vivo"></span><span id="estado">Barbería de caballeros · Retiro</span></p>
+<h1>Primero te asesoran, <mark>después cortan</mark></h1>
+<div class="lede"><q>Se toman el tiempo para realizar una asesoría de corte personalizada.</q></div>
+<div class="ctas"><a class="btn ac" href="tel:+34912795381"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar al +34 912 79 53 81</span></a></div>
+<ul class="trust"><li><b>4,9</b> en Google</li><li><b>267</b> reseñas</li><li>Madrid</li></ul>
+</div>
+<div class="panel tipo"><span class="k">Barbería de caballeros · Retiro</span><p class="big">Señor Gato</p><blockquote><q>Llevo 5 años cortando mi pelo aquí en señor Gato ,  y la experiencia siempre ha sido excelente</q><small>J. L. · reseña en Google</small></blockquote><div class="pnota"><b>4,9</b><span>267 reseñas en Google</span></div></div>
+</div></section>
+
+<div class="cinta" aria-hidden="true"><div class="pista"><span>Llevo 5 años cortando mi pelo aquí en señor…</span><span>10/10 RECOMIENDO. Valverde me cortó el pelo y…</span><span>Mi primera vez en esta barbería, servicio…</span><span>He ido hoy despues de meses buscando  peluquero…</span><span>Acceso en silla de ruedas</span><span>Llevo 5 años cortando mi pelo aquí en señor…</span><span>10/10 RECOMIENDO. Valverde me cortó el pelo y…</span><span>Mi primera vez en esta barbería, servicio…</span><span>He ido hoy despues de meses buscando  peluquero…</span><span>Acceso en silla de ruedas</span></div></div>
+
+<section id="porque"><div class="w">
+<div class="cab"><h2 data-r>Por qué le <mark>eligen</mark></h2><p data-r>Datos de su ficha de Google y lo que cuentan sus clientes. Nada inventado.</p></div>
+<div class="bento"><div class="cel osc alta"><div class="num">4,9</div><small>de 5 en Google, con 267 opiniones</small></div><div class="cel ac"><div class="num">267</div><small>reseñas de clientes reales</small></div><div class="cel ancha"><blockquote>“10/10 RECOMIENDO. Valverde me cortó el pelo y quedó super”</blockquote><small class="mut">C. · Google</small></div><div class="cel"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.5"/><path d="M12 7v6h5l2 5M12 10H8"/><path d="M10 13a5 5 0 1 0 6 5"/></svg></span><div><div class="rasgo">Acceso en silla de ruedas</div><small class="mut">Dato de su ficha de Google</small></div></div><div class="cel"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><div class="rasgo">Lun a jue · 9:30 – 20:30 / Vie · 9:00 – 20:00</div><small class="mut">Horario</small></div></div><div class="cel"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><div class="rasgo">Madrid</div><small class="mut">C/ del Alcalde Sainz de Baranda, 16, Retiro, 28009 Madrid, España</small></div></div></div>
+</div></section>
+
+<section id="servicios" style="padding-top:0"><div class="w"><div class="cab"><h2 data-r>Servicios</h2><p data-r>Los que aparecen en su ficha de Google o en sus reseñas. Pregunte por lo que no vea aquí.</p></div><ul class="serv"><li data-r><span class="n">01</span><h3>Corte de pelo</h3><p>«Destacaría tanto el trato cercano y amable como la profesionalidad y la atención al detalle en cada corte» <i>Reseña en Google.</i></p></li><li data-r><span class="n">02</span><h3>Fade y degradado</h3><p>«Quería un cambio de look “moderno/ fade” a algo mas tradicional esta vez para poder dejarlo crecer con forma» <i>Reseña en Google.</i></p></li></ul></div></section>
+
+<section class="resenas" id="resenas"><div class="w"><div class="cab"><div class="nota-g" data-r><span class="num">4,9</span><div style="padding-bottom:12px;opacity:.75">267 reseñas en Google</div></div><p data-r>Lo que escriben sus clientes, tal cual. Recortadas donde Google las corta.</p></div><div class="qs"><figure class="q" data-r><blockquote>“Llevo 5 años cortando mi pelo aquí en señor Gato ,  y la experiencia siempre ha sido excelente. Destacaría tanto el trato cercano y amable como la profesionalidad y la atención al detalle en cada corte. Se nota que se preocupan por ofrecer un buen servicio al cliente y por asegurarse de que salgas satisfecho…”</blockquote><figcaption><b>J. L.</b>Hace 2 meses</figcaption></figure><figure class="q" data-r><blockquote>“10/10 RECOMIENDO. Valverde me cortó el pelo y quedó super. Quería un cambio de look “moderno/ fade” a algo mas tradicional esta vez para poder dejarlo crecer con forma. Soy mexicano con cabello grueso, rebelde y con remolinos y supieron como cortarlo con todo y su volumen 💯. Recomiendo mucho.”</blockquote><figcaption><b>C.</b>Hace 3 meses</figcaption></figure><figure class="q" data-r><blockquote>“Mi primera vez en esta barbería, servicio agradable muy recomendada eso sí no llegar tarde como me pasó a mí, ya que ellos se toman el tiempo para realizar una asesoría de corte personalizada por ello sí llegan tarde les lías el horario.  Criticas constructivas muy profesionales.”</blockquote><figcaption><b>C. S.</b>Hace 2 meses</figcaption></figure></div><p class="fuente">Reseñas públicas de Google Maps. Nombres abreviados.</p></div></section>
+
+
+
+<section id="reservar"><div class="w reserva"><div><h2 data-r>Reserve su cita</h2><p class="mut" data-r style="font-size:18px;margin:16px 0 0">Por teléfono, en su horario. Puede pedir, por ejemplo: corte de pelo, fade y degradado.</p></div><div class="form" data-r><p class="et">Teléfono</p><a class="telgrande" href="tel:+34912795381">+34 912 79 53 81</a><a class="btn ac" href="tel:+34912795381"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar</span></a><p class="nota">Horario: Lun a jue · 9:30 – 20:30 / Vie · 9:00 – 20:00</p></div></div></section>
+
+<section id="donde"><div class="w donde">
+<div>
+<h2 data-r>Horario y ubicación</h2>
+<table class="hor"><tr data-d="0"><th>Lunes</th><td>9:30 – 20:30</td></tr><tr data-d="1"><th>Martes</th><td>9:30 – 20:30</td></tr><tr data-d="2"><th>Miércoles</th><td>9:30 – 20:30</td></tr><tr data-d="3"><th>Jueves</th><td>9:30 – 20:30</td></tr><tr data-d="4"><th>Viernes</th><td>9:00 – 20:00</td></tr><tr data-d="5"><th>Sábado</th><td>Cerrado</td></tr><tr data-d="6"><th>Domingo</th><td>Cerrado</td></tr></table>
+<dl class="datos">
+<div><dt>Dirección</dt><dd>C/ del Alcalde Sainz de Baranda, 16, Retiro, 28009 Madrid, España</dd></div>
+<div><dt>Teléfono</dt><dd><a href="tel:+34912795381">+34 912 79 53 81</a></dd></div>
+
+<div><dt>Cómo llegar</dt><dd><a href="https://www.google.com/maps/place/Barber%C3%ADa+%2F+peluquer%C3%ADa+de+caballeros+%22Se%C3%B1or+gato%22/@40.4167884,-3.6767391,17z/data=!3m1!4b1!4m6!3m5!1s0xd4229c57078c149:0xa495e8b0695b5fb7!8m2!3d40.4167884!4d-3.6767391!16s%2Fg%2F11rffwbbdm" rel="noopener">Abrir en Google Maps</a></dd></div>
+</dl>
+</div>
+<div class="mapa" data-r><iframe loading="lazy" title="Mapa de Barbería / peluquería de caballeros &quot;Señor gato&quot;" src="https://maps.google.com/maps?q=Barber%C3%ADa%20/%20peluquer%C3%ADa%20de%20caballeros%20%22Se%C3%B1or%20gato%22%2C%20C/%20del%20Alcalde%20Sainz%20de%20Baranda%2C%2016%2C%20Retiro%2C%2028009%20Madrid%2C%20Espa%C3%B1a&z=16&output=embed"></iframe></div>
+</div></section>
+
+<section id="preguntas" style="padding-top:0"><div class="w">
+<h2 data-r style="margin-bottom:24px">Preguntas</h2>
+<div class="faq"><details><summary>¿Cuál es el horario?</summary><p>Lun a jue · 9:30 – 20:30. Vie · 9:00 – 20:00.</p></details><details><summary>¿Dónde están?</summary><p>C/ del Alcalde Sainz de Baranda, 16, Retiro, 28009 Madrid, España. En Google Maps aparece como «Barbería / peluquería de caballeros &quot;Señor gato&quot;».</p></details><details><summary>¿Cómo pido cita?</summary><p>Llamando al +34 912 79 53 81, en su horario.</p></details></div>
+</div></section>
+
+<section class="fin"><div class="w">
+<h2 data-r>Señor Gato, a <mark>una llamada</mark>.</h2>
+<div class="ctas" data-r><a class="btn ac" href="tel:+34912795381"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar al +34 912 79 53 81</span></a></div>
+</div></section>
+</main>
+
+<footer><div class="w"><span>© 2026 Barbería / peluquería de caballeros &quot;Señor gato&quot; · Madrid</span><span>Muestra de Vitrina Studio · no indexada en Google · se borra si lo pide</span><div class="legal"><details><summary>Aviso legal</summary><p>En cumplimiento del artículo 10 de la Ley 34/2002 (LSSI), esta web es de <b>Señor Gato</b>, C/ del Alcalde Sainz de Baranda, 16, Retiro, 28009 Madrid, España. Teléfono: +34 912 79 53 81. Titular, NIF y correo de contacto: <i>se completan al publicar la web</i>.</p><p>Los textos, fotos y reseñas son del propio negocio y de su ficha pública de Google. Esta versión es una muestra preparada por Vitrina Studio: no es la web oficial y se borra si el negocio lo pide.</p></details><details><summary>Política de privacidad</summary><p>Esta web no tiene formularios que guarden datos. Las citas se piden por teléfono, directamente a Barbería / peluquería de caballeros &quot;Señor gato&quot;, que usa sus datos solo para darle la cita (RGPD, art. 6.1.b). Puede pedir acceso, rectificación o supresión de sus datos en ese mismo número, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p></details><details><summary>Política de cookies</summary><p>Esta web no usa cookies propias, ni de analítica, ni de publicidad. Carga tipografías de Google Fonts, que no instalan cookies. El mapa es de Google Maps: al cargarlo, Google puede usar sus propias cookies (policies.google.com). Si no quiere, puede abrir la dirección en su aplicación de mapas.</p></details></div></div></footer>
+<a class="btn ac flotante" href="tel:+34912795381"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar</span></a>
+<div class="barra"><a class="btn ac" href="tel:+34912795381"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar</span></a></div>
+
+<script>window.CFG={"wa": "", "tel": "+34912795381", "nombre": "Barbería / peluquería de caballeros \"Señor gato\"", "msg": "Hola {nombre}, quisiera una cita{serv} {dia}. Mi nombre es {cli}.", "extra_def": "coche", "horario": {"0": [[570, 1230]], "1": [[570, 1230]], "2": [[570, 1230]], "3": [[570, 1230]], "4": [[540, 1200]], "5": [], "6": []}};</script>
+<script>
+/* Sin librerías externas. Lo útil: estado abierto/cerrado, días del formulario y su mensaje.
+   Microinteracciones (4, todas en CSS/JS propio): aparición al bajar, cinta, filas al pasar el ratón, preguntas desplegables. */
+(function(){
+  const C=window.CFG, h=C.horario, ahora=new Date(), d=(ahora.getDay()+6)%7, min=ahora.getHours()*60+ahora.getMinutes();
+  const DIAS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+  const f=m=>{m%=1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
+  const fila=document.querySelector('.hor tr[data-d="'+d+'"]'); if(fila) fila.classList.add('hoy');
+  let txt=null, abierto=false;
+  if(h&&Array.isArray(h[d])){
+    const tr=h[d], a=tr.find(([x,y])=>min>=x&&min<y);
+    if(tr.length&&tr[0][0]===0&&tr[0][1]===1440){txt='Abierto ahora · las 24 horas';abierto=true}
+    else if(a){txt='Abierto ahora · cierra a las '+f(a[1]);abierto=true}
+    else{const s=tr.find(([x])=>x>min); if(s) txt='Cerrado ahora · abre hoy a las '+f(s[0]);
+      else for(let k=1;k<8;k++){const dd=(d+k)%7;if(h[dd]&&h[dd].length){txt='Cerrado ahora · abre '+(k===1?'mañana':'el '+DIAS[dd])+' a las '+f(h[dd][0][0]);break}}}
+  }
+  const est=document.getElementById('estado'), vivo=document.getElementById('vivo');
+  if(txt){est.textContent=txt; if(!abierto) vivo.classList.add('no')} else vivo.style.display='none';
+  const o2=document.getElementById('o2');
+  if(o2){const corto=['dom','lun','mar','mié','jue','vie','sáb'], largo=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    for(let k=0,n=0;k<12&&n<5;k++){const x=new Date(ahora);x.setDate(x.getDate()+k);const dd=(x.getDay()+6)%7;
+      if(h&&Array.isArray(h[dd])&&!h[dd].length) continue;
+      const b=document.createElement('button');b.type='button';b.className='opt';
+      b.dataset.v=k===0?'hoy':k===1?'mañana':'el '+largo[x.getDay()]+' '+x.getDate();
+      b.textContent=k===0?'Hoy':k===1?'Mañana':corto[x.getDay()]+' '+x.getDate();o2.appendChild(b);n++}}
+  document.querySelectorAll('.opts').forEach(g=>g.addEventListener('click',ev=>{const b=ev.target.closest('.opt');if(!b)return;g.querySelectorAll('.opt').forEach(x=>x.classList.remove('on'));b.classList.add('on')}));
+  const fo=document.getElementById('f');
+  if(fo) fo.addEventListener('submit',ev=>{ev.preventDefault();
+    const v=id=>(document.querySelector('#'+id+' .on')||{dataset:{v:''}}).dataset.v;
+    const fx=document.getElementById('fx'), s=v('o1');
+    const m=C.msg.replace('{nombre}',C.nombre).replace('{serv}',s?' ('+s.toLowerCase()+')':'').replace('{dia}',v('o2')||'el día que me indiquen')
+      .replace('{cli}',document.getElementById('fn').value.trim()||'—').replace('{extra}',fx?(fx.value.trim()||C.extra_def):'');
+    location.href='https://wa.me/'+C.wa+'?text='+encodeURIComponent(m)});
+  if(location.hash==='#medir'){const av=()=>{const a=document.documentElement.scrollHeight;document.documentElement.setAttribute('data-alto',a);if(parent!==window)parent.postMessage({alto:a},'*')};addEventListener('load',av);document.fonts.ready.then(av);setTimeout(av,1500)}
+  const quieto=location.hash==='#captura'||location.hash==='#medir'||!('IntersectionObserver' in window);
+  if(!quieto){
+    document.documentElement.classList.add('js');
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));
+  }
+})();
+</script>
+</body>
+</html>
