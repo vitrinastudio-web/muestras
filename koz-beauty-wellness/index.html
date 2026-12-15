@@ -207,7 +207,7 @@ body.koz{--paper:#f6f1ea;--ink:#2f352a;--mut:#6e7365;--line:#ddd3c4;font-weight:
 
 
 
-<section class="rev"><div class="wrap"><div class="rtop"><h2>72 reseñas en Google</h2><div class="score"><span class="n">4.9</span><span><span class="stars" style="font-size:22px">★★★★★</span><small>Google</small></span></div></div><div class="quotes"><figure class="q"><p>“El lugar es maravilloso, bellísimo! Desde que entras, todo transmite paz! Es mi lugar favorito para relajarme y consentirme! La atención es espectacular 10/10!”</p><footer>Lucy Andrea Ortiz · Hace 8 meses</footer></figure><figure class="q"><p>“Una experiencia de principio a fin super relax y personalizada. Me encantó el servicio; el personal de Koz es muy atento y profesional. Los tratamientos son altamente recomendados”</p><footer>Karyna Texeira · Hace 8 meses</footer></figure><figure class="q"><p>“Una experiencia realmente relajante y súper eficaz! Salí demasiado feliz y complacida! Definitivamente Koz será mi destino al menos una vez al mes!”</p><footer>lissette sanchez · Hace 8 meses</footer></figure></div><p class="src">Reseñas de Google, tal como las escribieron los clientes.</p></div></section>
+<section class="rev"><div class="wrap"><div class="rtop"><h2>72 reseñas en Google</h2><div class="score"><span class="n">4.9</span><span><span class="stars" style="font-size:22px">★★★★★</span><small>Google</small></span></div></div><div class="quotes"><figure class="q"><p>“El lugar es maravilloso, bellísimo! Desde que entras, todo transmite paz! Es mi lugar favorito para relajarme y consentirme! La atención es espectacular 10/10!”</p><footer>L. A. O. · Hace 8 meses</footer></figure><figure class="q"><p>“Una experiencia de principio a fin super relax y personalizada. Me encantó el servicio; el personal de Koz es muy atento y profesional. Los tratamientos son altamente recomendados”</p><footer>K. T. · Hace 8 meses</footer></figure><figure class="q"><p>“Una experiencia realmente relajante y súper eficaz! Salí demasiado feliz y complacida! Definitivamente Koz será mi destino al menos una vez al mes!”</p><footer>L. S. · Hace 8 meses</footer></figure></div><p class="src">Reseñas de Google, tal como las escribieron los clientes.</p></div></section>
 
 
 <section><div class="wrap zona">
@@ -229,7 +229,7 @@ body.koz{--paper:#f6f1ea;--ink:#2f352a;--mut:#6e7365;--line:#ddd3c4;font-weight:
 </div>
 <div class="qbox">
 <div class="qs on" data-s="1"><div class="step">1 / 3</div><h3>¿Qué necesita?</h3><div class="opts"><button class="opt" type="button" data-v="Faciales">Faciales</button><button class="opt" type="button" data-v="Tratamientos">Tratamientos</button><button class="opt" type="button" data-v="Su pausa del mes">Su pausa del mes</button><button class="opt" type="button" data-v="">Otra cosa</button></div></div>
-<div class="qs" data-s="2"><div class="step">2 / 3</div><h3>¿Cuándo le viene bien?</h3><p class="paso2">Elija el día</p><div class="dias" id="dias"></div><div id="horas" style="display:none"><p class="paso2">Y la hora</p><div class="horas"><button class="hora" type="button">09:00</button><button class="hora" type="button">10:30</button><button class="hora" type="button">12:00</button><button class="hora" type="button">15:00</button><button class="hora" type="button">16:30</button><button class="hora" type="button">18:00</button></div></div></div>
+<div class="qs" data-s="2"><div class="step">2 / 3</div><h3>¿Cuándo le viene bien?</h3><p class="paso2">Elija el día</p><div class="dias" id="dias"></div><div id="horas" style="display:none"><p class="paso2">¿En qué momento?</p><div class="horas"><button class="hora" type="button">Mañana</button><button class="hora" type="button">Mediodía</button><button class="hora" type="button">Tarde</button></div></div></div>
 <form class="qs" data-s="3" id="qf"><div class="step">3 / 3</div><h3>¿A qué número le confirmamos?</h3>
 <label>Nombre<input required autocomplete="name"></label>
 <label>Teléfono<input required type="tel" autocomplete="tel"></label>
@@ -237,7 +237,7 @@ body.koz{--paper:#f6f1ea;--ink:#2f352a;--mut:#6e7365;--line:#ddd3c4;font-weight:
 <button class="btn p" style="width:100%" type="submit">Confirmar cita</button>
 <p class="nota">Esto es una muestra: la cita no se guarda todavía.</p>
 </form>
-<div class="qs" data-s="4"><h3>Enviado.</h3><p class="nota" style="margin:0">En la web real, este mensaje le llega al cliente por WhatsApp en menos de un minuto y KOZ Beauty &amp; Wellness recibe un aviso al instante.</p>
+<div class="qs" data-s="4"><h3>Enviado.</h3><p class="nota" style="margin:0">En la web real, este mensaje le llega al cliente por WhatsApp y KOZ Beauty &amp; Wellness recibe un aviso al instante.</p>
 <div class="phone"><div class="who">KOZ Beauty &amp; Wellness · ahora</div><div class="sms">Hola, le escribe KOZ Beauty &amp; Wellness. Recibimos su solicitud de [SERV]. En un momento le confirmamos el día y la hora.</div></div></div>
 </div>
 </div></section>
@@ -256,7 +256,7 @@ var dz=document.getElementById('dias');
 if(dz){var L=document.documentElement.lang=='en',DN=L?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],FN=L?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=L?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],x=new Date(),k=0;
 while(k<6){x.setDate(x.getDate()+1);if(x.getDay()==0)continue;(function(dd){var b=document.createElement('button');b.type='button';b.className='dia';b.innerHTML='<small>'+DN[dd.getDay()]+'</small><b>'+dd.getDate()+'</b>';
 b.onclick=function(){dz.querySelectorAll('.dia').forEach(function(o){o.classList.remove('sel')});b.classList.add('sel');sel.d=L?(FN[dd.getDay()]+', '+MN[dd.getMonth()]+' '+dd.getDate()):(FN[dd.getDay()]+' '+dd.getDate()+' de '+MN[dd.getMonth()]);
-document.querySelectorAll('.hora').forEach(function(h,i){h.classList.toggle('no',(dd.getDate()*7+i*3)%5==0)});document.getElementById('horas').style.display=''};dz.appendChild(b)})(new Date(x));k++}
+document.getElementById('horas').style.display=''};dz.appendChild(b)})(new Date(x));k++}
 document.querySelectorAll('.hora').forEach(function(h){h.onclick=function(){sel.h=h.textContent;go(3)}})}
 document.getElementById('qf').onsubmit=function(e){e.preventDefault();var m=document.querySelector('.sms');
 if(m){m.innerHTML=m.innerHTML.replace(sel.s?'[SERV]':/ (de|for) \[SERV\]/,sel.s?sel.s.toLowerCase():'').replace('[DIA]',sel.d).replace('[HORA]',sel.h)}go(4)};
