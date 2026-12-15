@@ -26,7 +26,7 @@ em{font-style:italic;color:var(--acento)}
 [data-estilo=noir] .cintillo{background:#000;color:#cfc8bf}
 .cabecera{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:28px;padding:12px var(--pad);background:var(--fondo);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
 .cabecera.con-borde{border-bottom-color:var(--linea)}
-.marca{font-family:var(--f-tit);font-size:22px;text-decoration:none;letter-spacing:-.01em;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+.marca{font-family:var(--f-tit);font-size:22px;text-decoration:none;letter-spacing:-.01em;line-height:1.3;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
 .menu{display:none;gap:30px;font-size:15px;font-weight:500}
 .menu a{text-decoration:none;opacity:.78;transition:opacity .2s;padding:10px 0}
 .menu a:hover{opacity:1}
@@ -48,12 +48,13 @@ em{font-style:italic;color:var(--acento)}
 .portada__foto{width:100%;height:100%;object-fit:cover}
 .portada__texto{position:relative;padding:22px var(--pad) 26px}
 .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-bottom:14px}
+.portada .logo{width:min(250px,70%);height:auto;background:#fff;border-radius:14px;padding:14px 12px;margin:0 0 26px}
 .portada h1{font-size:var(--h1m,48px)}
 @media (max-width:380px){.portada h1{font-size:calc(var(--h1m,48px) * .92)}}
 .entradilla{margin-top:16px;font-size:17px;line-height:1.55;color:var(--suave);max-width:46ch}
 .entradilla--cita{font-family:var(--f-tit);font-style:italic;font-size:20px;line-height:1.35;color:var(--tinta)}
 .entradilla--cita cite{display:block;margin-top:8px;font:500 12.5px/1.4 var(--f-txt);font-style:normal;color:var(--suave)}
-.portada__pie{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:18px 0 20px}
+.portada__pie{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;margin:22px 0 20px}
 .nota{display:flex;align-items:center;gap:10px}
 .nota__num{font-family:var(--f-tit);font-size:40px;line-height:1;font-variant-numeric:tabular-nums}
 .nota__txt{font-size:12.5px;line-height:1.35;color:var(--suave)}
@@ -74,7 +75,7 @@ em{font-style:italic;color:var(--acento)}
 .portada--sangre{min-height:calc(var(--alto,100svh) - 96px);align-items:end;--tinta:#fbf8f4;--suave:rgba(251,248,244,.84);--linea:rgba(255,255,255,.34);color:var(--tinta)}
 .portada--sangre .portada__media{position:absolute;inset:0}
 .portada--sangre .portada__media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,8,8,.12) 0%,rgba(8,8,8,.3) 32%,rgba(8,8,8,.78) 62%,rgba(8,8,8,.9) 100%)}
-.portada--sangre .portada__texto{padding-top:34vh;padding-bottom:92px}
+.portada--sangre .portada__texto{padding-top:calc(var(--alto,100svh)*.34);padding-bottom:92px}
 .portada--sangre em{color:var(--acento_claro)}
 .portada--sangre .btn--linea{color:#fff;border-color:rgba(255,255,255,.45)}
 .portada--sangre .portada__media .sello{top:18px;bottom:auto;right:var(--pad);width:88px;height:88px}
@@ -128,20 +129,20 @@ em{font-style:italic;color:var(--acento)}
 .sec--alt{background:var(--fondo2)}
 .in{max-width:var(--ancho);margin:0 auto}
 .cab{margin-bottom:26px;display:grid;gap:10px}
-.cab--res{grid-template-columns:1fr auto;align-items:end;gap:16px}
+.cab--res>div{display:grid;gap:10px}
 .cab--res .sello{width:84px;height:84px;color:var(--acento)}
 .etiqueta{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acento);font-weight:600}
 h2{font-size:clamp(32px,8.6vw,64px)}
 .fuente{margin-top:18px;font-size:12.5px;color:var(--suave)}
 .servs{list-style:none;border-top:1px solid var(--linea)}
-.serv{display:grid;grid-template-columns:40px 1fr;column-gap:10px;padding:16px 0;border-bottom:1px solid var(--linea)}
+.serv{align-content:start;display:grid;grid-template-columns:40px 1fr;column-gap:10px;padding:16px 0;border-bottom:1px solid var(--linea)}
 .serv__n{font-size:12px;color:var(--acento);padding-top:8px;font-variant-numeric:tabular-nums;font-weight:600}
 .serv h3{font-size:clamp(23px,5.6vw,34px)}
 .serv p{grid-column:2;margin-top:6px;color:var(--suave);font-size:15px;max-width:52ch}
-.gal{display:grid;grid-auto-flow:column;grid-auto-columns:80%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}
+.gal{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);margin:0 calc(var(--pad)*-1);padding:0 var(--pad);scrollbar-width:none}
 .gal::-webkit-scrollbar{display:none}
-.gal--1{grid-auto-columns:100%}.gal--1 .gal__item{aspect-ratio:4/3}
-.gal__item{scroll-snap-align:start;position:relative;overflow:hidden;border-radius:var(--radio,4px);aspect-ratio:4/5;background:var(--fondo2)}
+.gal__item{scroll-snap-align:start;position:relative;overflow:hidden;border-radius:var(--radio,4px);flex:none;height:390px;width:min(82vw,calc(var(--r,.8)*390px));background:var(--fondo2)}
+.gal--1 .gal__item{width:100%;height:auto;aspect-ratio:var(--r);max-height:460px}
 .gal__item img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
 @media (hover:hover){.gal__item:hover img{transform:scale(1.04)}}
 .gal__item figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.55);color:#fff}
@@ -176,7 +177,7 @@ h2{font-size:clamp(32px,8.6vw,64px)}
 /* pie más bajo */
 .pie{background:var(--oscuro);color:#efeae4;padding:36px var(--pad) 104px;overflow:hidden}
 .pie__top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}
-.pie__nombre{font-family:var(--f-tit);font-size:clamp(40px,12vw,150px);line-height:.9;letter-spacing:-.03em;word-break:break-word}
+.pie__nombre{font-family:var(--f-tit);font-size:clamp(40px,12vw,150px);line-height:1.12;letter-spacing:-.03em;word-break:break-word}
 .pie .sello{color:#efeae4;width:80px;height:80px}
 .pie__datos{display:grid;gap:4px;font-size:12.5px;opacity:.72}
 .pie .legal{margin-top:16px;font-size:13px;opacity:.8;display:grid;gap:0}
@@ -193,13 +194,16 @@ h2{font-size:clamp(32px,8.6vw,64px)}
 @keyframes acerca{from{transform:scale(1.14)}to{transform:scale(1.02)}}
 .mov h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .12em;margin:0 -.04em -.12em}
 .mov h1 .w>span{display:inline-block;transform:translateY(112%)}
+.mov h1.fin .w{overflow:visible}
 .mov h1.entra .w>span{transform:none;transition:transform 1s cubic-bezier(.16,.8,.2,1);transition-delay:calc(var(--l,0) * .13s + .1s)}
 .mov .portada__texto>:not(h1):not(.sello){animation:aparece .9s cubic-bezier(.2,.7,.2,1) .55s both}
 @keyframes aparece{from{opacity:0;transform:translateY(14px)}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.js [data-rev]{opacity:1;transform:none}.mov h1 .w>span{transform:none}}
 
-@media (max-width:899px){.cabecera .btn--sm{display:none}.portada .acciones{display:none}.portada__pie{margin-bottom:6px}}
+@media (max-width:899px){.cabecera .btn--sm{display:none}.portada .acciones{display:none}.portada__pie{margin-bottom:6px}.portada--tipo .nota{margin-bottom:4px}}
 
+@media (max-width:899px){.portada__texto{display:flex;flex-direction:column}.portada__texto>*{order:3}.portada__texto>.logo{order:0;margin-bottom:22px}.portada__texto>.kicker{order:0;margin-bottom:10px}.portada__texto>.portada__pie{order:1;margin:0 0 12px;flex-wrap:nowrap;justify-content:space-between;gap:12px}.estado{font-size:12px;line-height:1.35;max-width:44%}.portada--partida .portada__media,.portada--arco .portada__media{aspect-ratio:4/2.85}.portada__texto>h1{order:2}
+ .gal--bajo .gal__item{height:270px;width:min(86vw,calc(var(--r,.8)*270px))}.tipo--marca .gigante{display:none}.tipo--marca .portada__texto{min-height:calc(var(--alto,100svh) - 190px);justify-content:center}.nota__num{font-size:34px}}
 /* ---------- escritorio */
 @media (min-width:900px){
  :root{--sec:96px}
@@ -215,7 +219,7 @@ h2{font-size:clamp(32px,8.6vw,64px)}
  .portada__media .px{inset:-8% 0 0}
  .portada--sangre{min-height:calc(var(--alto,100vh) - 96px)}
  .portada--sangre .portada__media::after{background:linear-gradient(90deg,rgba(8,8,8,.86) 0%,rgba(8,8,8,.55) 45%,rgba(8,8,8,.08) 100%),linear-gradient(180deg,transparent 60%,rgba(8,8,8,.5) 100%)}
- .portada--sangre .portada__texto{padding:22vh var(--pad) 72px;max-width:1180px}
+ .portada--sangre .portada__texto{padding:calc(var(--alto,100vh)*.22) var(--pad) 72px;max-width:1180px}
  .portada--sangre .portada__media .sello{top:auto;bottom:72px;right:var(--pad)}
  .portada--partida{grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:calc(var(--alto,100vh) - 96px)}
  .portada--partida .portada__media{order:2;aspect-ratio:auto}
@@ -223,7 +227,7 @@ h2{font-size:clamp(32px,8.6vw,64px)}
  .portada--partida.portada--inv{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
  .portada--partida.portada--estrecha{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}.portada--partida.portada--estrecha .portada__media{margin:28px var(--pad) 28px 0;border-radius:var(--radio,4px)}
  .portada--partida.portada--estrecha.portada--inv .portada__media{margin:28px 0 28px var(--pad)}
- .portada__texto .acciones{margin-top:26px}
+ .portada__texto .acciones{margin-top:26px}.portada__pie{margin-top:30px}
  .portada--partida.portada--inv .portada__media{order:0}
  .portada--arco{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:center;max-width:var(--ancho);margin:0 auto;min-height:calc(var(--alto,100vh) - 96px)}
  .portada--arco .portada__media{order:2;margin:20px var(--pad) 20px 0;aspect-ratio:auto;height:calc(var(--alto,100vh) - 136px);max-height:none}
@@ -231,11 +235,11 @@ h2{font-size:clamp(32px,8.6vw,64px)}
  .portada--arco.portada--inv .portada__media{order:0;margin:36px 0 36px var(--pad)}
  .portada__media .sello{width:132px;height:132px;right:28px;bottom:28px}
  .portada--tipo{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:end;min-height:calc(var(--alto,100vh) - 96px)}
- .portada--tipo .portada__texto{padding:72px var(--pad) 80px}
+ .portada--tipo .portada__texto{padding:48px var(--pad) 56px}
  .gigante{flex-direction:column;align-items:flex-start;padding:72px var(--pad) 80px 0}
  .gigante__num{font-size:min(26vw,380px)}
  .gigante .sello{width:124px;height:124px;margin-top:20px}
- .tipo--marca{grid-template-columns:1fr;align-items:start}.tipo--marca .portada__texto{padding-top:12vh}.tipo--marca .portada__texto{max-width:1100px;padding-bottom:96px}
+ .tipo--marca{grid-template-columns:1fr;align-items:start}.tipo--marca .portada__texto{padding-top:calc(var(--alto,100vh)*.1)}.tipo--marca .portada__texto{max-width:1100px;padding-bottom:96px}
  .tipo--marca .gigante{right:2vw;bottom:-3vw}.tipo--marca .gigante__num{font-size:min(44vw,640px)}
  .tipo--marca .gigante .sello{display:block;position:absolute;top:auto;bottom:22vw;right:var(--pad);opacity:1;width:132px;height:132px;color:#fff}
  .tfoto{margin:48px var(--pad) 48px 0;aspect-ratio:auto;align-self:stretch;min-height:520px}
@@ -243,22 +247,21 @@ h2{font-size:clamp(32px,8.6vw,64px)}
  .tfoto .gigante__num{font-size:min(12vw,170px)}
  .franja{padding:96px var(--pad)}
  .franja__q{font-size:clamp(40px,4.6vw,76px);max-width:24ch}
- .serv:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:44px minmax(0,1fr) minmax(0,1fr);column-gap:56px}
- .serv:last-child:nth-child(odd) p{grid-column:3;grid-row:1;margin-top:8px}
  .servs{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:0}
  .serv{border-top:1px solid var(--linea);border-bottom:0;padding:22px 0}
- .gal{grid-auto-flow:row;grid-template-columns:repeat(12,1fr);grid-auto-columns:auto;grid-auto-rows:300px;overflow:visible;margin:0;padding:0;gap:14px}
- .gal__item{aspect-ratio:auto;height:auto}
- .gal__item{height:100%}.gal__item img{position:absolute;inset:0}
- .gal--1{grid-auto-rows:560px}.gal--1 .gal__item{grid-column:1/-1;aspect-ratio:auto}
- .gal--2{grid-auto-rows:460px}.gal--2 .gal__item--0{grid-column:span 7}.gal--2 .gal__item--1{grid-column:span 5}
- .gal--3 .gal__item--0{grid-column:span 7;grid-row:span 2}.gal--3 .gal__item--1,.gal--3 .gal__item--2{grid-column:span 5}
- .gal--4 .gal__item--0,.gal--4 .gal__item--3{grid-column:span 7}.gal--4 .gal__item--1,.gal--4 .gal__item--2{grid-column:span 5}
+ .serv:last-child:nth-child(odd){grid-column:1/-1}
+ .servs--3{grid-template-columns:repeat(3,1fr);column-gap:40px}.servs--3 .serv:last-child{grid-column:auto}.servs--3 .serv h3{font-size:clamp(24px,2.3vw,34px)!important}
+ .gal{flex-wrap:wrap;overflow:visible;margin:0;padding:0;gap:14px}
+ .gal__item,.gal--1 .gal__item{flex:var(--r) 1 0;width:auto;min-width:0;height:auto;aspect-ratio:var(--r);max-height:660px}
+ .gal--dos .gal__item{flex-basis:34%;max-height:520px}
+ .galeria--una .in{display:grid;grid-template-columns:5fr 6fr;column-gap:64px;align-items:center}.galeria--una .gal{grid-column:2;grid-row:1/span 2}.galeria--una .cab{align-self:end;margin-bottom:0}.galeria--una .fuente{align-self:start}
  .res--grande{max-width:980px}
  .res__resto{grid-template-columns:repeat(3,1fr);gap:40px}.res__resto--2{grid-template-columns:1fr 1fr}.res__resto--1{grid-template-columns:1fr}
  .res__resto>:only-child{grid-column:1/-1;max-width:760px}
  .bloques{grid-template-columns:1fr 1fr;gap:14px;align-items:stretch}.bloque:last-child:nth-child(odd){grid-column:1/-1}
- .bloque{padding:44px 40px}
+ .bloques--3{grid-template-columns:1.3fr 1fr 1fr}.bloques--3 .bloque:last-child{grid-column:auto!important}
+ .bloque{padding:40px 34px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;min-height:280px}
+ .bloque--1 blockquote,.bloque--2 blockquote,.bloque:nth-child(n+4) blockquote{font-size:21px;line-height:1.45}
  .visita__grid{grid-template-columns:5fr 7fr;gap:64px;align-items:start}
  .mapa{aspect-ratio:auto;min-height:480px;height:100%}
  .pie__datos{grid-auto-flow:column;justify-content:start;gap:32px}
@@ -267,11 +270,14 @@ h2{font-size:clamp(32px,8.6vw,64px)}
 
 /* ---------- letra y color por rubro */
 [data-estilo=noir] body{letter-spacing:.005em}
-[data-estilo=noir][data-letra=a] h1,[data-estilo=noir][data-letra=a] h2,[data-estilo=noir][data-letra=a] h3,[data-estilo=noir][data-letra=a] .marca,[data-estilo=noir][data-letra=a] .pie__nombre,[data-estilo=noir][data-letra=a] .nota__num,[data-estilo=noir][data-letra=a] .gigante__num{text-transform:uppercase;font-weight:800;letter-spacing:-.005em;line-height:.9}
+[data-estilo=noir][data-letra=a] h1,[data-estilo=noir][data-letra=a] h2,[data-estilo=noir][data-letra=a] h3,[data-estilo=noir][data-letra=a] .pie__nombre,[data-estilo=noir][data-letra=a] .nota__num,[data-estilo=noir][data-letra=a] .gigante__num{text-transform:uppercase;font-weight:800;letter-spacing:-.005em;line-height:1.06}
+[data-estilo=noir][data-letra=a] .marca{text-transform:uppercase;font-weight:800}
 [data-estilo=noir][data-letra=a] em{font-style:normal}
 [data-estilo=noir][data-letra=b] h1,[data-estilo=noir][data-letra=b] h2{font-weight:500;letter-spacing:-.025em;line-height:.98}
 [data-estilo=noir][data-letra=b] .marca{font-style:italic;font-weight:700}
 [data-estilo=noir] .marca{font-size:24px}
+[data-estilo=noir][data-letra=b] .nota__num,[data-estilo=noir][data-letra=b] .gigante__num{font-family:var(--f-txt);font-weight:600;letter-spacing:-.04em}
+[data-estilo=clinica][data-letra=b] em{font-style:normal}
 [data-estilo=noir] .entradilla--cita{font-family:var(--f-txt);font-style:normal;font-size:18px}
 [data-estilo=noir] .kicker{color:var(--acento)}
 [data-estilo=noir] .portada--sangre .kicker{color:var(--acento_claro);text-shadow:0 1px 12px rgba(0,0,0,.8)}
@@ -292,7 +298,7 @@ h2{font-size:clamp(32px,8.6vw,64px)}
 [data-estilo=salon][data-letra=b] h1,[data-estilo=salon][data-letra=b] h2{font-weight:300;letter-spacing:-.04em}
 [data-estilo=suave]{--radio:14px}
 [data-estilo=suave] h1,[data-estilo=suave] h2,[data-estilo=suave] h3{font-weight:400;letter-spacing:-.015em}
-[data-estilo=suave] h1{line-height:.98}
+[data-estilo=suave] h1{line-height:1.04}
 [data-estilo=suave] .marca{font-style:italic;font-size:25px}
 [data-estilo=suave][data-letra=b] .marca{font-style:normal;letter-spacing:.06em;text-transform:uppercase;font-size:20px}
 [data-estilo=suave][data-letra=b] h1,[data-estilo=suave][data-letra=b] h2{letter-spacing:-.03em;line-height:1.02}
@@ -313,8 +319,8 @@ h2{font-size:clamp(32px,8.6vw,64px)}
 </head>
 <body>
 <div class="cintillo"><span class="cintillo__largo">Muestra para <b>Clínica Conde Dental</b>: así le verían quienes le buscan en Google. Preparada por Vitrina Studio con sus datos públicos. No es la web oficial.</span><span class="cintillo__corto">Muestra de Vitrina Studio · no es la web oficial</span></div>
-<header class="cabecera" data-cabecera><a class="marca" href="#inicio">Conde Dental</a><nav class="menu"><a href="#servicios">Tratamientos</a><a href="#galeria">La clínica</a><a href="#resenas">Reseñas</a><a href="#visita">Horario</a></nav><a class="btn btn--sm" href="tel:+34915755885"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar</span></a></header>
-<main><section style="--h1d:120px;--h1dv:8.333;--h1m:56px" class="portada portada--tipo tipo--foto" id="inicio"><div class="portada__texto"><p class="kicker">Clínica dental · Conde de Peñalver 20</p><h1>Por sus manos <em>ha pasado la familia entera</em></h1><blockquote class="entradilla entradilla--cita">«Profesional, afectuosa, trasmite la tranquilidad y confianza para ponerte en sus manos»<cite>M. P., reseña en Google</cite></blockquote><div class="portada__pie"><p class="estado" data-estado hidden></p></div><div class="acciones"><a class="btn" href="tel:+34915755885"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar para pedir cita</span></a><a class="btn btn--linea" href="https://www.google.com/maps/place/Cl%C3%ADnica+Conde+Dental/@40.4270881,-3.6752741,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228bbae1b6257:0x639cdf3b5ab108c4!8m2!3d40.4270881!4d-3.6752741!16s%2Fg%2F1tj8bqxw" rel="noopener">Cómo llegar</a></div></div><div class="tfoto"><div class="px"><img class="portada__foto" src="portada-900.webp" width="900" height="1200" alt="Clínica Conde Dental" fetchpriority="high"></div><div class="sello" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="s1" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text style="font-size:10.5px"><textPath href="#s1" textLength="292" lengthAdjust="spacing">DRA. ELENA · CONDE DE PEÑALVER 20 · </textPath></text></svg><span class="sello__c">CD</span></div></div></section><section class="sec resenas resenas--bloques" id="resenas"><div class="in"><div class="cab cab--res"><div><p class="etiqueta">Pacientes</p><h2>37 reseñas en Google</h2></div></div><div class="bloques"><figure class="bloque bloque--0 res res--grande" data-rev><blockquote>«Muy agradecido a la Dra. Elena por su profesionalidad y atención al tratar a mi padre de avanzada edad y en una condición física y cognitiva muy deteriorada por lo que cualquier intervención como la dental se hace muy complicada…»</blockquote><figcaption>C. B.<span>Hace 3 años</span></figcaption></figure><figure class="bloque bloque--1 res" data-rev><blockquote>«Elena es la mejor dentista de Madrid, para adultos y sobre todo para niños/as, ya que los trata con una delicadeza y un cuidado que es imposible que estén mal. Además, te dejan entrar en la consulta con ellos…»</blockquote><figcaption>M. R.<span>Hace un año</span></figcaption></figure></div><p class="fuente">Reseñas públicas de Google, tal cual (algunas acortadas). Nombres abreviados.</p></div></section><aside class="franja" data-rev><div class="in"><p class="franja__q">«Clínica dental donde te asesoran muy bien y te escuchan»</p><p class="franja__de">I. B., reseña en Google</p></div></aside><section class="sec sec--alt galeria" id="galeria"><div class="in"><div class="cab"><p class="etiqueta">La clínica</p><h2>La consulta por dentro</h2></div><div class="gal gal--3"><figure class="gal__item gal__item--0" data-rev><img src="foto-1-900.webp" width="900" height="1200" loading="lazy" decoding="async" alt="La clínica de Conde Dental, foto 1"></figure><figure class="gal__item gal__item--1" data-rev><img src="foto-2-900.webp" width="900" height="1200" loading="lazy" decoding="async" alt="La clínica de Conde Dental, foto 2"></figure><figure class="gal__item gal__item--2" data-rev><img src="foto-3-900.webp" width="900" height="1200" loading="lazy" decoding="async" alt="La clínica de Conde Dental, foto 3"></figure></div><p class="fuente">Fotos de su ficha de Google.</p></div></section><section class="sec servicios" id="servicios"><div class="in"><div class="cab"><p class="etiqueta">Tratamientos</p><h2>Lo que hacen en Conde Dental</h2></div><ol class="servs"><li class="serv" data-rev><span class="serv__n">01</span><h3>Odontología infantil</h3><p>«Los trata con una delicadeza y un cuidado que es imposible que estén mal. Además, te dejan entrar en la consulta con ellos» (M. R.).</p></li><li class="serv" data-rev><span class="serv__n">02</span><h3>Ortodoncia</h3><p>Brackets para los más pequeños, con la Dra. Mar.</p></li><li class="serv" data-rev><span class="serv__n">03</span><h3>Limpiezas, tratamientos y extracciones</h3><p>Para la familia entera: «madre, hermanos, sobrinas, mis hijos» (M. P.).</p></li><li class="serv" data-rev><span class="serv__n">04</span><h3>Pacientes mayores</h3><p>«Aquí todo han sido facilidades y un excelente trato humano y profesional» (C. B.).</p></li></ol></div></section><div class="cinta" aria-hidden="true"><div class="cinta__in"><span>ODONTOLOGÍA INFANTIL</span><i>/</i><span>ORTODONCIA</span><i>/</i><span>LIMPIEZAS, TRATAMIENTOS Y EXTRACCIONES</span><i>/</i><span>PACIENTES MAYORES</span><i>/</i><span>ODONTOLOGÍA INFANTIL</span><i>/</i><span>ORTODONCIA</span><i>/</i><span>LIMPIEZAS, TRATAMIENTOS Y EXTRACCIONES</span><i>/</i><span>PACIENTES MAYORES</span><i>/</i><span>ODONTOLOGÍA INFANTIL</span><i>/</i><span>ORTODONCIA</span><i>/</i><span>LIMPIEZAS, TRATAMIENTOS Y EXTRACCIONES</span><i>/</i><span>PACIENTES MAYORES</span><i>/</i></div></div><section class="sec sec--alt visita" id="visita"><div class="in"><div class="cab"><p class="etiqueta">Conde de Peñalver 20 · Barrio de Salamanca</p><h2>Horario y cómo llegar</h2></div><div class="visita__grid"><div><table class="horario"><tr data-d="0"><th>Lunes</th><td>9:30 – 13:30 · 15:30 – 19:30</td></tr><tr data-d="1"><th>Martes</th><td>9:30 – 13:30 · 15:30 – 19:30</td></tr><tr data-d="2"><th>Miércoles</th><td>Cerrado</td></tr><tr data-d="3"><th>Jueves</th><td>9:30 – 13:30 · 15:30 – 19:30</td></tr><tr data-d="4"><th>Viernes</th><td>9:30 – 15:30</td></tr><tr data-d="5"><th>Sábado</th><td>Cerrado</td></tr><tr data-d="6"><th>Domingo</th><td>Cerrado</td></tr></table><dl class="datos"><div><dt>Dirección</dt><dd>C. del Conde de Peñalver, 20, Salamanca, 28006 Madrid, España</dd></div><div><dt>Teléfono</dt><dd><a href="tel:+34915755885">+34 915 75 58 85</a></dd></div><div><dt>Accesibilidad</dt><dd>Aseo y aparcamiento accesibles en silla de ruedas.</dd></div></dl><div class="acciones"><a class="btn" href="tel:+34915755885"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar para pedir cita</span></a></div></div><a class="mapa" href="https://www.google.com/maps/place/Cl%C3%ADnica+Conde+Dental/@40.4270881,-3.6752741,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228bbae1b6257:0x639cdf3b5ab108c4!8m2!3d40.4270881!4d-3.6752741!16s%2Fg%2F1tj8bqxw" rel="noopener"><img src="mapa.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mapa de la zona de Conde de Peñalver 20"><span class="mapa__btn">Cómo llegar →</span><span class="mapa__osm">© OpenStreetMap</span></a></div></div></section></main><footer class="pie"><div class="pie__top"><p class="pie__nombre">Conde Dental</p><div class="sello" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="s3" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text style="font-size:10.5px"><textPath href="#s3" textLength="292" lengthAdjust="spacing">DRA. ELENA · CONDE DE PEÑALVER 20 · </textPath></text></svg><span class="sello__c">CD</span></div></div><div class="pie__datos"><span>© 2026 Clínica Conde Dental</span><span>C. del Conde de Peñalver, 20, Salamanca, 28006 Madrid, España</span><span>Muestra de Vitrina Studio · no indexada en Google · se borra si lo pide</span></div><div class="legal"><details><summary>Aviso legal</summary><p>En cumplimiento del artículo 10 de la Ley 34/2002 (LSSI), esta web es de <b>Clínica Conde Dental</b>, C. del Conde de Peñalver, 20, Salamanca, 28006 Madrid, España. Teléfono: +34 915 75 58 85. Titular, NIF y correo de contacto: <i>se completan al publicar la web</i>.</p><p>Los textos, fotos y reseñas son del propio negocio y de su ficha pública de Google. Esta versión es una muestra preparada por Vitrina Studio: no es la web oficial y se borra si el negocio lo pide.</p></details><details><summary>Política de privacidad</summary><p>Esta web no tiene formularios que guarden datos. Las citas se piden por teléfono, directamente a Clínica Conde Dental, que usa sus datos solo para darle la cita (RGPD, art. 6.1.b). Puede pedir acceso, rectificación o supresión de sus datos en ese mismo número, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p></details><details><summary>Política de cookies</summary><p>Esta web no usa cookies propias, ni de analítica, ni de publicidad. Carga tipografías de Google Fonts, que no instalan cookies. Al cargarlas, su navegador se conecta a servidores de Google. El mapa es una imagen fija de OpenStreetMap, sin cookies; solo si pulsa «Cómo llegar» se abre Google Maps, con su propia política (policies.google.com).</p></details></div></footer>
+<header class="cabecera" data-cabecera><a class="marca" href="#inicio">Conde Dental</a><nav class="menu"><a href="#resenas">Reseñas</a><a href="#galeria">La clínica</a><a href="#servicios">Tratamientos</a><a href="#visita">Horario</a></nav><a class="btn btn--sm" href="tel:+34915755885"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar</span></a></header>
+<main><section style="--h1d:96px;--h1dv:6.667;--h1m:52px" class="portada portada--tipo tipo--foto" id="inicio"><div class="portada__texto"><p class="kicker">Clínica dental · Conde de Peñalver 20</p><h1>Por sus manos <em>ha pasado la familia entera</em></h1><blockquote class="entradilla entradilla--cita">«Profesional, afectuosa, trasmite la tranquilidad y confianza para ponerte en sus manos»<cite>M. P., reseña en Google</cite></blockquote><div class="portada__pie"><p class="nota"><span class="nota__num" data-cuenta="4,5">4,5</span><span class="nota__txt">de 5 en Google<br><span data-cuenta="37">37</span> reseñas</span></p><p class="estado" data-estado hidden></p></div><div class="acciones"><a class="btn" href="tel:+34915755885"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar para pedir cita</span></a><a class="btn btn--linea" href="https://www.google.com/maps/place/Cl%C3%ADnica+Conde+Dental/@40.4270881,-3.6752741,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228bbae1b6257:0x639cdf3b5ab108c4!8m2!3d40.4270881!4d-3.6752741!16s%2Fg%2F1tj8bqxw" rel="noopener">Cómo llegar</a></div></div><div class="tfoto"><div class="px"><img class="portada__foto" src="portada-900.webp" width="900" height="1200" alt="Conde Dental" fetchpriority="high"></div><div class="sello" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="s1" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text style="font-size:10.5px"><textPath href="#s1" textLength="292" lengthAdjust="spacing">DRA. ELENA · CONDE DE PEÑALVER 20 · </textPath></text></svg><span class="sello__c">CD</span></div></div></section><section class="sec resenas resenas--bloques" id="resenas"><div class="in"><div class="cab cab--res"><div><p class="etiqueta">Pacientes</p><h2>37 reseñas en Google</h2></div></div><div class="bloques bloques--3"><figure class="bloque bloque--0 res res--grande" data-rev><blockquote>«Elena es la mejor dentista de Madrid, para adultos y sobre todo para niños/as»</blockquote><figcaption>M. R.<span>Hace un año</span></figcaption></figure><figure class="bloque bloque--1 res" data-rev><blockquote>«Aquí todo han sido facilidades y un excelente trato humano y profesional»</blockquote><figcaption>C. B.<span>Hace 3 años</span></figcaption></figure><figure class="bloque bloque--2 res" data-rev><blockquote>«Llevo con la Dra Elena y su equipo muchos años»</blockquote><figcaption>M. P.<span>Hace un año</span></figcaption></figure></div><p class="fuente">Reseñas públicas de Google, tal cual (algunas acortadas). Nombres abreviados.</p></div></section><aside class="franja" data-rev><div class="in"><p class="franja__q">«Te dejan entrar en la consulta con ellos»</p><p class="franja__de">M. R., sobre los niños, reseña en Google</p></div></aside><section class="sec sec--alt galeria" id="galeria"><div class="in"><div class="cab"><p class="etiqueta">La clínica</p><h2>El gabinete y la sala de espera</h2></div><div class="gal gal--2"><figure class="gal__item gal__item--0" style="--r:0.75" data-rev><img src="foto-1-900.webp" width="900" height="1200" loading="lazy" decoding="async" alt="El gabinete"><figcaption>El gabinete</figcaption></figure><figure class="gal__item gal__item--1" style="--r:0.75" data-rev><img src="foto-2-900.webp" width="900" height="1200" loading="lazy" decoding="async" alt="La sala de espera"><figcaption>La sala de espera</figcaption></figure></div><p class="fuente">Fotos de su ficha de Google.</p></div></section><section class="sec servicios" id="servicios"><div class="in"><div class="cab"><p class="etiqueta">Tratamientos</p><h2>Lo que hacen en Conde Dental</h2></div><ol class="servs servs--3"><li class="serv" data-rev><span class="serv__n">01</span><h3>Odontología infantil</h3><p>«Los trata con una delicadeza y un cuidado que es imposible que estén mal» (M. R.).</p></li><li class="serv" data-rev><span class="serv__n">02</span><h3>Ortodoncia</h3><p>Brackets con la Dra. Mar.</p></li><li class="serv" data-rev><span class="serv__n">03</span><h3>Limpiezas, tratamientos y extracciones</h3><p>Para la familia entera: «madre, hermanos, sobrinas, mis hijos» (M. P.).</p></li></ol></div></section><div class="cinta" aria-hidden="true"><div class="cinta__in"><span>ODONTOLOGÍA INFANTIL</span><i>/</i><span>ORTODONCIA</span><i>/</i><span>LIMPIEZAS, TRATAMIENTOS Y EXTRACCIONES</span><i>/</i><span>ODONTOLOGÍA INFANTIL</span><i>/</i><span>ORTODONCIA</span><i>/</i><span>LIMPIEZAS, TRATAMIENTOS Y EXTRACCIONES</span><i>/</i><span>ODONTOLOGÍA INFANTIL</span><i>/</i><span>ORTODONCIA</span><i>/</i><span>LIMPIEZAS, TRATAMIENTOS Y EXTRACCIONES</span><i>/</i><span>ODONTOLOGÍA INFANTIL</span><i>/</i><span>ORTODONCIA</span><i>/</i><span>LIMPIEZAS, TRATAMIENTOS Y EXTRACCIONES</span><i>/</i></div></div><section class="sec sec--alt visita" id="visita"><div class="in"><div class="cab"><p class="etiqueta">Conde de Peñalver 20 · Barrio de Salamanca</p><h2>Horario y cómo llegar</h2></div><div class="visita__grid"><div><table class="horario"><tr data-d="0"><th>Lunes</th><td>9:30 – 13:30 · 15:30 – 19:30</td></tr><tr data-d="1"><th>Martes</th><td>9:30 – 13:30 · 15:30 – 19:30</td></tr><tr data-d="2"><th>Miércoles</th><td>Cerrado</td></tr><tr data-d="3"><th>Jueves</th><td>9:30 – 13:30 · 15:30 – 19:30</td></tr><tr data-d="4"><th>Viernes</th><td>9:30 – 15:30</td></tr><tr data-d="5"><th>Sábado</th><td>Cerrado</td></tr><tr data-d="6"><th>Domingo</th><td>Cerrado</td></tr></table><dl class="datos"><div><dt>Dirección</dt><dd>C. del Conde de Peñalver, 20, Salamanca, 28006 Madrid, España</dd></div><div><dt>Teléfono</dt><dd><a href="tel:+34915755885">+34 915 75 58 85</a></dd></div><div><dt>Accesibilidad</dt><dd>Aseo y aparcamiento accesibles en silla de ruedas.</dd></div></dl><div class="acciones"><a class="btn" href="tel:+34915755885"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar para pedir cita</span></a></div></div><a class="mapa" href="https://www.google.com/maps/place/Cl%C3%ADnica+Conde+Dental/@40.4270881,-3.6752741,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228bbae1b6257:0x639cdf3b5ab108c4!8m2!3d40.4270881!4d-3.6752741!16s%2Fg%2F1tj8bqxw" rel="noopener"><img src="mapa.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Mapa de la zona de Conde de Peñalver 20"><span class="mapa__btn">Cómo llegar →</span><span class="mapa__osm">© OpenStreetMap</span></a></div></div></section></main><footer class="pie"><div class="pie__top"><p class="pie__nombre">Conde Dental</p><div class="sello" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="s3" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text style="font-size:10.5px"><textPath href="#s3" textLength="292" lengthAdjust="spacing">DRA. ELENA · CONDE DE PEÑALVER 20 · </textPath></text></svg><span class="sello__c">CD</span></div></div><div class="pie__datos"><span>© 2026 Clínica Conde Dental</span><span>C. del Conde de Peñalver, 20, Salamanca, 28006 Madrid, España</span><span>Muestra de Vitrina Studio · no indexada en Google · se borra si lo pide</span></div><div class="legal"><details><summary>Aviso legal</summary><p>En cumplimiento del artículo 10 de la Ley 34/2002 (LSSI), esta web es de <b>Clínica Conde Dental</b>, C. del Conde de Peñalver, 20, Salamanca, 28006 Madrid, España. Teléfono: +34 915 75 58 85. Titular, NIF y correo de contacto: <i>se completan al publicar la web</i>.</p><p>Los textos, fotos y reseñas son del propio negocio y de su ficha pública de Google. Esta versión es una muestra preparada por Vitrina Studio: no es la web oficial y se borra si el negocio lo pide.</p></details><details><summary>Política de privacidad</summary><p>Esta web no tiene formularios que guarden datos. Las citas se piden por teléfono, directamente a Clínica Conde Dental, que usa sus datos solo para darle la cita (RGPD, art. 6.1.b). Puede pedir acceso, rectificación o supresión de sus datos en ese mismo número, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p></details><details><summary>Política de cookies</summary><p>Esta web no usa cookies propias, ni de analítica, ni de publicidad. Carga tipografías de Google Fonts, que no instalan cookies. Al cargarlas, su navegador se conecta a servidores de Google. El mapa es una imagen fija de OpenStreetMap, sin cookies; solo si pulsa «Cómo llegar» se abre Google Maps, con su propia política (policies.google.com).</p></details></div></footer>
 <div class="barra"><a class="btn " href="tel:+34915755885"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Llamar para pedir cita</span></a><a class="btn btn--linea btn--corto" href="https://www.google.com/maps/place/Cl%C3%ADnica+Conde+Dental/@40.4270881,-3.6752741,17z/data=!3m1!4b1!4m6!3m5!1s0xd4228bbae1b6257:0x639cdf3b5ab108c4!8m2!3d40.4270881!4d-3.6752741!16s%2Fg%2F1tj8bqxw" rel="noopener">Ruta</a></div>
 <script>const CFG={"horario": {"0": [[570, 810], [930, 1170]], "1": [[570, 810], [930, 1170]], "2": [], "3": [[570, 810], [930, 1170]], "4": [[570, 930]], "5": [], "6": []}};
 document.documentElement.classList.add('js');
@@ -335,7 +341,7 @@ document.documentElement.classList.add('js');
   var h=document.querySelector('.portada h1');
   if(h){
    (function envolver(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(p){if(!p)return;if(/^\s+$/.test(p)){f.appendChild(document.createTextNode(' '));return}var o=document.createElement('span');o.className='w';var i=document.createElement('span');i.textContent=p;o.appendChild(i);f.appendChild(o)});n.replaceChild(f,c)}else envolver(c)})})(h);
-   var lanzar=function(){if(h.classList.contains('entra'))return;var ws=h.querySelectorAll('.w'),top=null,l=-1;ws.forEach(function(w){var t=w.offsetTop;if(top===null||Math.abs(t-top)>4){l++;top=t}w.style.setProperty('--l',l)});requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('entra')})})};
+   var lanzar=function(){if(h.classList.contains('entra'))return;var ws=h.querySelectorAll('.w'),top=null,l=-1;ws.forEach(function(w){var t=w.offsetTop;if(top===null||Math.abs(t-top)>4){l++;top=t}w.style.setProperty('--l',l)});requestAnimationFrame(function(){requestAnimationFrame(function(){h.classList.add('entra');setTimeout(function(){h.classList.add('fin')},1150+Math.max(l,0)*130)})})};
    (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(lanzar);setTimeout(lanzar,700);
   }
   // paralaje de la foto de portada
@@ -353,7 +359,7 @@ document.documentElement.classList.add('js');
  var tr=CFG.horario[String(k)],el=document.querySelector('[data-estado]');if(!el||tr==null)return;
  var ab=(tr||[]).find(function(t){return m>=t[0]&&m<t[1]});
  if(ab){el.textContent='Abierto ahora · hasta las '+hh(ab[1]);el.classList.add('abierto')}
- else{var sig=(tr||[]).find(function(t){return t[0]>m});el.textContent=sig?'Cerrado ahora · abre a las '+hh(sig[0]):'Cerrado ahora'}
+ else{var sig=(tr||[]).find(function(t){return t[0]>m});el.textContent=sig?'Cerrado ahora · abre a las '+hh(sig[0]):'';if(!sig){var ds=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];for(var j=1;j<7;j++){var pr=CFG.horario[String((k+j)%7)];if(pr&&pr.length){el.textContent='Cerrado · abre '+(j===1?'mañana':'el '+ds[(k+j)%7])+' a las '+hh(pr[0][0]);break}}if(!el.textContent)el.textContent='Cerrado ahora'}}
  el.hidden=false;
 })();
 </script>
