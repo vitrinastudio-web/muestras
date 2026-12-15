@@ -10,6 +10,7 @@
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('captura');
   html.classList.add('js');
   if (quieto) html.classList.add('quieto');
+  if (params.has('captura')) html.classList.add('captura');
   const es = (html.lang || 'es').startsWith('es');
   const t = (a, b) => (es ? a : b);
   window.HR = { quieto, es };
@@ -33,7 +34,8 @@
     if (nav) {
       nav.classList.toggle('is-scrolled', y > 30);
       if (!nav.classList.contains('nav--abierto')) {
-        if (y > 500 && y > ultimaY + 4) nav.classList.add('is-hidden');
+        const heroFin = (() => { const h = document.querySelector('.sec'); return h ? h.offsetTop + h.offsetHeight - innerHeight : 0; })();
+        if (y > 500 && y > heroFin && y > ultimaY + 4) nav.classList.add('is-hidden');
         else if (y < ultimaY - 4 || y < 500) nav.classList.remove('is-hidden');
       }
     }
@@ -229,7 +231,6 @@
       fin.querySelector('[data-resumen]').textContent = txt;
       ir(pasos.indexOf(fin));
       requestAnimationFrame(() => fin.classList.add('visible-ok'));
-      avisar(t('Mensaje listo para HR', 'Message ready for HR'));
       setTimeout(() => { window.open(url, '_blank', 'noopener'); }, 1100);
     });
     const tipo = params.get('tipo');
@@ -262,10 +263,228 @@
       const p = out.querySelector('[data-r-pct]'); p.dataset.count = o.pct; contar(p);
       const m = out.querySelector('.medidor'); m.style.setProperty('--pct', '0%'); requestAnimationFrame(() => requestAnimationFrame(() => m.style.setProperty('--pct', o.pct + '%')));
       out.querySelector('[data-r-nota]').textContent = o.nota;
+      const vista = out.querySelector('[data-r-vista]'); if (vista) vista.src = vista.src.replace(/\d{4}\.webp$/, (o.pct < 40 ? '0090' : o.pct < 100 ? '0122' : '0150') + '.webp');
       out.querySelector('.tiempo').innerHTML = o.fases.map(([c, n, f]) => '<li class="' + c + '"><strong>' + n + '</strong><span>' + (f || (c === 'pendiente' ? t('Pendiente', 'Pending') : '')) + '</span></li>').join('');
     };
     seg.addEventListener('submit', (e) => { e.preventDefault(); buscar(seg.elements.codigo.value); });
     document.querySelectorAll('[data-codigo]').forEach((b) => b.addEventListener('click', () => { seg.elements.codigo.value = b.dataset.codigo; buscar(b.dataset.codigo); }));
+    if (!params.get('codigo')) { seg.elements.codigo.value = 'HR-0412'; buscar('HR-0412'); }
     if (params.get('codigo')) { seg.elements.codigo.value = params.get('codigo'); buscar(params.get('codigo')); }
+  }
+  /* ---- v3 · Índice de obras: la foto sigue al cursor (solo con ratón) ---- */
+  const indice = document.querySelector('[data-indice]');
+  const flot = document.querySelector('.indice__flotante');
+  if (indice && flot && matchMedia('(hover:hover) and (min-width:901px)').matches) {
+    const fImg = flot.querySelector('img');
+    let x = 0, y = 0, fx = 0, fy = 0, vivo = false;
+    const seguir = () => { fx += (x - fx) * 0.16; fy += (y - fy) * 0.16; flot.style.left = fx + 'px'; flot.style.top = fy + 'px'; if (vivo) requestAnimationFrame(seguir); };
+    indice.querySelectorAll('a[data-foto]').forEach((a) => {
+      a.addEventListener('mouseenter', (e) => { x = e.clientX + 170; y = e.clientY; fImg.src = a.dataset.foto; flot.classList.add('on'); if (!vivo) { vivo = true; fx = x; fy = y; requestAnimationFrame(seguir); } });
+      a.addEventListener('mouseleave', () => { flot.classList.remove('on'); vivo = false; });
+    });
+    addEventListener('mousemove', (e) => { x = e.clientX + 170; y = e.clientY; }, { passive: true });
+  }
+
+  /* ---- v3 · Foto a sangre con paralaje suave ---- */
+  const para = document.querySelector('[data-paralaje]');
+  if (para && !quieto) {
+    const mover = () => {
+      const r = para.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
+      para.style.transform = `translate3d(0,${(k * -6).toFixed(2)}%,0)`;
+    };
+    addEventListener('scroll', mover, { passive: true }); mover();
+  }
+
+  /* ---- v3 · Huecos de vídeo (clips de Higgsfield) ----
+     Cualquier elemento con data-video="hr-casa.mp4" pone ese clip encima de su foto, en bucle y
+     sin sonido, solo si el archivo está en assets/sitio/video/ (lo lista videos.json, que genera
+     construir.sh). Si no está, se queda la foto y no se pide nada más. */
+  const huecos = document.querySelectorAll('[data-video]');
+  if (huecos.length && !(navigator.connection && navigator.connection.saveData)) {
+    const raizA = (document.querySelector('link[href*="sitio/estilo.css"]')?.getAttribute('href') || '').replace(/estilo\.css.*$/, '');
+    // el clip espera al primer gesto: ni compite con la foto al cargar ni gasta datos de quien solo mira
+    const gesto = new Promise((ok) => ['scroll', 'pointerdown', 'pointermove', 'touchstart', 'keydown'].forEach((e) => addEventListener(e, ok, { once: true, passive: true })));
+    gesto.then(() => fetch(raizA + 'video/videos.json')).then((r) => (r.ok ? r.json() : [])).catch(() => []).then((lista) => {
+      if (!Array.isArray(lista) || !lista.length) return;
+      const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+        const v = en.target.querySelector('video'); if (!v) return;
+        if (en.isIntersecting) v.play().catch(() => {}); else v.pause();
+      }), { rootMargin: '100px' });
+      huecos.forEach((h) => {
+        if (!lista.includes(h.dataset.video)) return;
+        const v = document.createElement('video');
+        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: 'metadata' });
+        v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+        const img = h.querySelector('img'); if (img) v.poster = img.currentSrc || img.src;
+        v.src = raizA + 'video/' + h.dataset.video;
+        const et = document.createElement('span'); et.className = 'video-ia'; et.textContent = t('Vídeo con IA a partir de la foto', 'AI video made from the photo');
+        v.addEventListener('playing', () => { v.classList.add('on'); et.classList.add('on'); }, { once: true });
+        h.appendChild(v); h.appendChild(et); if (!quieto) io.observe(h);
+      });
+    });
+  }
+  /* ---- v3 · Recorrido por su cocina: el clip avanza con el scroll ----
+     Solo si el clip está publicado (videos.json). La versión web lleva un fotograma clave cada 6
+     para que moverlo sea fluido. Sin clip, queda la foto. Movimiento reducido: el clip no se mueve. */
+  const rec = document.querySelector('[data-recorrido]');
+  if (rec) {
+    const raizA = (document.querySelector('link[href*="sitio/estilo.css"]')?.getAttribute('href') || '').replace(/estilo\.css.*$/, '');
+    const fija = rec.querySelector('.recorrido__fija');
+    const medir = () => { const r = rec.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight))); };
+    const pintarBarra = () => rec.style.setProperty('--rec', medir().toFixed(3));
+    addEventListener('scroll', pintarBarra, { passive: true }); pintarBarra();
+    const montar = () => fetch(raizA + 'video/videos.json').then((r) => (r.ok ? r.json() : [])).catch(() => []).then((lista) => {
+      if (!Array.isArray(lista) || !lista.includes(rec.dataset.recorrido)) return;
+      const v = document.createElement('video');
+      Object.assign(v, { muted: true, playsInline: true, preload: 'auto' });
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('aria-hidden', 'true');
+      v.poster = raizA + 'video/' + rec.dataset.recorrido.replace('.mp4', '.webp');
+      // entero en memoria: así se puede mover con el scroll aunque el servidor no admita peticiones parciales
+      const ruta = raizA + 'video/' + rec.dataset.recorrido;
+      fetch(ruta).then((r) => (r.ok ? r.blob() : Promise.reject())).then((b) => { v.src = URL.createObjectURL(b); }).catch(() => { v.src = ruta; });
+      fija.querySelector('img').after(v);
+      let meta = 0, cur = -1, activo = false;
+      const bucle = () => {
+        if (!activo) return;
+        if (v.duration) {
+          meta = medir() * (v.duration - 0.05);
+          if (Math.abs(meta - cur) > 0.02 && !v.seeking) { cur += (meta - cur) * 0.35; if (Math.abs(meta - cur) < 0.03) cur = meta; v.currentTime = Math.max(0, cur); }
+        }
+        requestAnimationFrame(bucle);
+      };
+      v.addEventListener('loadeddata', () => { v.classList.add('on'); if (quieto) v.currentTime = Math.min(1.5, v.duration / 2); }, { once: true });
+      if (!quieto) new IntersectionObserver(([en]) => { const antes = activo; activo = en.isIntersecting; if (activo && !antes) requestAnimationFrame(bucle); }).observe(rec);
+    });
+    new IntersectionObserver(([en], io) => { if (en.isIntersecting) { io.disconnect(); montar(); } }, { rootMargin: '800px 0px' }).observe(rec);
+  }
+  // ---------- Hilo de replanteo: la obra avanza con la página (solo portada) ----------
+  // Escritorio: línea vertical en el margen. Móvil: línea fina sobre la barra fija con la etapa.
+  const tramos = [...document.querySelectorAll('[data-hilo]')];
+  const heroSec = document.querySelector('.sec, .tira') || document.querySelector('.cabecera');
+  const barraM = document.querySelector('.barra-movil');
+  if (tramos.length && heroSec && !params.has('captura')) {
+    const ancho = innerWidth > 1100;
+    let hilo, etq;
+    // la firma: la fachada de la M58-1 se dibuja a línea a medida que se baja
+    const CASA = '<svg class="hilo__casa" viewBox="0 0 88 74"><path pathLength="1" style="--i:0" d="M4 70V26L24 20V70"/><path pathLength="1" style="--i:1" d="M24 70V14L42 8V70"/><path pathLength="1" style="--i:2" d="M42 70V10L82 2V70"/><path pathLength="1" style="--i:3" d="M4 70H86"/><path pathLength="1" style="--i:4" d="M42 40H82"/><path pathLength="1" style="--i:5" d="M46 12V38"/><path pathLength="1" style="--i:6" d="M52 11V38"/><path pathLength="1" style="--i:7" d="M58 10V38"/><path pathLength="1" style="--i:8" d="M64 9V38"/><path pathLength="1" style="--i:9" d="M70 7V38"/><path pathLength="1" style="--i:10" d="M76 6V38"/><path pathLength="1" style="--i:11" d="M28 66V20L38 17V66Z"/><path pathLength="1" style="--i:12" d="M28 34H38"/><path pathLength="1" style="--i:13" d="M28 50H38"/><path pathLength="1" style="--i:14" d="M8 46V31L20 28V46Z"/><path pathLength="1" style="--i:15" d="M46 70V48H54V70"/><path pathLength="1" style="--i:16" d="M58 66V48H78V66Z"/><path pathLength="1" style="--i:17" d="M68 48V66"/></svg>';
+    if (ancho) {
+      hilo = document.createElement('div');
+      hilo.className = 'hilo'; hilo.setAttribute('aria-hidden', 'true');
+      hilo.innerHTML = CASA + '<i class="hilo__pista"></i><i class="hilo__trazo"></i><i class="hilo__punto"></i><span class="hilo__etapa"></span><i class="hilo__lote"></i>';
+      document.body.appendChild(hilo);
+    } else if (barraM) {
+      hilo = document.createElement('div');
+      hilo.className = 'hilo-m'; hilo.setAttribute('aria-hidden', 'true');
+      hilo.innerHTML = CASA + '<i class="hilo-m__trazo"></i><span class="hilo-m__etapa"></span><i class="hilo-m__lote"></i>';
+      barraM.prepend(hilo);
+    }
+    if (hilo) {
+      etq = hilo.querySelector('span');
+      const ultimo = tramos[tramos.length - 1];
+      // estacas: una por etapa, en su sitio a lo largo del hilo
+      const conEtapa = tramos.filter((t, j) => t.dataset.hilo && (j === 0 || t.dataset.hilo !== tramos[j - 1].dataset.hilo));
+      const estacas = conEtapa.map((t) => { const e = document.createElement('i'); e.className = ancho ? 'hilo__estaca' : 'hilo-m__estaca'; hilo.appendChild(e); return { t, e }; });
+      const colocarEstacas = () => {
+        const ini = Math.max(0, heroSec.offsetTop + heroSec.offsetHeight - innerHeight);
+        const fin = ultimo.offsetTop + ultimo.offsetHeight * 0.5 - innerHeight * 0.5;
+        estacas.forEach(({ t, e }) => {
+          const k = Math.min(1, Math.max(0, (t.offsetTop - innerHeight * 0.45 - ini) / Math.max(1, fin - ini)));
+          e.style.setProperty('--en', k.toFixed(4)); e.dataset.k = k;
+        });
+      };
+      colocarEstacas(); addEventListener('resize', colocarEstacas); addEventListener('load', colocarEstacas);
+      const aSangre = ancho ? [...document.querySelectorAll('.sangre, .ficha-obra--sangre figure, .tira')] : [];
+      let pend = false;
+      const pintar = () => {
+        pend = false;
+        const ini = Math.max(0, heroSec.offsetTop + heroSec.offsetHeight - innerHeight);
+        const fin = ultimo.offsetTop + ultimo.offsetHeight * 0.5 - innerHeight * 0.5;
+        const k = Math.min(1, Math.max(0, (scrollY - ini) / Math.max(1, fin - ini)));
+        hilo.style.setProperty('--hilo', k.toFixed(4));
+        hilo.classList.toggle('on', scrollY >= Math.max(ini, 60));
+        hilo.classList.toggle('cierra', k >= 0.995);
+        estacas.forEach(({ e }) => e.classList.toggle('pasada', k >= +e.dataset.k - 0.002));
+        let actual = tramos[0];
+        for (const t of tramos) if (t.getBoundingClientRect().top < innerHeight * 0.55) actual = t;
+        hilo.classList.toggle('sobre-papel', actual.classList.contains('papel'));
+        // sobre una foto a sangre el hilo se retira: ni pisa la imagen ni se deja de leer
+        hilo.classList.toggle('sobre-foto', aSangre.some((x) => { const r = x.getBoundingClientRect(); return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4; }));
+        const h = actual.dataset.hilo || '';
+        if (etq.dataset.v !== h) {
+          etq.dataset.v = h;
+          const [num, ...resto] = h.split(' · ');
+          etq.innerHTML = resto.length ? `<b>${num}</b><em>${resto.join(' · ')}</em>` : h;
+          etq.classList.remove('cambia'); void etq.offsetWidth; etq.classList.add('cambia');
+        }
+      };
+      addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(pintar); } }, { passive: true });
+      addEventListener('resize', pintar);
+      pintar();
+    }
+  }
+  // ---------- Uniones: la foto siguiente se "abre" con el scroll (máscara que se ensancha) ----------
+  const aperturas = [...document.querySelectorAll('.sangre, .recorrido')];
+  if (aperturas.length && !quieto) {
+    let pend = false;
+    const abrir = () => {
+      pend = false;
+      aperturas.forEach((el) => {
+        const r = el.getBoundingClientRect();
+        const k = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight * 0.85)));
+        el.style.setProperty('--abre', (1 - Math.pow(1 - k, 2)).toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(abrir); } }, { passive: true });
+    abrir();
+  }
+  // el botón flotante de WhatsApp se aparta cuando hay otra llamada a la acción o el pie a la vista
+  {
+    const wa = document.querySelector('.wa-flotante');
+    const tapan = [...document.querySelectorAll('.seg, footer, [aria-labelledby="t-cta"]')];
+    if (wa && tapan.length && 'IntersectionObserver' in window) {
+      const vistos = new Set();
+      const io = new IntersectionObserver(es => {
+        for (const e of es) e.isIntersecting ? vistos.add(e.target) : vistos.delete(e.target);
+        wa.classList.toggle('oculto', vistos.size > 0);
+      }, { rootMargin: '0px 0px -12% 0px' });
+      tapan.forEach(t => io.observe(t));
+    }
+  }
+  {
+    const mas = document.querySelector('[data-mas]'), gal = document.querySelector('[data-corta]');
+    if (mas && gal) {
+      mas.addEventListener('click', () => { gal.removeAttribute('data-corta'); mas.parentElement.remove(); });
+      document.querySelectorAll('[data-filtro]').forEach(b => b.addEventListener('click', () => { if (b.dataset.filtro !== 'todas') { gal.removeAttribute('data-corta'); mas.parentElement.remove(); } }));
+      if (params.has('ver')) { gal.removeAttribute('data-corta'); mas.parentElement.remove(); }
+    }
+  }
+  {
+    const ci = document.querySelector('[data-cierre]');
+    if (ci && !quieto) {
+      const f = () => { const r = ci.getBoundingClientRect(); ci.style.setProperty('--k', Math.min(1, Math.max(0, (innerHeight * 0.75 - r.top) / (innerHeight * 0.75))).toFixed(3)); };
+      addEventListener('scroll', f, { passive: true }); f();
+    }
+  }
+  // Proyectos: cada obra aparece primero como boceto a línea (su propia foto pasada por un filtro de bordes) y se revela
+  {
+    const fotos = [...document.querySelectorAll('.ficha-obra__fotos figure[data-boceto]')];
+    if (fotos.length && !matchMedia('(prefers-reduced-motion: reduce)').matches && !document.documentElement.classList.contains('captura')) {
+      const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('width', '0'); svg.setAttribute('height', '0'); svg.style.position = 'absolute';
+      svg.innerHTML = '<filter id="trazo" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feGaussianBlur stdDeviation="1.5"/><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"/><feComponentTransfer><feFuncR type="linear" slope="-9" intercept="1.35"/><feFuncG type="linear" slope="-9" intercept="1.35"/><feFuncB type="linear" slope="-9" intercept="1.35"/></feComponentTransfer></filter>';
+      document.body.appendChild(svg);
+      const io = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target); setTimeout(() => e.target.classList.add('revelado'), 450);
+      }), { threshold: 0.45 });
+      fotos.forEach(fig => {
+        const img = fig.querySelector('img'); if (!img) return;
+        const b = document.createElement('span'); b.className = 'boceto'; b.setAttribute('aria-hidden', 'true');
+        const c = img.cloneNode(); c.removeAttribute('srcset'); c.alt = ''; c.loading = 'lazy'; if (fig.dataset.ancha && innerWidth > 860) c.src = fig.dataset.ancha; if (fig.dataset.boceto) { c.src = fig.dataset.boceto; b.classList.add('boceto--mano'); }
+        b.appendChild(c); fig.appendChild(b); fig.classList.add('con-boceto'); io.observe(fig);
+      });
+    }
   }
 })();
