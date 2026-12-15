@@ -1,0 +1,89 @@
+{
+ "fuente": "blender+kling",
+ "n": 150,
+ "ancho": {
+  "d": [
+   720,
+   1280
+  ],
+  "m": [
+   656,
+   1166
+  ],
+  "w": [
+   1600,
+   900
+  ]
+ },
+ "patron": "{t}/{n4}.webp",
+ "etapas": [
+  {
+   "desde": 0,
+   "es": "Replanteo",
+   "en": "Setting out"
+  },
+  {
+   "desde": 6,
+   "es": "El plano",
+   "en": "The drawing"
+  },
+  {
+   "desde": 81,
+   "es": "Cimentación",
+   "en": "Foundations"
+  },
+  {
+   "desde": 92,
+   "es": "Estructura",
+   "en": "Structure"
+  },
+  {
+   "desde": 101,
+   "es": "Obra gris",
+   "en": "Masonry shell"
+  },
+  {
+   "desde": 114,
+   "es": "Acabados",
+   "en": "Finishes"
+  },
+  {
+   "desde": 129,
+   "es": "Jardín y entrega",
+   "en": "Garden and handover"
+  },
+  {
+   "desde": 143,
+   "es": "Finalizada · M58-1",
+   "en": "Completed · M58-1"
+  }
+ ],
+ "paso": {
+  "desde": 80,
+  "cada": 1
+ },
+ "sin_video": [
+  "w"
+ ],
+ "oscuro": 142,
+ "cambio": [
+  117,
+  141
+ ],
+ "zoom": {
+  "w": {
+   "desde": 123,
+   "hasta": 132,
+   "t0": 61,
+   "t1": 76,
+   "fondo": "rgb(231,229,218)"
+  }
+ },
+ "curva": [
+  0.07,
+  80
+ ],
+ "fijo": {
+  "w": 146
+ }
+}
