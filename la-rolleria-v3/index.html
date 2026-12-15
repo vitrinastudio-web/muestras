@@ -16,10 +16,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,400..900,100;1,9..144,400..700,100&family=Instrument+Sans:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="assets/sitio/video/fotogramas/p-001.webp" media="(max-width: 760px)" fetchpriority="high">
-<link rel="preload" as="image" href="assets/sitio/video/fotogramas/g-001.webp" media="(min-width: 761px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/sitio/video/fotogramas/p-009.webp" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/sitio/video/fotogramas/g-017.webp" media="(min-width: 761px)" fetchpriority="high">
 <link rel="stylesheet" href="assets/sitio/estilo.css">
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Bakery","name":"La Rollería","slogan":"El único rollo que te alegra el día","servesCuisine":["Rollos de canela","Café"],"telephone":"+593979628153","sameAs":["https://www.instagram.com/larolleria.ec/"],
 "department":[
@@ -35,7 +34,7 @@
 <div class="cintillo" role="note">Muestra para La Rollería preparada por Vitrina Studio con sus datos públicos. No es la web oficial.</div>
 
 <header class="nav">
-  <a class="logo" href="#inicio" aria-label="La Rollería, inicio"><small>La</small>R<svg viewBox="0 0 48 48" aria-hidden="true" class="logo__o"><path d="M22 24c0-3 4-4 6-2s1 7-3 8-9-2-9-7 5-10 11-9 10 6 9 12-7 11-13 10-12-7-11-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>LLERIA</a>
+  <a class="logo" href="#inicio" aria-label="La Rollería, inicio"><small>La</small>R<svg viewBox="0 0 48 48" aria-hidden="true" class="logo__o"><path d="M22 24c0-3 4-4 6-2s1 7-3 8-9-2-9-7 5-10 11-9 10 6 9 12-7 11-13 10-12-7-11-14" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>LLERIA</a>
   <nav aria-label="Principal">
     <ul class="nav__links" id="menu-nav">
       <li><a href="#menu">Menú</a></li>
@@ -50,19 +49,20 @@
 <main id="contenido">
 
 <!-- 01 · HERO: secuencia de fotogramas controlada por el scroll -->
-<section class="hero hero--video" id="inicio" aria-labelledby="t-hero" data-hero>
+<section class="hero hero--video" id="inicio" data-fondo="crema" aria-labelledby="t-hero" data-hero>
   <div class="hero__fijo">
     <div class="hero__visual">
-      <picture><source media="(max-width: 760px)" srcset="assets/sitio/video/fotogramas/p-001.webp" width="720" height="900"><img class="hero__poster" src="assets/sitio/video/fotogramas/g-001.webp" width="900" height="900" alt="Rollo de banana con almendras de La Rollería: caramelo sobre la crema, el crumble y la banana caramelizada" fetchpriority="high" data-poster></picture>
+      <picture><source media="(max-width: 760px)" srcset="assets/sitio/video/fotogramas/p-009.webp" width="720" height="900"><img class="hero__poster" src="assets/sitio/video/fotogramas/g-017.webp" width="1600" height="908" alt="Rollo de banana con almendras de La Rollería: caramelo sobre la crema, el crumble y la banana caramelizada" fetchpriority="high" data-poster></picture>
       <canvas class="hero__lienzo" aria-hidden="true" data-lienzo></canvas>
     </div>
     <p class="hero__num" aria-hidden="true"><span data-num>01</span><small>/03</small></p>
-    <h1 class="hero__t" id="t-hero"><span class="l l1">El único</span> <span class="l l2">rollo que te</span> <span class="l l3"><em>alegra</em> el día.</span></h1>
-    <ol class="hero__pasos" aria-label="Lo que dicen sus clientes">
-      <li class="activo" data-paso="0"><b>La canela</b>«Sí saben a canela.» <cite>Ileana G., Google</cite></li>
-      <li data-paso="1"><b>La crema</b>«Muy suave, esponjoso y con el dulzor perfecto.» <cite>Thaily P., Google</cite></li>
-      <li data-paso="2"><b>El tamaño</b>«El tamaño del rollo es grande, sí valen la pena.» <cite>Ileana G., Google</cite></li>
-    </ol>
+    <div class="hero__titulares">
+      <ol class="hero__pasos" aria-label="Lo que dicen sus clientes">
+        <li class="activo" data-paso="0"><b>Lo que dicen en Google</b><span>«Mi lugar favorito de roles de canela.»</span><cite>Mishell M., Google</cite></li>
+        <li data-paso="1"><b>La masa</b><span>«Muy suave, esponjoso y con el dulzor perfecto.»</span><cite>Thaily P., Google</cite></li>
+      </ol>
+      <h1 class="hero__t" id="t-hero"><span class="l l1">El único</span> <span class="l l2">rollo que te</span> <span class="l l3"><em>alegra</em> el día.</span></h1>
+    </div>
     <div class="hero__pie">
       <div class="hero__botones">
         <a class="btn btn--wa btn--xl" href="https://wa.me/593979628153?text=Hola%20La%20Roller%C3%ADa%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Pedir por WhatsApp</a>
@@ -83,52 +83,62 @@
   <span>Tradicional</span><i></i><span>Nutella y frutilla</span><i></i><span>Pistacho</span><i></i><span>Tres leches</span><i></i><span>Cheesecake maracuyá</span><i></i><span>Ferrero</span><i></i><span>Dubái</span><i></i><span>Galak</span><i></i><span>Crème brûlée</span><i></i><span>Tocino, sin canela</span><i></i>
 </div></div>
 
-<!-- 02 · MENÚ: el rollo 3D cambia de cobertura -->
-<section class="menu" id="menu" aria-labelledby="t-menu">
+<!-- 02 · MENÚ: vitrina con fotos reales que cambia con el scroll -->
+<section class="menu" id="menu" data-fondo="cacao" aria-labelledby="t-menu">
   <div class="menu__cab">
-    <p class="num">02</p>
+    <p class="num">01</p>
     <h2 class="titulo-xxl" id="t-menu">Del clásico al que <em>no lleva</em> canela.</h2>
+    <p class="menu__ayuda">Pasa el ratón por los de este mes para verlos.</p>
   </div>
   <div class="menu__rejilla">
     <div class="escenario" data-escenario>
-      <div class="escenario__ancla" data-ancla="menu" data-cobertura="clasico" data-inclina="0.62">
-        <img class="poster3d" src="assets/sitio/img/rollo3d-clasico.webp" width="720" height="720" alt="" loading="lazy" decoding="async" data-poster-cob>
+      <div class="vitrina" data-vitrina>
+        <figure class="vitrina__f" data-foto="banana"><img src="assets/sitio/img/rollo-banana-800.webp" srcset="assets/sitio/img/rollo-banana-600.webp 600w, assets/sitio/img/rollo-banana-800.webp 800w, assets/sitio/img/rollo-banana-1100.webp 1100w" sizes="(max-width: 760px) 92vw, 44vw" width="1100" height="902" alt="Rollo de banana con almendras: crema, crumble, caramelo y banana caramelizada" loading="lazy" decoding="async"></figure>
+        <figure class="vitrina__f activo" data-foto="chocolate"><img src="assets/sitio/img/rollo-chocolate-888.webp" srcset="assets/sitio/img/rollo-chocolate-600.webp 600w, assets/sitio/img/rollo-chocolate-888.webp 888w" sizes="(max-width: 760px) 92vw, 44vw" width="888" height="800" alt="Rollo de chocolate navideño con malvaviscos y una galleta de jengibre" loading="lazy" decoding="async"></figure>
+        <figure class="vitrina__f" data-foto="arroz"><img src="assets/sitio/img/rollo-arroz-1100.webp" srcset="assets/sitio/img/rollo-arroz-600.webp 600w, assets/sitio/img/rollo-arroz-1100.webp 1100w" sizes="(max-width: 760px) 92vw, 44vw" width="1100" height="838" alt="Rollo de arroz con leche con crema y canela en polvo" loading="lazy" decoding="async"></figure>
+        <figure class="vitrina__f" data-foto="rosca"><img src="assets/sitio/img/rosca-1000.webp" srcset="assets/sitio/img/rosca-600.webp 600w, assets/sitio/img/rosca-1000.webp 1000w" sizes="(max-width: 760px) 92vw, 44vw" width="1000" height="819" alt="Rosca de Reyes de rollo de canela con crema pastelera y cerezas" loading="lazy" decoding="async"></figure>
+        <p class="vitrina__nombre" aria-live="polite"><span data-nombre-foto>Chocolate navideño</span></p>
       </div>
       <div class="escenario__ui">
-        <p class="escenario__eti">Cámbiale la cobertura</p>
-        <div class="coberturas" role="radiogroup" aria-label="Cobertura del rollo 3D">
-          <button type="button" role="radio" aria-checked="true" data-cob="clasico"><i style="--c:#f2e6cf"></i>Tradicional</button>
-          <button type="button" role="radio" aria-checked="false" data-cob="nutella"><i style="--c:#3b1909"></i>Nutella</button>
-          <button type="button" role="radio" aria-checked="false" data-cob="pistacho"><i style="--c:#c6cf8f"></i>Pistacho</button>
-          <button type="button" role="radio" aria-checked="false" data-cob="frutos"><i style="--c:#8c1030"></i>Frutos rojos</button>
-          <button type="button" role="radio" aria-checked="false" data-cob="sin"><i style="--c:#ecc47c"></i>Sin frosting</button>
+        <div class="coberturas" role="radiogroup" aria-label="Rollos de este mes">
+          <button type="button" role="radio" aria-checked="false" data-foto="banana">Banana</button>
+          <button type="button" role="radio" aria-checked="true" data-foto="chocolate">Chocolate navideño</button>
+          <button type="button" role="radio" aria-checked="false" data-foto="arroz">Arroz con leche</button>
+          <button type="button" role="radio" aria-checked="false" data-foto="rosca">Rosca de Reyes</button>
         </div>
-        <a class="escenario__pedir" href="https://wa.me/593979628153?text=Hola%2C%20%C2%BFtienen%20hoy%20el%20rollo%20tradicional%3F" target="_blank" rel="noopener" data-pedir-cob>¿Hay hoy <b data-nombre-cob>Tradicional</b>? Pregúntalo por WhatsApp</a>
-        <p class="escenario__nota">Ilustración en 3D. Las fotos reales están más abajo.</p>
+        <a class="escenario__pedir" href="https://wa.me/593979628153?text=Hola%2C%20%C2%BFtienen%20hoy%20el%20rollo%20de%20chocolate%20navide%C3%B1o%3F" target="_blank" rel="noopener" data-pedir-foto>¿Hay hoy <b data-nombre-foto>Chocolate navideño</b>? Pregúntalo</a>
       </div>
     </div>
 
     <div class="carta">
-      <div class="carta__grupo" data-grupo="clasico">
-        <h3 class="carta__t">Clásicos</h3>
-        <ul class="filas">
-          <li><a data-cob="clasico" href="https://wa.me/593979628153?text=Hola%2C%20%C2%BFtienen%20hoy%20el%20rollo%20tradicional%3F" target="_blank" rel="noopener">Tradicional <span>Pedir</span></a></li>
-          <li><a data-cob="sin" href="https://wa.me/593979628153?text=Hola%2C%20%C2%BFtienen%20hoy%20el%20rollo%20de%20canela%20sin%20frosting%3F" target="_blank" rel="noopener">Rollo de canela sin frosting <span>Pedir</span></a></li>
+      <div class="carta__grupo" data-grupo="chocolate">
+        <h3 class="carta__t">Este mes</h3>
+        <ul class="filas filas--dos">
+          <li data-foto="chocolate">Chocolate navideño</li><li data-foto="banana">Banana con almendras</li>
+          <li data-foto="arroz">Arroz con leche</li><li>Rompope</li>
+          <li>Arándano</li><li>Doom Roll <em class="chip">solo Centro</em></li>
         </ul>
       </div>
-      <div class="carta__grupo" data-grupo="nutella">
+      <div class="carta__grupo" data-grupo="banana">
+        <h3 class="carta__t">Clásicos</h3>
+        <ul class="filas">
+          <li><a href="https://wa.me/593979628153?text=Hola%2C%20%C2%BFtienen%20hoy%20el%20rollo%20tradicional%3F" target="_blank" rel="noopener">Tradicional <span>Pedir</span></a></li>
+          <li><a href="https://wa.me/593979628153?text=Hola%2C%20%C2%BFtienen%20hoy%20el%20rollo%20de%20canela%20sin%20frosting%3F" target="_blank" rel="noopener">Rollo de canela sin frosting <span>Pedir</span></a></li>
+        </ul>
+      </div>
+      <div class="carta__grupo" data-grupo="arroz">
         <h3 class="carta__t">Premium</h3>
         <ul class="filas filas--dos">
-          <li data-cob="nutella">Nutella</li><li data-cob="pistacho">Pistacho</li>
-          <li data-cob="nutella">Nutella y frutilla</li><li>Tres leches</li>
-          <li data-cob="frutos">Cheesecake de frutilla</li><li>Cheesecake maracuyá</li>
+          <li>Nutella</li><li>Pistacho</li>
+          <li>Nutella y frutilla</li><li>Tres leches</li>
+          <li>Cheesecake de frutilla</li><li>Cheesecake maracuyá</li>
           <li>Pizza <em class="chip">sin canela</em></li>
         </ul>
       </div>
-      <div class="carta__grupo" data-grupo="frutos">
+      <div class="carta__grupo" data-grupo="rosca">
         <h3 class="carta__t">Especiales</h3>
         <ul class="filas filas--dos">
-          <li data-cob="frutos">Frutos rojos</li><li>Ferrero</li>
+          <li>Frutos rojos</li><li>Ferrero</li>
           <li>Snickers</li><li>Dubái</li>
           <li>Oreo</li><li>Galak</li>
           <li>Crème brûlée</li><li>Tocino <em class="chip">sin canela</em></li>
@@ -136,13 +146,13 @@
         </ul>
         <blockquote class="cita-mini">«Si son más team de sal, pídanse el roll de tocino y queso.» <cite>Ericka N., Google</cite></blockquote>
       </div>
-      <div class="carta__grupo" data-grupo="clasico">
+      <div class="carta__grupo" data-grupo="banana">
         <h3 class="carta__t">Café y bebidas</h3>
         <ul class="filas filas--dos">
           <li>Espresso</li><li>Americano</li>
           <li>Capuccino de caramelo</li><li>Capuccino de pistacho</li>
           <li>Mocaccino</li><li>Chai latte</li>
-          <li>Latte frío</li><li>Matcha latte strawberry</li>
+          <li data-foto="cafe">Latte frío</li><li>Matcha latte strawberry</li>
           <li>Affogato</li><li>Milkshake de Oreo o de café</li>
           <li>Atardecer tropical</li><li>Mojito imperial</li>
         </ul>
@@ -154,11 +164,10 @@
 </section>
 
 <!-- 03 · ARMA TU CAJA -->
-<section class="caja" id="caja" aria-labelledby="t-caja">
+<section class="caja" id="caja" data-fondo="papel" aria-labelledby="t-caja">
   <div class="caja__cab">
-    <p class="num">03</p>
+    <p class="num">02</p>
     <h2 class="titulo-xxl" id="t-caja">Cuatro rollos, <em>tú</em> eliges.</h2>
-    <div class="caja__ancla" data-ancla="caja" data-cobertura="pistacho" data-inclina="0.75" aria-hidden="true"></div>
     <p class="suave">Elige la caja, los cuatro sabores y dónde la quieres. Te dejamos el mensaje escrito para que solo le des a enviar.</p>
   </div>
   <form class="armador" data-caja novalidate>
@@ -200,12 +209,11 @@
 </section>
 
 <!-- 04 · DOOM ROLL -->
-<section class="doom" aria-labelledby="t-doom">
-  <figure class="doom__foto"><img src="assets/sitio/img/doom-roll-600.webp" srcset="assets/sitio/img/doom-roll-600.webp 600w, assets/sitio/img/doom-roll-1000.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="1138" alt="Doom Roll: rollo oscuro con cobertura gris y un hilo de glaseado verde, iluminado en verde" loading="lazy" decoding="async"></figure>
+<section class="doom" data-fondo="noche" aria-labelledby="t-doom">
+  <figure class="doom__foto"><img src="assets/sitio/img/doom-sin-rotulo-1000.webp" srcset="assets/sitio/img/doom-sin-rotulo-600.webp 600w, assets/sitio/img/doom-sin-rotulo-1000.webp 1000w" sizes="(max-width: 760px) 100vw, 50vw" width="1000" height="706" alt="Doom Roll: rollo oscuro con cobertura gris y un hilo de glaseado verde, iluminado en verde" loading="lazy" decoding="async"></figure>
   <div class="doom__txt">
-    <p class="num num--neon">04 · Por tiempo limitado</p>
+    <p class="num num--neon">03 · Por tiempo limitado</p>
     <h2 class="titulo-xxl" id="t-doom">Doom Roll. <em>Solo en el Centro.</em></h2>
-    <div class="doom__ancla" data-ancla="doom" data-cobertura="doom" data-inclina="0.5" aria-hidden="true"><img class="poster3d" src="assets/sitio/img/rollo3d-doom.webp" width="720" height="720" alt="" loading="lazy" decoding="async"></div>
     <p>Su rollo nuevo por tiempo limitado, solo en el local del Centro de Guayaquil desde el 12 de diciembre. Mientras dure.</p>
     <a class="btn btn--neon" href="https://wa.me/593979628153?text=Hola%2C%20%C2%BFqueda%20Doom%20Roll%20hoy%20en%20el%20Centro%3F" target="_blank" rel="noopener">¿Queda hoy?</a>
     <p class="doom__dir">Calle Luque entre Chimborazo y Escobedo</p>
@@ -213,10 +221,9 @@
 </section>
 
 <!-- 05 · TEMPORADA -->
-<section class="temporada" aria-labelledby="t-temp">
-  <span class="ancla-oculta" data-ancla="fuera" aria-hidden="true"></span>
+<section class="temporada" data-fondo="crema" aria-labelledby="t-temp">
   <div class="temporada__cab">
-    <p class="num">05 · Diciembre</p>
+    <p class="num">04 · Diciembre</p>
     <h2 class="titulo-xxl" id="t-temp">Rollitos de <em>Navidad.</em></h2>
     <p class="suave">Chocolate navideño, banana con almendras, rompope, arroz con leche y arándano. Los nuevos de diciembre.</p>
   </div>
@@ -241,14 +248,14 @@
 </section>
 
 <!-- 06 · SUCURSALES Y ENVÍOS -->
-<section class="sucursales" id="sucursales" aria-labelledby="t-suc">
+<section class="sucursales" id="sucursales" data-fondo="menta" aria-labelledby="t-suc">
   <div class="suc__rejilla">
     <figure class="suc__foto">
-      <img src="assets/sitio/img/fachada-centro-733.webp" srcset="assets/sitio/img/fachada-centro-480.webp 480w, assets/sitio/img/fachada-centro-733.webp 733w" sizes="(max-width: 760px) 100vw, 40vw" width="733" height="1100" alt="Fachada verde menta de La Rollería del Centro con el letrero dorado iluminado" loading="lazy" decoding="async">
-      <figcaption>El local del Centro · foto de su ficha de Google</figcaption>
+      <img src="assets/sitio/img/fachada-letrero-733.webp" width="733" height="264" alt="Letrero dorado de La Rollería sobre la fachada verde menta del local del Centro" loading="lazy" decoding="async">
+      <figcaption>El letrero del local del Centro · foto de su ficha de Google</figcaption>
     </figure>
     <div class="suc__lista">
-      <p class="num">06</p>
+      <p class="num">05</p>
       <h2 class="titulo-xxl" id="t-suc">Cinco locales, <em>tres</em> ciudades.</h2>
       <p class="suave">El cartel de cada local se actualiza solo: abierto o cerrado según la hora de Ecuador.</p>
       <ol class="locales">
@@ -285,26 +292,22 @@
       </div>
     </div>
   </div>
-  <span class="ancla-oculta ancla-oculta--2" data-ancla="fuera" aria-hidden="true"></span>
   <figure class="interior">
     <img src="assets/sitio/img/interior-1000.webp" srcset="assets/sitio/img/interior-600.webp 600w, assets/sitio/img/interior-1000.webp 1000w" sizes="100vw" width="1000" height="1068" alt="Interior de La Rollería: celosía de madera, bancos verdes, sillas menta y la vitrina con el espiral dorado de la marca" loading="lazy" decoding="async">
-    <figcaption><span>«Es un lugar agradable.»</span> Ileana G., Google · foto de su ficha de Google</figcaption>
+    <figcaption><span>«La atención del equipo es espectacular.»</span> Ericka N., Google · foto de su ficha de Google</figcaption>
   </figure>
 </section>
 
 <!-- 07 · RESEÑAS -->
-<section class="resenas" id="resenas" aria-labelledby="t-res">
+<section class="resenas" id="resenas" data-fondo="cacao" aria-labelledby="t-res">
   <div class="resenas__nota">
-    <p class="num">07 · Lo que dicen en Google</p>
+    <p class="num">06 · Lo que dicen en Google</p>
     <h2 class="nota-gigante" id="t-res"><span data-count="4.6" data-decimales="1">4,6</span><small>/5</small></h2>
     <p><b>158</b> reseñas del local del Centro · <a class="enlace enlace--claro" href="https://www.google.com/maps/place/LA+ROLLERIA/@-2.1926509,-79.88354,17z/data=!3m1!4b1!4m6!3m5!1s0x902d6f0008a88dfd:0x1ce509c1700b7d31!8m2!3d-2.1926509!4d-79.88354" target="_blank" rel="noopener">Verlas en Google</a></p>
-    <div class="resenas__ancla" data-ancla="resenas" data-cobertura="nutella" data-inclina="0.7" aria-hidden="true"></div>
   </div>
   <div class="resenas__lista">
-    <blockquote class="resena resena--grande"><p>«En La Rollería siento que hay un equilibrio perfecto de sabores; cada rol es único y tiene el tamaño ideal.»</p><cite>Mishell M. · ★★★★★</cite></blockquote>
+    <blockquote class="resena resena--grande"><p>«Mi lugar favorito de roles de canela. He probado roles de otros lugares y son del tamaño de mi puño… en La Rollería siento que hay un equilibrio perfecto de sabores; cada rol es único y tiene el tamaño ideal.»</p><cite>Mishell M. · ★★★★★</cite></blockquote>
     <blockquote class="resena"><p>«Demasiado rico todo!!! La atención del equipo es espectacular.»</p><cite>Ericka N. · ★★★★★</cite></blockquote>
-    <blockquote class="resena"><p>«Mi favorito fue el rollo clásico: muy suave, esponjoso y con el dulzor perfecto, sin llegar a ser empalagoso.»</p><cite>Thaily P. · ★★★★</cite></blockquote>
-    <blockquote class="resena"><p>«Sí saben a canela; el tamaño del rollo es grande, sí valen la pena… es un lugar agradable.»</p><cite>Ileana G. · ★★★★★</cite></blockquote>
   </div>
   <div class="ig">
     <p class="ig__cifra"><span data-count="68.7" data-decimales="1">68,7</span> mil</p>
@@ -314,8 +317,8 @@
 </section>
 </main>
 
-<footer class="pie">
-  <p class="pie__gigante" aria-label="La Rollería">R<span class="pie__o" data-ancla="pie" data-cobertura="clasico" data-inclina="1.1"><svg viewBox="0 0 48 48" aria-hidden="true" class="pie__espiral"><path d="M22 24c0-3 4-4 6-2s1 7-3 8-9-2-9-7 5-10 11-9 10 6 9 12-7 11-13 10-12-7-11-14" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></svg></span>LLERIA</p>
+<footer class="pie" data-fondo="menta">
+  <p class="pie__gigante" aria-label="La Rollería">R<span class="pie__o"><svg viewBox="0 0 48 48" aria-hidden="true" class="pie__espiral"><path d="M22 24c0-3 4-4 6-2s1 7-3 8-9-2-9-7 5-10 11-9 10 6 9 12-7 11-13 10-12-7-11-14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></span>LLERIA</p>
   <div class="pie__cols">
     <div>
       <p class="pie__lema">El único rollo que te alegra el día. Café, rollos y buenos momentos, de lunes a domingo.</p>
@@ -327,15 +330,14 @@
   </div>
   <div class="pie__legal">
     <span>© 2026 La Rollería · Muestra de Vitrina Studio, no es la web oficial</span>
-    <span>Fotos: Instagram @larolleria.ec y su ficha de Google · Rollo 3D: ilustración de Vitrina Studio</span>
+    <span>Fotos: Instagram @larolleria.ec y su ficha de Google</span>
   </div>
 </footer>
 
-<canvas id="escena3d" aria-hidden="true"></canvas>
 
 <div class="barra-movil" role="region" aria-label="Contacto rápido">
   <a class="barra-movil__ir" href="#sucursales">Cómo llegar</a>
-  <a class="barra-movil__wa" href="https://wa.me/593979628153?text=Hola%20La%20Roller%C3%ADa%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Pedir por WhatsApp</a>
+  <a class="barra-movil__wa" href="https://wa.me/593979628153?text=Hola%20La%20Roller%C3%ADa%2C%20quiero%20hacer%20un%20pedido" target="_blank" rel="noopener"><svg class="ico-wa" viewBox="0 0 24 24" aria-hidden="true"><use href="#wa"/></svg>Pedir<span class="largo">&nbsp;por WhatsApp</span></a>
 </div>
 <div class="aviso" role="status" aria-live="polite" hidden><b>Mensaje listo</b><span>Abriendo WhatsApp…</span></div>
 
