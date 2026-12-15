@@ -202,7 +202,7 @@ body.lucas{--paper:#f5f0e6;--ink:#152342}
 
 <section style="padding-top:0"><div class="wrap"><h2>Nuestro trabajo</h2><div class="work n2"><figure><img src="img/g3.jpg" alt="" loading="lazy"></figure><figure><img src="img/g2.jpg" alt="" loading="lazy"></figure></div><p class="src">Fotos de su ficha de Google</p></div></section>
 
-<section class="rev"><div class="wrap"><div class="rtop"><h2>74 reseñas en Google</h2><div class="score"><span class="n">4.6</span><span><span class="stars" style="font-size:22px">★★★★★</span><small>Google</small></span></div></div><div class="quotes"><figure class="q"><p>“Continúa siendo la mejor opción de Samborondón, ambiente cálido, siempre agradable, se charla de todo y naturalmente un buen servicio, lo recomiendo.”</p><footer>Jorge Guimaraes · Hace 4 años</footer></figure><figure class="q"><p>“Llevo par de años yendo. Siempre te reciben con una sonrisa, te atienden bien, excelente ambiente y conversación. No lo cambio.”</p><footer>Sergio Seminario · Hace 3 años</footer></figure><figure class="q"><p>“La verdad que excelente, mucho más de lo que esperé, éxitos a mis amigos principalmente a Ana, que sigan creciendo mucho más!”</p><footer>Fw Felix Arias · Hace 3 meses</footer></figure></div><p class="src">Reseñas de Google, tal como las escribieron los clientes.</p></div></section>
+<section class="rev"><div class="wrap"><div class="rtop"><h2>74 reseñas en Google</h2><div class="score"><span class="n">4.6</span><span><span class="stars" style="font-size:22px">★★★★★</span><small>Google</small></span></div></div><div class="quotes"><figure class="q"><p>“Continúa siendo la mejor opción de Samborondón, ambiente cálido, siempre agradable, se charla de todo y naturalmente un buen servicio, lo recomiendo.”</p><footer>J. G. · Hace 4 años</footer></figure><figure class="q"><p>“Llevo par de años yendo. Siempre te reciben con una sonrisa, te atienden bien, excelente ambiente y conversación. No lo cambio.”</p><footer>S. S. · Hace 3 años</footer></figure><figure class="q"><p>“La verdad que excelente, mucho más de lo que esperé, éxitos a mis amigos principalmente a Ana, que sigan creciendo mucho más!”</p><footer>F. F. A. · Hace 3 meses</footer></figure></div><p class="src">Reseñas de Google, tal como las escribieron los clientes.</p></div></section>
 
 
 <section><div class="wrap zona">
@@ -224,7 +224,7 @@ body.lucas{--paper:#f5f0e6;--ink:#152342}
 </div>
 <div class="qbox">
 <div class="qs on" data-s="1"><div class="step">1 / 3</div><h3>¿Qué necesita?</h3><div class="opts"><button class="opt" type="button" data-v="Corte">Corte</button><button class="opt" type="button" data-v="Afeitado clásico">Afeitado clásico</button><button class="opt" type="button" data-v="Barba">Barba</button><button class="opt" type="button" data-v="">Otra cosa</button></div></div>
-<div class="qs" data-s="2"><div class="step">2 / 3</div><h3>¿Cuándo le viene bien?</h3><p class="paso2">Elija el día</p><div class="dias" id="dias"></div><div id="horas" style="display:none"><p class="paso2">Y la hora</p><div class="horas"><button class="hora" type="button">09:00</button><button class="hora" type="button">10:30</button><button class="hora" type="button">12:00</button><button class="hora" type="button">15:00</button><button class="hora" type="button">16:30</button><button class="hora" type="button">18:00</button></div></div></div>
+<div class="qs" data-s="2"><div class="step">2 / 3</div><h3>¿Cuándo le viene bien?</h3><p class="paso2">Elija el día</p><div class="dias" id="dias"></div><div id="horas" style="display:none"><p class="paso2">¿En qué momento?</p><div class="horas"><button class="hora" type="button">Mañana</button><button class="hora" type="button">Mediodía</button><button class="hora" type="button">Tarde</button></div></div></div>
 <form class="qs" data-s="3" id="qf"><div class="step">3 / 3</div><h3>¿A qué número le confirmamos?</h3>
 <label>Nombre<input required autocomplete="name"></label>
 <label>Teléfono<input required type="tel" autocomplete="tel"></label>
@@ -232,7 +232,7 @@ body.lucas{--paper:#f5f0e6;--ink:#152342}
 <button class="btn p" style="width:100%" type="submit">Confirmar cita</button>
 <p class="nota">Esto es una muestra: la cita no se guarda todavía.</p>
 </form>
-<div class="qs" data-s="4"><h3>Enviado.</h3><p class="nota" style="margin:0">En la web real, este mensaje le llega al cliente por WhatsApp en menos de un minuto y Lucas Barber Shop recibe un aviso al instante.</p>
+<div class="qs" data-s="4"><h3>Enviado.</h3><p class="nota" style="margin:0">En la web real, este mensaje le llega al cliente por WhatsApp y Lucas Barber Shop recibe un aviso al instante.</p>
 <div class="phone"><div class="who">Lucas Barber Shop · ahora</div><div class="sms">Hola, le escribe Lucas Barber Shop. Recibimos su solicitud de [SERV]. En un momento le confirmamos el día y la hora.</div></div></div>
 </div>
 </div></section>
@@ -251,7 +251,7 @@ var dz=document.getElementById('dias');
 if(dz){var L=document.documentElement.lang=='en',DN=L?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],FN=L?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=L?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],x=new Date(),k=0;
 while(k<6){x.setDate(x.getDate()+1);if(x.getDay()==0)continue;(function(dd){var b=document.createElement('button');b.type='button';b.className='dia';b.innerHTML='<small>'+DN[dd.getDay()]+'</small><b>'+dd.getDate()+'</b>';
 b.onclick=function(){dz.querySelectorAll('.dia').forEach(function(o){o.classList.remove('sel')});b.classList.add('sel');sel.d=L?(FN[dd.getDay()]+', '+MN[dd.getMonth()]+' '+dd.getDate()):(FN[dd.getDay()]+' '+dd.getDate()+' de '+MN[dd.getMonth()]);
-document.querySelectorAll('.hora').forEach(function(h,i){h.classList.toggle('no',(dd.getDate()*7+i*3)%5==0)});document.getElementById('horas').style.display=''};dz.appendChild(b)})(new Date(x));k++}
+document.getElementById('horas').style.display=''};dz.appendChild(b)})(new Date(x));k++}
 document.querySelectorAll('.hora').forEach(function(h){h.onclick=function(){sel.h=h.textContent;go(3)}})}
 document.getElementById('qf').onsubmit=function(e){e.preventDefault();var m=document.querySelector('.sms');
 if(m){m.innerHTML=m.innerHTML.replace(sel.s?'[SERV]':/ (de|for) \[SERV\]/,sel.s?sel.s.toLowerCase():'').replace('[DIA]',sel.d).replace('[HORA]',sel.h)}go(4)};
