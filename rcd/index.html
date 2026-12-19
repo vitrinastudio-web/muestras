@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCD · Red Canal Digital | Fútbol, noticias y entretenimiento de Ecuador</title>
+<meta name="description" content="Red Canal Digital: RCD Sports, RCD News y RCD Entertainment. Planeta Fútbol, Sobremesa, Noticias y Análisis y más, en vivo y bajo demanda.">
+<meta property="og:title" content="RCD · Red Canal Digital">
+<meta property="og:image" content="img/banner.jpg">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--fondo:#0c0c0e;--panel:#151518;--panel2:#1c1c20;--linea:rgba(255,255,255,.09);--texto:#f4f2ee;--suave:rgba(244,242,238,.62);--rojo:#e5232e;--acento:#e5232e;--news:#3d7bff;--ent:#f5b800;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fondo);color:var(--texto);font-family:"Inter Tight",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;z-index:100;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.ancho{width:min(1280px,100% - 40px);margin-inline:auto}
+.display{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.005em;line-height:.92}
+.etq{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+/* cinta en vivo */
+.vivo{background:var(--rojo);color:#fff;display:flex;align-items:center;height:38px;overflow:hidden;position:relative;z-index:30}
+.vivo__punto{display:flex;align-items:center;gap:8px;padding:0 18px;height:100%;background:#b8121b;font-weight:700;font-size:13px;letter-spacing:.12em;white-space:nowrap;flex:none}
+.vivo__punto i{width:8px;height:8px;border-radius:50%;background:#fff;animation:late 1.2s infinite}
+@keyframes late{50%{opacity:.25}}
+.vivo__pista{display:flex;gap:48px;white-space:nowrap;animation:corre 60s linear infinite;padding-left:24px;font-size:14px;font-weight:500}
+.vivo__pista span::before{content:"■";font-size:8px;margin-right:14px;vertical-align:2px;opacity:.7}
+.vivo:hover .vivo__pista{animation-play-state:paused}
+@keyframes corre{to{transform:translateX(-50%)}}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(12,12,14,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--linea)}
+.nav .ancho{display:flex;align-items:center;gap:28px;height:68px}
+.marca{display:flex;align-items:center;gap:12px;flex:none}
+.marca img{width:40px;height:40px;border-radius:10px}
+.marca b{font-family:Anton;font-size:26px;letter-spacing:.02em}
+.marca small{display:block;font-size:10px;letter-spacing:.2em;color:var(--suave);margin-top:-4px}
+.nav ul{display:flex;gap:4px;list-style:none;flex:1}
+.nav ul a{padding:8px 14px;border-radius:99px;font-weight:600;font-size:14px;color:var(--suave);transition:.2s}
+.nav ul a:hover{color:var(--texto);background:var(--panel2)}
+.buscar{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--linea);border-radius:99px;padding:8px 14px;width:240px}
+.buscar input{background:none;border:0;outline:0;color:var(--texto);font:inherit;font-size:14px;width:100%}
+.buscar svg{flex:none;opacity:.6}
+/* hero */
+.hero{padding:34px 0 20px}
+.hero .ancho{display:grid;grid-template-columns:1.65fr 1fr;gap:28px}
+.destacado{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;background:#000;cursor:pointer}
+.destacado img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.1,1)}
+.destacado:hover img{transform:scale(1.035)}
+.destacado::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.88))}
+.destacado__txt{position:absolute;left:28px;right:28px;bottom:24px;z-index:2}
+.destacado__txt .etq{color:#fff;background:var(--rojo);display:inline-block;padding:5px 10px;border-radius:6px;margin-bottom:14px}
+.destacado__txt h1{font-size:clamp(34px,4.6vw,64px)}
+.destacado__txt p{color:var(--suave);margin-top:10px;font-size:15px}
+.play{position:absolute;z-index:3;top:50%;left:50%;width:84px;height:84px;margin:-42px;border-radius:50%;background:rgba(229,35,46,.92);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(229,35,46,.22);transition:transform .3s}
+.destacado:hover .play{transform:scale(1.08)}
+.lateral h2{font-size:15px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.lateral h2 .etq{color:var(--suave)}
+.fila{display:grid;grid-template-columns:132px 1fr;gap:14px;padding:12px 0;border-top:1px solid var(--linea);cursor:pointer}
+.fila img{width:132px;aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.fila b{font-size:15px;line-height:1.3;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fila small{display:block;color:var(--acento);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
+.fila:hover b{text-decoration:underline;text-underline-offset:3px}
+/* señales */
+.senales{padding:70px 0 30px}
+.cabeza{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.cabeza h2{font-size:clamp(44px,6vw,88px)}
+.cabeza h2 em{font-style:normal;color:var(--acento);transition:color .4s}
+.pestanas{display:flex;gap:8px;background:var(--panel);border:1px solid var(--linea);padding:6px;border-radius:99px}
+.pestanas button{padding:11px 20px;border-radius:99px;font-weight:700;font-size:14px;color:var(--suave);transition:.3s;display:flex;gap:8px;align-items:center}
+.pestanas button i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.pestanas button[aria-selected=true]{background:var(--texto);color:#0c0c0e}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tarjeta{cursor:pointer;animation:entra .5s both}
+.tarjeta:nth-child(2){animation-delay:.05s}.tarjeta:nth-child(3){animation-delay:.1s}.tarjeta:nth-child(4){animation-delay:.15s}.tarjeta:nth-child(5){animation-delay:.2s}.tarjeta:nth-child(6){animation-delay:.25s}.tarjeta:nth-child(7){animation-delay:.3s}.tarjeta:nth-child(8){animation-delay:.35s}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}}
+.tarjeta figure{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:var(--panel)}
+.tarjeta figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.1,1)}
+.tarjeta:hover figure img{transform:scale(1.06)}
+.tarjeta figure span{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.75);font-size:11px;font-weight:700;letter-spacing:.1em;padding:4px 8px;border-radius:6px;text-transform:uppercase}
+.tarjeta figure span.directo{background:var(--rojo)}
+.tarjeta h3{font-size:16px;font-weight:600;line-height:1.3;margin-top:12px}
+.tarjeta p{font-size:12px;color:var(--acento);font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;transition:color .4s}
+.vacio{grid-column:1/-1;padding:40px;text-align:center;color:var(--suave);border:1px dashed var(--linea);border-radius:var(--r)}
+/* programas */
+.programas{padding:70px 0}
+.carril{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(300px,1fr);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:none}
+.carril::-webkit-scrollbar{display:none}
+.programa{scroll-snap-align:start;position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;cursor:pointer;background:var(--panel)}
+.programa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}
+.programa:hover img{transform:scale(1.05)}
+.programa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.55) 40%,rgba(0,0,0,.96) 72%)}
+.programa img{object-position:center 20%}
+.programa div{position:absolute;z-index:2;left:22px;right:22px;bottom:22px}
+.programa .etq{color:var(--c)}
+.programa h3{font-family:Anton;font-weight:400;font-size:40px;text-transform:uppercase;line-height:.95;margin:8px 0}
+.programa p{color:var(--suave);font-size:14px}
+/* audiencia */
+.audiencia{padding:80px 0;border-top:1px solid var(--linea)}
+.audiencia .ancho{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.audiencia h2{font-size:clamp(46px,6vw,90px)}
+.audiencia h2 em{font-style:normal;color:var(--rojo)}
+.audiencia .lead{color:var(--suave);font-size:18px;margin:22px 0 36px;max-width:520px}
+.cifras{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--linea);border:1px solid var(--linea);border-radius:var(--r);overflow:hidden}
+.cifras div{background:var(--fondo);padding:24px}
+.cifras b{font-family:Anton;font-size:52px;font-weight:400;line-height:1;display:block}
+.cifras span{color:var(--suave);font-size:13px}
+.anuncio{background:var(--panel);border:1px solid var(--linea);border-radius:22px;padding:32px}
+.anuncio h3{font-size:24px;margin-bottom:6px}
+.anuncio > p{color:var(--suave);font-size:14px;margin-bottom:24px}
+.anuncio label.t{display:block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--suave);margin:18px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{padding:10px 16px;border-radius:99px;border:1px solid var(--linea);font-size:14px;font-weight:600;cursor:pointer;transition:.2s}
+.chips input:checked + label{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.chips input:focus-visible + label{outline:2px solid #fff;outline-offset:2px}
+.campo{width:100%;background:var(--fondo);border:1px solid var(--linea);border-radius:12px;padding:14px 16px;color:var(--texto);font:inherit;outline:0}
+.campo:focus{border-color:var(--rojo)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.boton{margin-top:24px;width:100%;background:var(--rojo);color:#fff;font-weight:700;padding:16px;border-radius:99px;font-size:16px;transition:transform .2s,background .2s}
+.boton:hover{background:#ff2f3a;transform:translateY(-1px)}
+.ok{display:none;text-align:center;padding:30px 10px}
+.ok b{font-family:Anton;font-size:40px;display:block;text-transform:uppercase}
+.anuncio.enviado form{display:none}.anuncio.enviado .ok{display:block}
+/* pie */
+footer{border-top:1px solid var(--linea);padding:50px 0 40px;color:var(--suave);font-size:14px}
+footer .ancho{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
+footer h4{color:var(--texto);font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:12px}
+footer li{list-style:none;margin:6px 0}
+footer a:hover{color:var(--texto)}
+.firma{margin-top:36px;font-size:12px;opacity:.6}
+/* reproductor */
+.modal{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.88);backdrop-filter:blur(6px);display:none;place-items:center;padding:20px}
+.modal.abierto{display:grid;animation:entra .3s}
+.modal__caja{width:min(1100px,100%)}
+.modal__video{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.modal__video iframe{width:100%;height:100%;border:0}
+.modal__pie{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:20px}
+.modal__pie b{font-size:18px}
+.cerrar{width:46px;height:46px;border-radius:50%;background:var(--panel2);font-size:22px;flex:none}
+@media (max-width:980px){
+ .nav ul{display:none}.buscar{width:auto;flex:1}
+ .hero .ancho,.audiencia .ancho{grid-template-columns:1fr}
+ .rejilla{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+ .ancho{width:calc(100% - 28px)}
+ .marca small{display:none}
+ .rejilla{grid-template-columns:1fr}
+ .destacado{aspect-ratio:4/5}.destacado img{object-position:65% center}
+ .play{width:64px;height:64px;margin:-32px}
+ .pestanas{width:100%;overflow-x:auto}.pestanas button{padding:10px 14px;white-space:nowrap}
+ .carril{grid-auto-columns:78%}
+ .cifras b{font-size:40px}
+ .dos{grid-template-columns:1fr}
+ .anuncio{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#senales" class="etq" style="position:absolute;left:-999px">Saltar al contenido</a>
+
+<div class="vivo" role="region" aria-label="Señal en vivo">
+ <a class="vivo__punto" href="https://www.youtube.com/@RCDSPORTS_EC/streams" target="_blank" rel="noopener"><i></i><span id="estadoVivo">EN VIVO</span></a>
+ <div class="vivo__pista" aria-hidden="true"></div>
+</div>
+
+<header class="nav">
+ <div class="ancho">
+  <a class="marca" href="#"><img src="img/logo.jpg" alt="RCD" width="40" height="40"><span><b>RCD</b><small>RED CANAL DIGITAL</small></span></a>
+  <ul>
+   <li><a href="#senales" data-ir="sports">Sports</a></li>
+   <li><a href="#senales" data-ir="news">News</a></li>
+   <li><a href="#senales" data-ir="ent">Entertainment</a></li>
+   <li><a href="#programas">Programas</a></li>
+   <li><a href="#anunciate">Anúnciate</a></li>
+  </ul>
+  <label class="buscar"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="busca" type="search" placeholder="Buscar: Emelec, Barcelona, Enner…" aria-label="Buscar vídeos"></label>
+ </div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="ancho">
+  <article class="destacado" data-v="dSPd3tJ7DHM" tabindex="0" aria-label="Ver: El último baile 2026, Planeta Fútbol">
+   <img src="img/yt-dSPd3tJ7DHM.jpg" alt="Planeta Fútbol" width="1280" height="720">
+   <span class="play"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>
+   <div class="destacado__txt">
+    <span class="etq">Planeta Fútbol · RCD Sports</span>
+    <h1 class="display">El último baile 2026</h1>
+    <p>El cierre del año del fútbol ecuatoriano, en vivo y con la mesa completa.</p>
+   </div>
+  </article>
+  <aside class="lateral">
+   <h2><span class="display" style="font-size:30px">Lo último</span><span class="etq">Las 3 señales</span></h2>
+   <div id="ultimo"></div>
+  </aside>
+ </div>
+</section>
+
+<section class="senales" id="senales">
+ <div class="ancho">
+  <div class="cabeza">
+   <h2 class="display">Tres señales,<br>una sola <em>casa</em></h2>
+   <div class="pestanas" role="tablist" aria-label="Elegir señal">
+    <button role="tab" aria-selected="true" data-s="sports" style="--c:var(--rojo)"><i></i>RCD Sports</button>
+    <button role="tab" aria-selected="false" data-s="news" style="--c:var(--news)"><i></i>RCD News</button>
+    <button role="tab" aria-selected="false" data-s="ent" style="--c:var(--ent)"><i></i>Entertainment</button>
+   </div>
+  </div>
+  <div class="rejilla" id="rejilla" role="tabpanel"></div>
+ </div>
+</section>
+
+<section class="programas" id="programas">
+ <div class="ancho">
+  <div class="cabeza"><h2 class="display">Programas</h2><p style="color:var(--suave);max-width:380px">Cada programa con su página, sus episodios y su horario. Toca uno para ver el último.</p></div>
+  <div class="carril">
+   <article class="programa" data-v="dSPd3tJ7DHM" style="--c:var(--rojo)"><img src="img/yt-dSPd3tJ7DHM.jpg" alt="" loading="lazy"><div><span class="etq">RCD Sports · En directo</span><h3>Planeta Fútbol</h3><p>Emelec, Barcelona y todo lo que se mueve en la LigaPro.</p></div></article>
+   <article class="programa" data-v="vQ5OR2O3hC4" style="--c:var(--rojo)"><img src="img/yt-vQ5OR2O3hC4.jpg" alt="" loading="lazy"><div><span class="etq">RCD Sports · En directo</span><h3>Sobremesa</h3><p>La charla de fútbol de sobremesa: Enner, la Tri y el mercado.</p></div></article>
+   <article class="programa" data-v="7keMQfgkGPo" style="--c:var(--news)"><img src="img/yt-7keMQfgkGPo.jpg" alt="" loading="lazy"><div><span class="etq">RCD News · Lunes a viernes 18h30</span><h3>Noticias y Análisis</h3><p>Con Daniel Merlo: la actualidad del país, explicada.</p></div></article>
+   <article class="programa" data-v="nM-Zda6Y3oo" style="--c:var(--ent)"><img src="img/yt-nM-Zda6Y3oo.jpg" alt="" loading="lazy"><div><span class="etq">RCD Entertainment</span><h3>Mentoring</h3><p>Conversaciones que impulsan tu crecimiento.</p></div></article>
+  </div>
+ </div>
+</section>
+
+<section class="audiencia" id="anunciate">
+ <div class="ancho">
+  <div>
+   <span class="etq" style="color:var(--rojo)">Para marcas</span>
+   <h2 class="display" style="margin-top:12px">Tu marca, en la <em>conversación</em> del país</h2>
+   <p class="lead">Menciones en vivo, vídeos patrocinados y espacios en la web. Llegamos a quienes viven el fútbol y la actualidad de Ecuador cada día.</p>
+   <div class="cifras">
+    <div><b>119 mil</b><span>seguidores · RCD Sports en Instagram</span></div>
+    <div><b>93,6 mil</b><span>suscriptores · RCD Sports en YouTube</span></div>
+    <div><b>35,4 mil</b><span>seguidores · RCD News en Instagram</span></div>
+    <div><b>30,1 mil</b><span>seguidores · RCD Entertainment</span></div>
+   </div>
+  </div>
+  <div class="anuncio" id="cajaAnuncio">
+   <form id="formAnuncio">
+    <h3>Pide el kit de medios</h3>
+    <p>Te respondemos con tarifas y fechas libres en menos de 24 h.</p>
+    <label class="t">¿Qué te interesa?</label>
+    <div class="chips">
+     <input type="checkbox" id="c1" name="formato" value="Mención en vivo" checked><label for="c1">Mención en vivo</label>
+     <input type="checkbox" id="c2" name="formato" value="Vídeo patrocinado"><label for="c2">Vídeo patrocinado</label>
+     <input type="checkbox" id="c3" name="formato" value="Banner en la web"><label for="c3">Banner en la web</label>
+     <input type="checkbox" id="c4" name="formato" value="Redes sociales"><label for="c4">Redes sociales</label>
+    </div>
+    <label class="t">¿En qué señal?</label>
+    <div class="chips">
+     <input type="radio" id="s1" name="senal" value="Sports" checked><label for="s1">Sports</label>
+     <input type="radio" id="s2" name="senal" value="News"><label for="s2">News</label>
+     <input type="radio" id="s3" name="senal" value="Entertainment"><label for="s3">Entertainment</label>
+     <input type="radio" id="s4" name="senal" value="Las tres"><label for="s4">Las tres</label>
+    </div>
+    <label class="t">Tus datos</label>
+    <div class="dos"><input class="campo" required placeholder="Marca o empresa" aria-label="Marca o empresa"><input class="campo" required placeholder="WhatsApp o email" aria-label="WhatsApp o email"></div>
+    <button class="boton" type="submit">Quiero el kit de medios →</button>
+    <p style="font-size:12px;color:var(--suave);margin-top:12px;text-align:center">Muestra: el formulario no envía nada.</p>
+   </form>
+   <div class="ok"><b>¡Listo!</b><p style="color:var(--suave)">En la web real, esta solicitud llega al momento al WhatsApp del área comercial.</p></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="ancho">
+  <div><div class="marca"><img src="img/logo.jpg" alt="" width="40" height="40"><span><b>RCD</b><small>RED CANAL DIGITAL</small></span></div><p style="margin-top:14px;max-width:320px">Fútbol, noticias y entretenimiento de Ecuador. En vivo y cuando quieras.</p></div>
+  <div><h4>RCD Sports</h4><ul><li><a href="https://www.youtube.com/@RCDSPORTS_EC" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/rcdsports.ec/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@rcd.sports" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+  <div><h4>RCD News</h4><ul><li><a href="https://www.youtube.com/@RCD_NEWS" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.instagram.com/rcdnews.ec/" target="_blank" rel="noopener">Instagram</a></li></ul></div>
+  <div><h4>Entertainment</h4><ul><li><a href="https://www.instagram.com/rcdentertainment.ec/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@rcd.entertaiment" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+ </div>
+ <div class="ancho firma">Propuesta de rediseño para Red Canal Digital · muestra de Vitrina Studio</div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reproductor">
+ <div class="modal__caja"><div class="modal__video" id="marco"></div><div class="modal__pie"><b id="modalTitulo"></b><button class="cerrar" id="cerrar" aria-label="Cerrar">×</button></div></div>
+</div>
+
+<script>
+const V=[
+ {id:"dSPd3tJ7DHM",t:"El último baile 2026",p:"Planeta Fútbol",s:"sports"},
+ {id:"2UXDJOhVbq8",t:"Barcelona SC llegó en taxi al partido",p:"Planeta Fútbol",s:"sports"},
+ {id:"vQ5OR2O3hC4",t:"¿Qué dejó este 2026?",p:"Sobremesa",s:"sports"},
+ {id:"wnBotjhy6Io",t:"Laporta, la jugada de Luis Noboa",p:"Planeta Fútbol",s:"sports"},
+ {id:"RmcGbQP_ur8",t:"¿Gonzalo Plata al Boca Juniors?",p:"Sobremesa",s:"sports"},
+ {id:"j6QWXw4T_Go",t:"Los millones que deberá pagar Emelec",p:"Planeta Fútbol",s:"sports"},
+ {id:"30V1eJaIREA",t:"Los candidatos para Barcelona 2027",p:"Planeta Fútbol",s:"sports"},
+ {id:"guc0Yo8BPnA",t:"El adiós de Benedetto y Luis Noboa, candidato para BSC",p:"Planeta Fútbol",s:"sports"},
+ {id:"Ozp_IOiqKKw",t:"Triple campeonato: año redondo para Enner",p:"Sobremesa",s:"sports"},
+ {id:"hLGdceSiloI",t:"Asamblea de Emelec",p:"Planeta Fútbol",s:"sports"},
+ {id:"7keMQfgkGPo",t:"Inseguridad en Cuenca y Quito",p:"Noticias y Análisis",s:"news"},
+ {id:"q-a9QgJJb8A",t:"300 reos rapados al estilo Bukele",p:"Noticias y Análisis",s:"news"},
+ {id:"wm0UR0QIRkE",t:"Reconocimientos: Tejiendo Futuro, 1.ª edición",p:"RCD News",s:"news"},
+ {id:"nM-Zda6Y3oo",t:"Mentoring con Daniela Sotomayor Ordóñez",p:"Mentoring",s:"ent"},
+ {id:"LugKm1f8QMU",t:"Divorcio: pensión, visitas e inteligencia emocional de los niños",p:"Mentoring",s:"ent"}
+];
+const COL={sports:"var(--rojo)",news:"var(--news)",ent:"var(--ent)"};
+const $=s=>document.querySelector(s);
+const sinTilde=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+// cinta
+const pista=$(".vivo__pista");const items=V.slice(0,8).map(v=>`<span>${v.p}: ${v.t}</span>`).join("");pista.innerHTML=items+items;
+// estado en vivo según hora de Ecuador
+(function(){const ec=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Guayaquil"}));const d=ec.getDay(),m=ec.getHours()*60+ec.getMinutes();
+ const enVivo=d>=1&&d<=5&&m>=1110&&m<1170;$("#estadoVivo").textContent=enVivo?"EN VIVO AHORA":"EN VIVO · L-V 18H30";})();
+// lo último
+$("#ultimo").innerHTML=[V[1],V[10],V[2],V[13]].map(v=>`<div class="fila" data-v="${v.id}" tabindex="0" style="--acento:${COL[v.s]}"><img src="img/yt-${v.id}.jpg" alt="" loading="lazy"><div><small>${v.p}</small><b>${v.t}</b></div></div>`).join("");
+// rejilla por señal + búsqueda
+let senal="sports";
+function pinta(){const q=sinTilde($("#busca").value.trim());
+ const lista=V.filter(v=>q?sinTilde(v.t+" "+v.p).includes(q):v.s===senal).slice(0,8);
+ document.documentElement.style.setProperty("--acento",q?"var(--rojo)":COL[senal]);
+ $("#rejilla").innerHTML=lista.length?lista.map(v=>`<article class="tarjeta" data-v="${v.id}" tabindex="0" style="--acento:${COL[v.s]}"><figure><img src="img/yt-${v.id}.jpg" alt="" loading="lazy" width="640" height="360"><span class="${v.s==='sports'?'directo':''}">▶ ${v.s==='sports'?'Programa':'Vídeo'}</span></figure><h3>${v.t}</h3><p>${v.p}</p></article>`).join(""):`<div class="vacio">No encontramos «${$("#busca").value}». Prueba con Emelec, Barcelona o Enner.</div>`;}
+document.querySelectorAll(".pestanas button").forEach(b=>b.onclick=()=>{senal=b.dataset.s;$("#busca").value="";document.querySelectorAll(".pestanas button").forEach(x=>x.setAttribute("aria-selected",x===b));pinta();});
+document.querySelectorAll("[data-ir]").forEach(a=>a.addEventListener("click",()=>document.querySelector(`.pestanas [data-s=${a.dataset.ir}]`).click()));
+$("#busca").addEventListener("input",()=>{pinta();if($("#busca").value)$("#senales").scrollIntoView({behavior:"smooth"});});
+pinta();
+// reproductor
+const modal=$("#modal");
+function abre(id){const v=V.find(x=>x.id===id);$("#marco").innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${v?v.t:''}"></iframe>`;$("#modalTitulo").textContent=v?v.p+" · "+v.t:"";modal.classList.add("abierto");}
+function cierra(){modal.classList.remove("abierto");$("#marco").innerHTML="";}
+document.addEventListener("click",e=>{const el=e.target.closest("[data-v]");if(el)abre(el.dataset.v);});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")cierra();if(e.key==="Enter"){const el=e.target.closest&&e.target.closest("[data-v]");if(el)abre(el.dataset.v);}});
+$("#cerrar").onclick=cierra;modal.onclick=e=>{if(e.target===modal)cierra();};
+// formulario demo
+$("#formAnuncio").onsubmit=e=>{e.preventDefault();$("#cajaAnuncio").classList.add("enviado");};
+</script>
+</body>
+</html>
