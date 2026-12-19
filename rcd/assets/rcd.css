@@ -558,3 +558,39 @@ body{transition:background-color .4s}
 @media (max-width:1080px){.sintonia{display:none!important}}
 @keyframes bombillas2{0%,100%{opacity:1}50%{opacity:.35}}
 .cartel__marco::after{content:"";position:absolute;inset:-14px;pointer-events:none;background:radial-gradient(circle,#fff3c4 0 2px,transparent 3px) 11px 11px/22px 22px;padding:12px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bombillas2 1.2s steps(2) infinite;animation-delay:.6s}
+
+/* v6: portada WebGL */
+.zap__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.gl .zap__v,.gl .zap__ruido,.gl .zap__barra{display:none}
+.gl .zap{background:#000}
+.gl .zap::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 48%,rgba(0,0,0,.85) 100%),linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,0) 55%)}
+.zap.gl-intro .zap__txt,.zap.gl-intro .zap__osd{animation:aparece .7s 1.75s both}
+.zap.gl-intro~*,.gl-intro .cab{transition:none}
+@media (max-width:760px){.gl .zap::after{background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 40%,rgba(0,0,0,.9) 100%)}}
+
+/* v6: cambio de canal entre páginas */
+.cambio{position:fixed;inset:0;z-index:200;pointer-events:none;opacity:0;visibility:hidden}
+.cambio canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated;opacity:.85}
+.cambio::before{content:"";position:absolute;inset:0;background:#050506}
+.cambio::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px)}
+.cambio__osd{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;font-family:var(--mono);color:#fff;z-index:2}
+.cambio__osd b{display:block;font-size:clamp(56px,10vw,140px);font-weight:500;line-height:1;color:var(--k);text-shadow:-5px 0 #ff2d6f,5px 0 #2de1ff}
+.cambio__osd span{font-size:13px;letter-spacing:.16em;text-transform:uppercase}
+.cambio.on{opacity:1;visibility:visible}
+.cambio.entra{animation:cambioEntra .3s steps(3,end) both}
+.cambio.sale{transition:opacity .45s ease,visibility 0s .45s}
+.cambio.sale.on{transition:none}
+@keyframes cambioEntra{0%{opacity:0;transform:scaleY(.02)}60%{opacity:1;transform:scaleY(1.04)}100%{opacity:1;transform:none}}
+/* v6: parrilla animada */
+@keyframes bloqueEntra{from{opacity:0;transform:translateX(-14px) scaleX(.6);transform-origin:left}to{opacity:1;transform:none}}
+.bloque{animation:bloqueEntra .55s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms + 80ms)}
+.bloque.es-vivo{box-shadow:0 0 0 1px var(--k),0 0 28px color-mix(in srgb,var(--k) 45%,transparent)}
+.bloque.es-vivo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:barrido 2.4s linear infinite}
+@keyframes barrido{from{background-position:-40% 0}to{background-position:140% 0}}
+.riel__ahora{animation:lineaCae .7s .3s cubic-bezier(.2,.8,.2,1) both;transform-origin:top}
+@keyframes lineaCae{from{transform:translateX(-1px) scaleY(0)}to{transform:translateX(-1px) scaleY(1)}}
+.riel__ahora::before{content:"";position:absolute;left:-4px;bottom:-5px;width:10px;height:10px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 0 0 rgba(255,45,45,.6);animation:latido 1.6s infinite}
+@keyframes latido{70%{box-shadow:0 0 0 12px rgba(255,45,45,0)}100%{box-shadow:0 0 0 0 rgba(255,45,45,0)}}
+.lista-dia li{animation:bloqueEntra .5s cubic-bezier(.2,.8,.2,1) both}
+.lista-dia li:nth-child(2){animation-delay:.05s}.lista-dia li:nth-child(3){animation-delay:.1s}.lista-dia li:nth-child(4){animation-delay:.15s}.lista-dia li:nth-child(5){animation-delay:.2s}.lista-dia li:nth-child(n+6){animation-delay:.25s}
+@media (prefers-reduced-motion:reduce){.bloque,.riel__ahora,.lista-dia li{animation:none}}
