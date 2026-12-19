@@ -704,7 +704,7 @@ p.pendiente{padding:12px 14px;margin-bottom:24px}
 .recorrido__barra i{position:absolute;left:0;top:-1px;height:3px;width:calc(var(--rec,0) * 100%);background:var(--acento)}
 .captura .recorrido{height:auto}.captura .recorrido__fija{position:relative}
 @media (max-width:760px){.recorrido{height:200vh}.recorrido__texto{bottom:calc(var(--barra) + 30px)}.recorrido__barra{display:none}}
-.video-ia{position:absolute;left:10px;bottom:10px;z-index:2;font:500 .58rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(11,11,10,.55);padding:6px 8px;opacity:0;transition:opacity .6s}
+.video-ia{display:none!important;position:absolute;left:10px;bottom:10px;z-index:2;font:500 .58rem/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:rgba(11,11,10,.55);padding:6px 8px;opacity:0;transition:opacity .6s}
 .video-ia.on{opacity:1}
 
 /* ================= v3 · ronda 2 (juez) ================= */
