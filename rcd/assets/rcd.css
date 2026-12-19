@@ -543,3 +543,18 @@ body{transition:background-color .4s}
 .bloque b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:13px}
 .bloque{min-width:118px;padding:0 10px}
 @media (max-width:760px){.sintonia{display:none!important}.b-prog{grid-template-columns:10px 1fr}.b-prog .mono{grid-column:2}}
+
+/* v5: parrilla y bloque ahora */
+.dias{padding-top:12px}
+.riel__fila.vacia{height:44px}
+.riel__fila.vacia .riel__can{flex-direction:row;align-items:center;gap:8px}
+.riel__fila.vacia .riel__pista{background:none}
+.riel__ahora b{top:-24px;left:-14px;background:#ff2d2d;color:#fff;padding:3px 5px}
+.riel{margin-top:30px}
+@media (max-width:860px){.dias{-webkit-mask:linear-gradient(90deg,#000 80%,transparent);mask:linear-gradient(90deg,#000 80%,transparent);padding-right:40px}}
+.ahora__hoy li:nth-child(n) button .mono:first-child{white-space:nowrap}
+.cartel__sub{display:block;margin:-10px 0 14px;color:var(--ent);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.b-ep .mono{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}
+@media (max-width:1080px){.sintonia{display:none!important}}
+@keyframes bombillas2{0%,100%{opacity:1}50%{opacity:.35}}
+.cartel__marco::after{content:"";position:absolute;inset:-14px;pointer-events:none;background:radial-gradient(circle,#fff3c4 0 2px,transparent 3px) 11px 11px/22px 22px;padding:12px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:bombillas2 1.2s steps(2) infinite;animation-delay:.6s}
