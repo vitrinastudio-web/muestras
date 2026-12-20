@@ -1272,3 +1272,79 @@ html.zap-in::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events
   @keyframes tvZap{0%{opacity:.95;transform:scaleY(1)}55%{opacity:.7;background-position:0 0,40px 70px}100%{opacity:0;transform:scaleY(.02)}}
 }
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.tv__grano{animation:none}.tv__zap.si{animation:none}}
+/* ---------- v28: portada de canal en modo emisión (sin platós generados) ---------- */
+.portada--tv{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#000;padding:0}
+.portada--tv>video{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover;left:0;right:0;-webkit-mask:none!important;mask:none!important;animation:none!important;transform:none!important;border-radius:0!important;box-shadow:none!important;filter:contrast(1.1) saturate(1.05) brightness(.92)}
+.portada--tv-star>video{object-position:50% 22%}
+.portada--tv-sports>video{object-position:50% 30%}
+.portada--tv::after{z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 45%,rgba(0,0,0,.88) 85%,#000 100%),linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%)!important}
+.portada--tv .firma,.portada--tv .pcompleta{display:none!important}
+.tvg{position:absolute;inset:0;z-index:2;pointer-events:none}
+.tvg__grano{position:absolute;inset:-50%;opacity:.07;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:tvGrano .6s steps(5) infinite}
+@keyframes tvGrano{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+.tvg__vivo{position:absolute;top:96px;right:var(--pad);display:flex;align-items:center;gap:9px;font:600 12px/1 var(--mono);letter-spacing:.1em;color:#fff}
+.tvg__vivo i{width:10px;height:10px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 14px #ff2d2d;animation:none}
+.portada--tv .posd{top:auto!important;bottom:28px!important;right:var(--pad)!important;z-index:3}
+.portada--tv>.ancho{position:relative;z-index:3;width:100%;padding-bottom:clamp(40px,6vh,72px)}
+.portada--tv .portada__marca{position:absolute;top:96px;left:var(--pad);margin:0;gap:12px;z-index:3}
+.portada--tv .portada__marca img{height:40px;width:auto}
+.portada--tv .chip-c{clip-path:inset(0 100% 0 0);transition:clip-path .5s cubic-bezier(.2,.9,.1,1) .05s}
+.portada--tv h1{font-size:clamp(52px,7.4vw,132px)!important;max-width:14ch;line-height:.88!important;clip-path:inset(0 0 100% 0);transform:translateY(28px);transition:clip-path .7s cubic-bezier(.2,.9,.1,1) .2s,transform .7s cubic-bezier(.2,.9,.1,1) .2s}
+.portada--tv h1::before{content:"";display:block;width:72px;height:6px;background:var(--c);margin-bottom:22px}
+.portada--tv .portada__pie{opacity:0;transition:opacity .5s .55s}
+.portada--tv.tv-on .chip-c{clip-path:inset(0 0 0 0)}
+.portada--tv.tv-on h1{clip-path:inset(-12% 0 -12% 0);transform:none}
+.portada--tv.tv-on .portada__pie{opacity:1}
+.anun__set{display:none!important}
+@media (max-width:760px){
+  .portada--tv{min-height:100svh}
+  .portada--tv .portada__marca{top:78px}
+  .tvg__vivo{top:82px}
+  .portada--tv h1{font-size:clamp(44px,12.5vw,60px)!important}
+  .portada--tv>.ancho{padding-bottom:110px}
+  .portada--tv .portada__pie{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){.portada--tv h1,.portada--tv .chip-c,.portada--tv .portada__pie{clip-path:none!important;transform:none!important;opacity:1!important;transition:none}.tvg__grano{animation:none}}
+.portada--tv>.ancho{position:static!important}
+.portada--tv>.ancho>*:not(.portada__marca){position:relative;z-index:3}
+/* ---------- v28: «A continuación», el siguiente canal a todo el ancho ---------- */
+.sig{position:relative;background:#000;padding:0}
+.sig__tv{position:relative;display:block;height:min(86svh,820px);overflow:hidden;color:#fff;isolation:isolate}
+.sig__tv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.05) brightness(.72);transform:scale(1.04);transition:transform 1.2s cubic-bezier(.2,.9,.1,1),filter .6s}
+.sig__tv:hover video{transform:scale(1);filter:contrast(1.08) saturate(1.05) brightness(.9)}
+.sig__tv::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.9),rgba(0,0,0,0) 60%),linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 50%)}
+.sig__vivo{position:absolute;z-index:2;top:32px;left:var(--pad);display:flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.12em}
+.sig__vivo i{width:10px;height:10px;border-radius:50%;background:var(--k);box-shadow:0 0 14px var(--k)}
+.sig__lt{position:absolute;z-index:2;left:var(--pad);right:var(--pad);bottom:clamp(36px,6vh,64px);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.sig__can{background:var(--k);color:#fff;padding:7px 11px;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.sig__lt b{font-size:clamp(48px,7vw,124px);line-height:.88;max-width:16ch}
+.sig__ir{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px;background:#fff;color:#0a0a0b;font:700 16px/1 var(--disp)}
+.sig__ir i{font-style:normal;transition:transform .3s}
+.sig__tv:hover .sig__ir i{transform:translateX(6px)}
+@media (max-width:760px){.sig__tv{height:78svh}.sig__lt b{font-size:clamp(40px,11vw,56px)}.sig__lt{bottom:96px}}
+/* ---------- v28: móvil limpio: pie de una fila, cabecera que se esconde al bajar, barra legible ---------- */
+@media (max-width:760px){
+  .pie__top>div[style]{display:none}
+  .pie__top{display:block}
+  .pie__top>div:first-child p:first-of-type{display:none}
+  .pie{padding-bottom:84px}
+  .pie__firma{flex-direction:column;gap:6px}
+  .mando-movil a{font-size:12px;min-height:60px}
+  .mando-movil a b{font-size:16px}
+  .cab{transition:transform .35s cubic-bezier(.2,.9,.1,1),background .35s!important}
+  html.cab-fuera .cab{transform:translateY(-100%)}
+}
+body:not(:has(.zap)) .visor{display:none!important}
+/* ---------- v28: reportajes de marca en rejilla (sin huecos) y parrilla sin canales vacíos ---------- */
+@media (min-width:761px){
+  .casos{display:grid!important;grid-template-columns:1.6fr 1fr 1fr;gap:28px 24px}
+  .casos .caso{display:block!important;grid-template-columns:none!important}
+  .casos .caso:first-child{grid-row:span 2}
+  .casos .caso__v{aspect-ratio:16/10;overflow:hidden}
+  .casos .caso:first-child .caso__v{aspect-ratio:auto;height:calc(100% - 150px)}
+  .casos .caso__v video,.casos .caso__v img{width:100%;height:100%;object-fit:cover}
+  .casos .caso__t{margin-top:16px}
+  .casos .caso__t h3{font-size:clamp(28px,2.4vw,40px)!important}
+  .casos .caso__t p{font-size:14px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+}
+.riel__fila[data-c=news]{display:none!important}

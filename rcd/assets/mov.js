@@ -224,7 +224,7 @@
       mira();
       if (!vac.length) { nota.hidden = true; return; }
       nota.hidden = false;
-      nota.innerHTML = vac.map(f => {
+      nota.innerHTML = vac.filter(f => f.dataset.c !== 'news').map(f => {
         const n = f.querySelector('.riel__can').lastChild.textContent.trim();
         const t = (f.querySelector('.riel__vacio') || {}).textContent || '';
         return `<span style="--k:${getComputedStyle(f).getPropertyValue('--k')}"><b>${n}</b> ${t.replace(/^Vuelve/, 'vuelve')}</span>`;
@@ -250,7 +250,7 @@
     let caja = null, timer = 0, idx = 0;
     const monta = () => {
       if (!rej.classList.contains('rejilla--cartel')) { if (caja) caja.hidden = true; return; }
-      const cards = [...rej.querySelectorAll('.ct')].slice(0, 4);
+      const todas = [...rej.querySelectorAll('.ct')]; const vidan = todas.filter(c => /Una Noche/.test(c.querySelector('.ct__f')?.textContent || '')); const cards = (vidan.length ? vidan : todas).slice(0, 4);
       if (!cards.length) return;
       if (!caja) { caja = document.createElement('div'); caja.className = 'estreno'; caja.setAttribute('role', 'button'); caja.tabIndex = 0; rej.before(caja); }
       caja.hidden = false;
@@ -306,24 +306,16 @@
   }, true);
   addEventListener('pageshow', () => { document.querySelectorAll('.otro__img').forEach(x => x.style.viewTransitionName = ''); const v = document.querySelector('.portada>video'); if (v) v.style.viewTransitionName = ''; });
 
-  /* ---------- v24: portada de canal en su plató; la señal real sale en el monitor grande ---------- */
+  /* ---------- v28: portada de canal en modo emisión: su señal real a pantalla completa, sin platós generados ---------- */
   (() => {
-    const SET = { sports: 'set-sports', news: 'set-news', ent: 'set-ent', star: 'set-star', yeveya: 'set-yeveya' };
     const sec = $('.portada'), canal = document.body.dataset.canal;
-    if (!sec || !SET[canal] || !document.body.dataset.raiz) return;
+    if (!sec || !document.body.dataset.raiz) return;
     const real = sec.querySelector(':scope>video'); if (!real) return;
-    const v = document.createElement('video');
-    v.className = 'portada__set'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-hidden', 'true');
-    v.poster = '../media/' + SET[canal] + '.jpg'; v.src = '../media/' + SET[canal] + (innerWidth < 761 ? '-m' : '') + '.mp4';
-    sec.prepend(v); v.play().catch(() => {});
-    const mon = document.createElement('div'); mon.className = 'portada__mon';
-    real.replaceWith(mon); mon.appendChild(real);
-    const pgm = sec.querySelector('.posd'); if (pgm) mon.appendChild(pgm);
-    const IG = { sports: 'sports-ig2', star: 'star-ig', yeveya: 'yeveya-ig' };
-    if (IG[canal]) { real.innerHTML = `<source media="(max-width:760px)" src="../media/${IG[canal]}-m.mp4"><source src="../media/${IG[canal]}.mp4">`; real.poster = '../media/' + IG[canal] + '.jpg'; real.load(); real.play().catch(() => {}); }
-    sec.classList.add('portada--plato');
-    const pc = sec.querySelector(':scope>.pcompleta'); if (pc) mon.appendChild(pc);
-    if (innerWidth > 1000) addEventListener('scroll', () => { const y = Math.min(scrollY, innerHeight); mon.style.transform = `translateY(calc(-50% + ${y * -0.08}px)) perspective(1600px) rotateY(${-6 + y * 0.006}deg)`; v.style.transform = `scale(${1.06 + y * 0.0001}) translateY(${y * 0.12}px)`; }, { passive: true });
+    const IG = { sports: 'sports-ig2', star: 'star-ig' };
+    if (IG[canal]) { const V = { sports: 'sports-v', star: 'star-v' }; real.innerHTML = `<source media="(max-width:760px)" src="../media/${V[canal]}.mp4"><source src="../media/${IG[canal]}.mp4">`; real.poster = '../media/' + IG[canal] + '.jpg'; real.load(); real.play().catch(() => {}); }
+    sec.classList.add('portada--tv', 'portada--tv-' + canal);
+    if (!sec.querySelector('.tvg')) sec.insertAdjacentHTML('beforeend', '<div class="tvg" aria-hidden="true"><div class="tvg__grano"></div><div class="tvg__vivo"><i></i>EN VIVO</div></div>');
+    requestAnimationFrame(() => setTimeout(() => sec.classList.add('tv-on'), 250));
   })();
 
   /* ---------- v25: plató también en el móvil, composiciones propias y Anúnciate en el set ---------- */
@@ -378,6 +370,19 @@
     const tcs = [...tv.querySelectorAll('.tv__tc')];
     setInterval(() => { const s = Math.floor((performance.now() - t0) / 1000), f = Math.floor((performance.now() - t0) / 33.3) % 30;
       const z = n => String(n).padStart(2, '0'); const txt = `${z(Math.floor(s / 60) % 60)}:${z(s % 60)}:${z(f)}`; tcs.forEach(t => t.textContent = txt); }, 100);
+  })();
+
+  /* ---------- v28: «A continuación»: el vídeo del siguiente canal arranca al verse; al tocar, zapping ---------- */
+  (() => {
+    const sig = $('.sig'); if (!sig) return; const v = sig.querySelector('video'); const a = sig.querySelector('a');
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 }).observe(sig);
+    a.addEventListener('click', () => { if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} });
+  })();
+
+  /* ---------- v28: en el móvil la cabecera se esconde al bajar y vuelve al subir ---------- */
+  (() => {
+    if (!matchMedia('(max-width:760px)').matches) return; let y0 = scrollY; const h = document.documentElement;
+    addEventListener('scroll', () => { const y = scrollY; if (y > 120 && y > y0 + 4) h.classList.add('cab-fuera'); else if (y < y0 - 4 || y < 80) h.classList.remove('cab-fuera'); y0 = y; }, { passive: true });
   })();
 
   entraPortada();
