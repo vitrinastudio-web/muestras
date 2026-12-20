@@ -1112,3 +1112,8 @@ body:has(.dias) .visor__id{display:none}
   .nw__img--plato .nw__rot{top:auto;bottom:calc(50% - min(38vw,620px)*9/32 - 58px);left:auto;right:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)))}
   .nw__img--plato ~ h3{max-width:min(14ch,46vw)}
 }
+/* ---------- v23: contraste AA en textos pequeños de color y botones ---------- */
+.ep__can,.ahora__hoy button .mono:first-child,.lista-dia button .mono:first-child,.lista-dia button time,.estreno__f,.riel__nota b{color:color-mix(in srgb,var(--k,var(--c)) 58%,#fff)}
+.ahora__hoy .pasado{opacity:.62}
+.boton--c{background:color-mix(in srgb,var(--c) 80%,#000)}
+.mando a,.mando button{min-height:48px}
