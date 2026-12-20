@@ -329,7 +329,7 @@ window.RCDestado = function (c) {
     const sec = $('.portada'), canal = document.body.dataset.canal;
     if (!sec || !document.body.dataset.raiz) return;
     const real = sec.querySelector(':scope>video'); if (!real) return;
-    const IG = { sports: 'sports-ig2', star: 'star-ig' };
+    const IG = { sports: 'sports-ig2', star: 'star-hd' };
     { const movil = matchMedia('(max-width:760px)').matches, des = IG[canal] || (canal === 'yeveya' ? 'reel-yeveya' : canal);
       if ((movil && sec.classList.contains('portada--' + canal)) || IG[canal]) { real.innerHTML = `<source media="(max-width:760px)" src="../media/${canal}-v.mp4"><source src="../media/${des}.mp4">`; real.poster = '../media/' + (movil ? canal + '-v' : des) + '.jpg'; real.load(); real.play().catch(() => {}); } }
     sec.classList.add('portada--tv', 'portada--tv-' + canal);
@@ -389,7 +389,7 @@ window.RCDestado = function (c) {
   /* ---------- v28: «A continuación»: el vídeo del siguiente canal arranca al verse; al tocar, zapping ---------- */
   (() => {
     const sig = $('.sig'); if (!sig) return; const v = sig.querySelector('video'); const a = sig.querySelector('a');
-    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 }).observe(sig);
+    new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { if (!v.src) { const m = matchMedia('(max-width:760px)').matches && v.dataset.srcM; v.src = m || v.dataset.src; if (m) v.poster = m.replace('.mp4', '.jpg'); } v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 }).observe(sig);
     a.addEventListener('click', () => { if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} });
   })();
 

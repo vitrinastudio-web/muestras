@@ -178,7 +178,7 @@ void main(){
   col+=(h(vUv*res+fract(t*7.3)*100.)-.5)*.045;
   col*=1.-fuera*.92;
   float apag=smoothstep(.0,.9,intro);
-  gl_FragColor=vec4(col*apag,1.);
+  gl_FragColor=vec4(col*apag*(1.-smoothstep(.45,.85,dd)),1.);
 }`
   });
   const esc = new THREE.Scene();

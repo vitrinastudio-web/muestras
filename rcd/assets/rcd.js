@@ -80,7 +80,7 @@ if(aire){const ult=[];const vistos=new Set();
 
 /* ===== subweb de canal ===== */
 const rej=$('#rejilla');
-if(rej){const C=document.body.dataset.canal;const lista=V.filter(v=>v.c===C&&!v.x);if(C==='news')lista.sort((a,b)=>(b.v||0)-(a.v||0));let prog='todos',equipo=null,n=9;
+if(rej){const C=document.body.dataset.canal;const lista=V.filter(v=>v.c===C&&!v.x);lista.sort((a,b)=>b.d.localeCompare(a.d));let prog='todos',equipo=null,n=9;
  const EQ={emelec:/emelec|corriente azul/i,bsc:/barcelona|bsc|ídolo/i};
  const ordenP=$$('.filtros button').map(b=>b.dataset.p).filter(p=>p!=='todos');
  function mezcla(l){const g=ordenP.map(p=>l.filter(v=>v.p===p));const out=[];let i=0;while(out.length<l.length&&i<60){g.forEach(x=>{if(x[i])out.push(x[i])});i++}return out.concat(l.filter(v=>!out.includes(v)))}
