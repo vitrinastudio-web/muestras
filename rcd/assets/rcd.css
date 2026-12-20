@@ -1053,3 +1053,15 @@ body:has(.dias) .visor__id{display:none}
  .canales .canal:hover .canal__prev .ir{opacity:1;transform:none}
  .canales .canal:hover{box-shadow:inset 0 0 0 3px var(--k)}
 }
+/* ===== v21 ===== */
+.sec{padding:clamp(56px,7vw,108px) 0}
+.riel__fila.plegada{display:none}
+.riel__nota{display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0 0;font-size:14px;color:var(--tenue)}
+.riel__nota b{color:var(--k);font-weight:700}
+.lista-dia__cal{white-space:nowrap}
+@media (max-width:760px){.lista-dia__cal{margin:6px 0 0 70px;font-size:12px;padding:8px 10px}}
+.pcompleta{position:absolute;right:14px;bottom:14px;z-index:5;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:rgba(0,0,0,.62);color:#fff;border:1px solid rgba(255,255,255,.28);font:600 13px/1 var(--disp);cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,border-color .2s}
+.pcompleta:hover{background:rgba(0,0,0,.85);border-color:#fff}
+.portada .pcompleta{bottom:auto;top:120px;right:var(--pad,24px)}
+@media (min-width:1001px){.enset{grid-template-columns:1.8fr 1fr}}
+@media (max-width:760px){.portada .pcompleta{top:auto;bottom:96px}}

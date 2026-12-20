@@ -211,5 +211,33 @@
     if (m) m.src = m.src.replace('-360.webp', '-640.webp');
   })();
 
+  /* ---------- v21: Parrilla, los canales sin emisión se pliegan en una sola línea ---------- */
+  (() => {
+    const riel = $('#riel'); if (!riel) return;
+    let nota = document.createElement('p'); nota.className = 'riel__nota'; riel.after(nota);
+    const pliega = () => {
+      const vac = [...riel.querySelectorAll('.riel__fila.vacia')];
+      vac.forEach(f => f.classList.add('plegada'));
+      if (!vac.length) { nota.hidden = true; return; }
+      nota.hidden = false;
+      nota.innerHTML = vac.map(f => {
+        const n = f.querySelector('.riel__can').lastChild.textContent.trim();
+        const t = (f.querySelector('.riel__vacio') || {}).textContent || '';
+        return `<span style="--k:${getComputedStyle(f).getPropertyValue('--k')}"><b>${n}</b> ${t.replace(/^Vuelve/, 'vuelve')}</span>`;
+      }).join('');
+    };
+    new MutationObserver(pliega).observe(riel, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    pliega();
+  })();
+
+  /* ---------- v21b: pantalla completa en el reel de Productora y en el set de Latribet ---------- */
+  $$('.enset__v, body[data-canal="yeveya"] .portada').forEach(box => {
+    const v = box.querySelector('video'); if (!v) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'pcompleta';
+    b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pantalla completa';
+    b.addEventListener('click', () => { const f = v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen; if (f) f.call(v); v.play().catch(() => {}); });
+    box.appendChild(b);
+  });
+
   entraPortada();
 })();
