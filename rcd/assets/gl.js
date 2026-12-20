@@ -302,6 +302,7 @@ function arranca() {
     destT = new THREE.VideoTexture(destV); destT.colorSpace = THREE.NoColorSpace;
     return destT;
   };
+  if (buceo) setTimeout(destino, 2500);
   const suave = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   function paso() {
     const t = quieto ? 6 : reloj.getElapsedTime();
@@ -350,6 +351,7 @@ function arranca() {
     if (buceo && sp >= 1) return;
     if (objK !== actual) elige();
     if (buceo && sp > .01) destino();
+    if (sp < .01) logo.visible = true;
     const d = suave(sp / .85);
     const zc = cam.userData.z || 8.2;
     const kick = dc > 0 && dc < 1.2 ? Math.sin(ease(dc / 1.2) * Math.PI) * .35 : 0;
@@ -364,6 +366,7 @@ function arranca() {
       if (!objP.rec0) objP.rec0 = objP.U.rec.value.clone();
       objP.U.rec.value.lerpVectors(objP.rec0, new THREE.Vector4(0, 0, 1, 1), d);
       logo.position.y += d * 1.4; logo.position.z -= d * 9; logo.rotation.x -= d * .35;
+      logo.visible = d < .22;
     }
     cam.lookAt(mira); cam.updateMatrixWorld();
 
