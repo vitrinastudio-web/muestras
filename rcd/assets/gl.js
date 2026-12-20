@@ -46,8 +46,8 @@ function arranca() {
   caja(1.2, 9, 10, 1, 4, new THREE.Color(3.5, 3.6, 4), -Math.PI / 2);
   caja(18, 2.4, 0, 1.5, -14, new THREE.Color(1.6, 1.7, 2.2));
   caja(22, .9, 0, 3.6, 14, new THREE.Color(9, 9, 9.5), Math.PI);
-  caja(.7, 6, -5.5, 1.5, 12, new THREE.Color(10, 10, 10.5), Math.PI * .85);
-  caja(.5, 6, 6.5, 1.2, 12, new THREE.Color(8, 8, 8.5), -Math.PI * .85);
+  caja(2.6, 6, -5.5, 1.5, 12, new THREE.Color(3.2, 3.2, 3.4), Math.PI * .85);
+  caja(2.4, 6, 6.5, 1.2, 12, new THREE.Color(2.6, 2.6, 2.8), -Math.PI * .85);
   caja(22, .35, 0, .6, 14, new THREE.Color(7, 7, 7.5), Math.PI);
   caja(22, 5, 0, -5, 14, new THREE.Color(.04, .045, .06), Math.PI);
   esc.environment = pm.fromScene(envEsc, .035).texture;
@@ -55,7 +55,7 @@ function arranca() {
   /* ---------- logo extruido ---------- */
   const logo = new THREE.Group(), logoIn = new THREE.Group();
   logo.add(logoIn); esc.add(logo);
-  const metal = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .07, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 2 });
+  const metal = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .2, clearcoat: 1, clearcoatRoughness: .18, envMapIntensity: 2.2 });
   const canto = new THREE.MeshPhysicalMaterial({ color: 0xdfe2e8, metalness: 1, roughness: .16, envMapIntensity: 2.2 });
   const degradado = (w, h, conico) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -220,9 +220,9 @@ function arranca() {
       uv.x+=(h(vec2(floor(uv.y*110.),floor(t*30.)))-.5)*.06*g;
       uv.y=fract(uv.y+g*g*.25*sin(t*9.));
       vec2 d=uv-.5; float r2=dot(d,d);
-      float ab=.0002+.0015*r2+.012*g;
+      float ab=.012*g;
       vec3 c=vec3(texture2D(tA,uv+d*ab).r,texture2D(tA,uv).g,texture2D(tA,uv-d*ab).b);
-      c+=texture2D(tB,uv).rgb*bl;
+      c+=texture2D(tB,uv).rgb*bl*.15;
       c=aces(c*1.15);
       c=pow(c,vec3(1./2.2));
       float n=h(uv*vec2(720.,405.)+floor(t*60.));
@@ -281,7 +281,7 @@ function arranca() {
   const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
   const mira = new THREE.Vector3();
   // scroll: la cámara se mete en el monitor del canal activo mientras «Lo último» sube como un telón
-  const buceo = !quieto && innerWidth > 760;
+  const buceo = !quieto && innerWidth > 1080;
   if (buceo) raiz.classList.add('gl-buceo');
   const objetivo = new THREE.Vector3(), dentro = new THREE.Vector3(), normal = new THREE.Vector3();
   let objK = -1, objP = null;

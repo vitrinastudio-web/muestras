@@ -71,9 +71,11 @@ $$('.canal').forEach(c=>{const v=$('video',c);if(!v)return;c.addEventListener('m
 const aire=$('#aire');
 if(aire){const ult=[];const vistos=new Set();
  // lo más reciente de cada canal primero, luego el resto por fecha
- ['sports','ent','star'].forEach(c=>{const v=V.find(x=>x.c===c);if(v){ult.push(v);vistos.add(v.id)}});
+ const az=V.find(x=>x.id==='epNfJ0RhNbk')||V.find(x=>x.p==='Corriente Azul');if(az){ult.push(az);vistos.add(az.id)}
+ ['sports','ent','star'].forEach(c=>{const v=V.find(x=>x.c===c&&!vistos.has(x.id));if(v){ult.push(v);vistos.add(v.id)}});
  const resto=V.filter(x=>!vistos.has(x.id)&&x.c==='sports'&&!x.x).slice(0,3);
  const prim=ult.shift();$('#aireG').innerHTML=ep(prim,'grande',0);
+ if(document.documentElement.classList.contains('gl-buceo')||innerWidth>1080){const im=$('#aireG .ep__img');if(im&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const vv=document.createElement('video');Object.assign(vv,{muted:true,loop:true,playsInline:true,autoplay:true,src:'media/destino.mp4'});vv.className='ep__vivo';vv.setAttribute('aria-hidden','true');im.prepend(vv);im.classList.add('con-vivo');vv.play().catch(()=>{})}}
  $('#aireL').innerHTML=[...ult,...resto].slice(0,5).map((v,i)=>ep(v,'fila',i+1)).join('')}
 
 /* ===== subweb de canal ===== */

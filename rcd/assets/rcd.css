@@ -681,3 +681,12 @@ body{transition:background-color .4s}
 .gl-buceo .zap+section{margin-top:40vh}
 .gl-buceo .zap::before{opacity:0}
 .gl-buceo .zap__osd{opacity:calc(1 - var(--sp,0) * 9)}
+/* v9b: tablet 641-1080 — un solo selector de canal, cabecera opaca y sitio para la barra fija */
+@media (max-width:1080px){
+  .zap .mando{display:none}
+  .cab{background:rgba(7,7,8,.96);border-color:var(--filete)}
+  main{padding-bottom:64px}
+}
+.ep__vivo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ep__img.con-vivo img{opacity:0}
+.ep__img.con-vivo .ep__dur{z-index:2}
