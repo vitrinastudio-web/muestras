@@ -425,3 +425,36 @@ window.RCDestado = function (c) {
   const ciclo = () => { if (!auto) return; i0 = (i0 + 1) % ins.length; corta(ins[i0], false); t = setTimeout(ciclo, 6000); };
   t = setTimeout(ciclo, 6000);
 })();
+
+/* v39: ident de canal: letras gigantes con el vídeo del canal dentro; cambia solo cada 4,2 s o al tocar */
+(() => {
+  const s = document.querySelector('.ident'); if (!s || !matchMedia('(max-width:760px)').matches) return;
+  const v = s.querySelector('.ident__v'), ws = [...s.querySelectorAll('.ident__w')], bs = [...s.querySelectorAll('.ident__barras li')];
+  const ch = s.querySelector('#identCh'), sub = s.querySelector('#identSub'), reloj = s.querySelector('#identReloj');
+  const K = { sports: [.18,.42,1], news: [1,.18,.18], ent: [1,.7,.11], star: [1,.31,.76], yeveya: [.22,.72,1] };
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+  const tic = () => { reloj.textContent = 'GYE ' + fmt.format(new Date()); }; tic(); setInterval(tic, 1000);
+  // precarga los vídeos de los otros canales
+  ws.slice(1).forEach(w => { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'video'; l.href = 'media/' + w.dataset.v + '.mp4'; document.head.appendChild(l); });
+  // cada línea ocupa todo el ancho, como un cartel
+  const ajusta = w => { const anc = s.clientWidth - 24; w.querySelectorAll('b').forEach(b => { b.style.fontSize = '100px'; const r = anc / b.getBoundingClientRect().width; b.style.fontSize = Math.min(100 * r, s.clientHeight * .26) + 'px'; }); };
+  addEventListener('resize', () => ajusta(ws[i]));
+  document.fonts && document.fonts.ready.then(() => ajusta(ws[i]));
+  let i = 0, t;
+  const pon = (n, manual) => {
+    i = (n + ws.length) % ws.length; const w = ws[i];
+    ws.forEach((x, k) => x.classList.toggle('on', k === i)); ajusta(w);
+    bs.forEach((b, k) => { b.classList.toggle('hecho', k < i); b.classList.remove('on'); });
+    void s.offsetWidth; bs[i].classList.add('on');
+    s.style.setProperty('--ik', w.dataset.k);
+    v.poster = 'media/' + w.dataset.v + '.jpg'; v.src = 'media/' + w.dataset.v + '.mp4'; v.play().catch(() => {});
+    ch.textContent = 'CH ' + w.dataset.n + ' · ' + w.dataset.nom; sub.textContent = w.dataset.sub;
+    s.classList.remove('corte'); void s.offsetWidth; s.classList.add('corte');
+    if (manual) { if (window.RCDcrt && !quieto) window.RCDcrt(K[w.dataset.c] || [1,1,1]); if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {} }
+    clearTimeout(t); if (!quieto) t = setTimeout(() => pon(i + 1, false), 4200);
+  };
+  s.addEventListener('click', () => pon(i + 1, true));
+  document.addEventListener('touchstart', () => v.paused && v.play().catch(() => {}), { once: true, passive: true });
+  pon(0, false);
+})();
