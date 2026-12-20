@@ -1388,7 +1388,21 @@ html.zap-in::after{display:none!important}
 /* ---------- v30: una voz tipográfica por canal (la serif itálica queda solo en la Productora) ---------- */
 body[data-canal=news] .titular em{font-family:var(--disp)!important;font-style:normal!important;font-weight:800;text-transform:uppercase;font-size:1em!important;line-height:inherit!important;font-variation-settings:"wdth" 100;letter-spacing:-.01em;
   background:#e01b1b;color:#fff!important;padding:0 .14em .02em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-body[data-canal=ent] .titular em{font-family:"Limelight",var(--disp)!important;font-style:normal!important;font-weight:400;text-transform:uppercase;font-size:.92em!important;line-height:inherit!important;letter-spacing:.02em;
-  color:#ffcf5a!important;text-shadow:0 0 6px rgba(255,190,60,.9),0 0 22px rgba(255,160,30,.55)}
-body[data-canal=star] .titular em{font-family:"Permanent Marker",var(--disp)!important;font-style:normal!important;font-weight:400;text-transform:none;font-size:1.02em!important;line-height:inherit!important;
-  display:inline-block;transform:rotate(-4deg) translateY(-.04em);color:#ff4fc2!important;letter-spacing:0}
+/* v31: parrilla móvil, el calendario es un icono de 44 px dentro de la fila */
+@media (max-width:760px){
+ .lista-dia li{position:relative}
+ .lista-dia li>button:first-child{padding-right:104px}
+ .lista-dia button.lista-dia__cal{position:absolute!important;right:44px!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;width:44px;height:44px;min-height:0;padding:0!important;font-size:0!important;border:1px solid var(--filete);border-radius:50%;display:grid;grid-template-columns:1fr;place-items:center}
+ .lista-dia button.lista-dia__cal::before{content:"＋";position:static;width:auto;background:none;font-size:18px;line-height:1;color:var(--tinta)}
+}
+@media (max-width:760px){
+ .lista-dia li>button:first-child{padding-right:60px}
+ .lista-dia button.lista-dia__cal{right:0!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f3efe6' stroke-width='1.6'%3E%3Crect x='4' y='5' width='16' height='15' rx='2'/%3E%3Cpath d='M4 10h16M9 3v4M15 3v4M12 13v5M9.5 15.5h5'/%3E%3C/svg%3E") center/20px no-repeat!important}
+ .lista-dia button.lista-dia__cal::before{display:none}
+}
+
+/* v32: arreglos ronda 4 */
+html.intro-pend .zap:not(.gl-intro) .zap__txt,html.intro-pend .zap:not(.gl-intro) .zap__osd{opacity:0}
+body[data-canal=star] .revista .titular em{color:#0b0b0c!important;-webkit-text-stroke:0;font-family:var(--serif);font-style:italic}
+.clasico__pie{padding-left:var(--pad);padding-right:var(--pad)}
+body[data-canal=ent] .titular em{font-family:var(--disp)!important;font-style:normal!important;font-weight:800;text-transform:uppercase;font-size:1em!important;letter-spacing:-.01em;color:#ffcf5a!important}

@@ -372,7 +372,7 @@ window.RCDestado = function (c) {
       if (antes >= 0) {
         tv.classList.add('movido');
         zap.style.setProperty('--zk', getComputedStyle(cans[i]).getPropertyValue('--k'));
-        zap.classList.remove('si'); void zap.offsetWidth; zap.classList.add('si');
+        if (window.RCDcrt && !matchMedia('(prefers-reduced-motion: reduce)').matches) { const K = { sports: [.18,.42,1], news: [1,.18,.18], ent: [1,.7,.11], star: [1,.31,.76], yeveya: [.22,.72,1] }; window.RCDcrt(K[cans[i] && cans[i].dataset.c] || [1,1,1]); } else { zap.classList.remove('si'); void zap.offsetWidth; zap.classList.add('si'); }
         if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
       }
       // precarga el siguiente
