@@ -282,7 +282,9 @@
   (() => {
     const rej = $('#rejilla'); if (!rej) return;
     const sube = () => {
-      if (!rej.classList.contains('rejilla--news') || innerWidth < 1001) return;
+      if (!rej.classList.contains('rejilla--news')) return;
+      { const t = rej.querySelector('.nw--1 h3'), u = $('.rotulo-uh span'); if (t && u) u.textContent = t.textContent; }
+      if (innerWidth < 1001) return;
       const caja = rej.querySelector('.nw--1 .nw__img'); if (!caja || caja.dataset.g) return;
       caja.dataset.g = '1'; caja.classList.add('nw__img--plato');
       const v = document.createElement('video');
@@ -290,6 +292,8 @@
       v.poster = RAIZ_N + 'media/set-news.jpg'; v.src = RAIZ_N + 'media/set-news.mp4';
       caja.prepend(v); v.play().catch(() => {});
       const im = caja.querySelector('img'); if (im) im.classList.add('nw__mon');
+      const t = rej.querySelector('.nw--1 h3'), u = $('.rotulo-uh span'); if (t && u) u.textContent = t.textContent;
+      const rs = caja.querySelector('.nw__rot span'); if (rs) rs.textContent = rs.textContent.split(' · ')[0];
     };
     rej.addEventListener('pintada', sube); sube();
   })();
