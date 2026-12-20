@@ -349,7 +349,7 @@ function arranca() {
     zap.style.setProperty('--sp', sp.toFixed(3));
     if (buceo && sp >= 1) return;
     if (objK !== actual) elige();
-    if (buceo && sp > .01 && actual === 0) destino();
+    if (buceo && sp > .01) destino();
     const d = suave(sp / .85);
     const zc = cam.userData.z || 8.2;
     const kick = dc > 0 && dc < 1.2 ? Math.sin(ease(dc / 1.2) * Math.PI) * .35 : 0;
@@ -360,7 +360,7 @@ function arranca() {
       cam.position.lerp(dentro, d);
       mira.lerp(objetivo, Math.min(1, d * 1.6));
       objP.U.br.value = Math.max(objP.U.br.value, .95 + d * .25);
-      if (actual === 0 && d > .25) { const dt = destino(); if (destV.readyState >= 2) objP.U.map.value = dt; }
+      if (d > .25) { const dt = destino(); if (destV.readyState >= 2) objP.U.map.value = dt; }
       if (!objP.rec0) objP.rec0 = objP.U.rec.value.clone();
       objP.U.rec.value.lerpVectors(objP.rec0, new THREE.Vector4(0, 0, 1, 1), d);
       logo.position.y += d * 1.4; logo.position.z -= d * 9; logo.rotation.x -= d * .35;

@@ -47,7 +47,7 @@ if(zap){
  function ruido(ms){cv.width=160;cv.height=90;const t0=performance.now();zap.classList.add('zapeando');
   (function f(t){const im=cx.createImageData(160,90);for(let i=0;i<im.data.length;i+=4){const g=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=g;im.data[i+3]=255}cx.putImageData(im,0,0);
    if(t-t0<ms)requestAnimationFrame(f);else zap.classList.remove('zapeando')})(t0)}
- function poner(i,conRuido){const d=datos[i];actual=i;window.RCDactual=i;zap.dispatchEvent(new CustomEvent('canal',{detail:{i}}));
+ function poner(i,conRuido){if(conRuido&&scrollY>innerHeight*.05){clearTimeout(timer);timer=setTimeout(()=>poner(i,true),DUR);return}const d=datos[i];actual=i;window.RCDactual=i;zap.dispatchEvent(new CustomEvent('canal',{detail:{i}}));
   document.body.dataset.canal=d.c;
   if(!GL())vids.forEach((v,j)=>{if(j===i){if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{});v.classList.add('on')}else{v.classList.remove('on');v.pause()}});
   btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
