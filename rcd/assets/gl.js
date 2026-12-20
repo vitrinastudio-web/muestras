@@ -45,16 +45,18 @@ function arranca() {
   caja(1.2, 9, -10, 1, 4, new THREE.Color(3.5, 3.6, 4), Math.PI / 2);
   caja(1.2, 9, 10, 1, 4, new THREE.Color(3.5, 3.6, 4), -Math.PI / 2);
   caja(18, 2.4, 0, 1.5, -14, new THREE.Color(1.6, 1.7, 2.2));
-  caja(22, 3.2, 0, 4.2, 14, new THREE.Color(2.6, 2.65, 2.8), Math.PI);
+  caja(22, .9, 0, 3.6, 14, new THREE.Color(9, 9, 9.5), Math.PI);
+  caja(.7, 6, -5.5, 1.5, 12, new THREE.Color(10, 10, 10.5), Math.PI * .85);
+  caja(.5, 6, 6.5, 1.2, 12, new THREE.Color(8, 8, 8.5), -Math.PI * .85);
   caja(22, .35, 0, .6, 14, new THREE.Color(7, 7, 7.5), Math.PI);
-  caja(22, 5, 0, -5, 14, new THREE.Color(.25, .27, .35), Math.PI);
+  caja(22, 5, 0, -5, 14, new THREE.Color(.04, .045, .06), Math.PI);
   esc.environment = pm.fromScene(envEsc, .035).texture;
 
   /* ---------- logo extruido ---------- */
   const logo = new THREE.Group(), logoIn = new THREE.Group();
   logo.add(logoIn); esc.add(logo);
-  const metal = new THREE.MeshPhysicalMaterial({ color: 0xf4f4f6, metalness: 1, roughness: .17, clearcoat: .7, clearcoatRoughness: .12, envMapIntensity: 1.35 });
-  const canto = new THREE.MeshPhysicalMaterial({ color: 0xcfd2d8, metalness: 1, roughness: .32, envMapIntensity: 1.1 });
+  const metal = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .07, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 2.6 });
+  const canto = new THREE.MeshPhysicalMaterial({ color: 0xdfe2e8, metalness: 1, roughness: .16, envMapIntensity: 2.2 });
   const degradado = (w, h, conico) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const x = c.getContext('2d');
@@ -151,7 +153,7 @@ function arranca() {
     };
     g.add(new THREE.Mesh(pGeo, new THREE.ShaderMaterial({ uniforms: U, fragmentShader: pantallaFS, vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}' })));
     muro.add(g);
-    pantallas.push({ U, k, dist: Math.hypot(c - (COLS - 1) / 2, (f - 1.5) * 1.6), base: .75 + azar() * .5 });
+    pantallas.push({ U, k, g, dist: Math.hypot(c - (COLS - 1) / 2, (f - 1.5) * 1.6), base: .75 + azar() * .5 });
   }
 
   /* ---------- suelo con reflejo plano ---------- */
@@ -278,6 +280,19 @@ function arranca() {
 
   const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
   const mira = new THREE.Vector3();
+  // scroll: la cámara se mete en el monitor del canal activo mientras «Lo último» sube como un telón
+  const buceo = !quieto && innerWidth > 760;
+  if (buceo) raiz.classList.add('gl-buceo');
+  const objetivo = new THREE.Vector3(), dentro = new THREE.Vector3(), normal = new THREE.Vector3();
+  let objK = -1, objP = null;
+  const elige = () => {
+    objK = actual; objP = null;
+    pantallas.forEach(p => { if (p.k === actual && (!objP || p.dist < objP.dist)) objP = p; });
+    if (!objP) return;
+    objP.g.getWorldPosition(objetivo);
+    normal.set(0, 0, 1).applyQuaternion(objP.g.getWorldQuaternion(new THREE.Quaternion()));
+  };
+  const suave = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   function paso() {
     const t = quieto ? 6 : reloj.getElapsedTime();
     if (!visible && t - tUlt < 1) return; tUlt = t;
@@ -309,6 +324,8 @@ function arranca() {
     logo.rotation.y = (giro - Math.PI * 2 * (1 - gz)) + ratS.x * .55 + Math.sin(t * .45) * .12 - (b.x > 0 ? .28 : 0) + (1 - ki) * -1.4;
     logo.rotation.x = ratS.y * .3 + Math.sin(t * .33) * .04 + (1 - ki) * .3;
     if (lente) lente.rotation.y = t * .6;
+    // barrido especular: el reflejo recorre el metal, y pasa rápido al cambiar de canal
+    esc.environmentRotation.y = Math.sin(t * .35) * .5 + (1 - gz) * 2.4;
 
     haces.forEach((m, i) => { m.rotation.z = (i - 1.5) * .12 + Math.sin(t * .3 + i) * .05; });
     if (!quieto) {
@@ -318,10 +335,22 @@ function arranca() {
     }
 
     // cámara: travelling de la intro (pegada al metal → plano general), empujón en cada cambio, paralaje
+    const sp = buceo ? Math.min(1, Math.max(0, scrollY / zap.clientHeight)) : 0;
+    zap.style.setProperty('--sp', sp.toFixed(3));
+    if (buceo && sp >= 1) return;
+    if (objK !== actual) elige();
+    const d = suave(sp / .85);
     const zc = cam.userData.z || 8.2;
     const kick = dc > 0 && dc < 1.2 ? Math.sin(ease(dc / 1.2) * Math.PI) * .35 : 0;
     cam.position.set(ratS.x * .7 + (1 - ki) * (b.x + .6), .35 - ratS.y * .35 + (1 - ki) * .25, zc - kick - (1 - ki) * (zc - 2.6));
     mira.set(b.x * .2 + (1 - ki) * b.x * .8, .32 + (1 - ki) * (b.y - .32), 0);
+    if (d > 0 && objP) {
+      dentro.copy(objetivo).addScaledVector(normal, 1.42 + (1 - d) * 2);
+      cam.position.lerp(dentro, d);
+      mira.lerp(objetivo, Math.min(1, d * 1.6));
+      objP.U.br.value = Math.max(objP.U.br.value, .95 + d * .25);
+      logo.position.y += d * 2.2; logo.rotation.x -= d * .6;
+    }
     cam.lookAt(mira); cam.updateMatrixWorld();
 
     // reflejo plano: misma cámara espejada respecto al suelo

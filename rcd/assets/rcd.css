@@ -655,3 +655,28 @@ body{transition:background-color .4s}
 @media (prefers-reduced-motion:reduce){.led__pista,.ticker__pista,.firma--bombillas::before,.firma--bombillas::after{animation:none}}
 .portada--sports h1{font-size:clamp(56px,8vw,138px)}
 .firma--revista{background:rgba(10,4,10,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);padding:18px 20px 4px;border-left-width:3px}
+/* v8: portada partida — el metraje a la derecha, el titular en negro limpio */
+@keyframes kenburns{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.12) translateX(-2%)}}
+@media (min-width:761px){
+.portada{background:#050507}
+.portada video{left:auto;right:0;width:63%;-webkit-mask:linear-gradient(90deg,transparent 0,#000 34%);mask:linear-gradient(90deg,transparent 0,#000 34%);filter:contrast(1.08) saturate(1.08);animation:kenburns 26s ease-in-out infinite alternate;transform-origin:60% 45%}
+.portada::after{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 22%,rgba(0,0,0,0) 62%,rgba(0,0,0,.9)),radial-gradient(120% 90% at 100% 40%,transparent 40%,rgba(5,5,7,.55)),repeating-linear-gradient(0deg,rgba(0,0,0,.14) 0 1px,transparent 1px 3px)}
+.portada h1,.portada--sports h1{font-size:clamp(56px,6.6vw,124px);max-width:9.5ch}
+.portada--star h1{font-size:clamp(66px,8vw,148px);max-width:7ch}
+.portada__pie{max-width:46%}
+.portada__pie p{max-width:440px}
+.firma--revista{right:auto;left:var(--pad);top:120px;width:min(300px,26vw)}
+.firma--bombillas{left:36%}
+}
+@media (prefers-reduced-motion:reduce){.portada video{animation:none}}
+@media (min-width:761px){.firma--revista{left:auto;right:var(--pad);top:auto;bottom:clamp(28px,4vw,56px);width:min(300px,24vw)}.portada--sports h1{max-width:11ch}}
+/* v8: el telón — la portada se queda quieta y la cámara entra en el monitor mientras sube «Lo último» */
+.gl-buceo .zap{position:sticky;top:0;z-index:0}
+.gl-buceo .zap~section,.gl-buceo #contenido>section:not(.zap){position:relative;z-index:1;background:var(--fondo,#060608)}
+.gl-buceo .zap__txt,.gl-buceo .zap__osd{opacity:calc(1 - var(--sp,0) * 2.4);transform:translateY(calc(var(--sp,0) * -90px))}
+.gl-buceo .zap::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:#060608;opacity:calc((var(--sp,0) - .72) * 3.6)}
+.gl-buceo .zap+section{margin-top:80vh}
+.gl-buceo .zap+section{margin-top:55vh}
+.gl-buceo .zap::before{opacity:calc((var(--sp,0) - .8) * 6)}
+.gl-buceo .zap+section{margin-top:40vh}
+.gl-buceo .zap::before{opacity:0}
