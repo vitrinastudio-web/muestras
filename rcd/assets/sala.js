@@ -30,9 +30,10 @@ function arranca() {
 
   const ld = new THREE.TextureLoader();
   let pend = 4;
+  let TRK = null; fetch('media/sala/track.json').then(r => r.json()).then(j => { TRK = j; U.a0.value.set(j.a0[0], j.a0[1]); }).catch(() => {});
   const hecho = () => { if (--pend === 0) listo(); };
   const img = (u, cb) => { const t = ld.load(u, cb, undefined, falla); t.colorSpace = THREE.NoColorSpace; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; return t; };
-  const tP = img('media/sala/plato.jpg', hecho), tL = img('media/sala/luz.png', hecho), tM = img('media/sala/mapa.png', hecho), tG = img('img/logo-rcd.png', hecho);
+  const tL = img('media/sala/luz.png', hecho), tPf = img('media/sala/plato.jpg', hecho), tM = img('media/sala/mapa.png', hecho), tG = img('img/logo-rcd.png', hecho);
 
   const vid = src => {
     const v = document.createElement('video');
@@ -42,6 +43,7 @@ function arranca() {
     return { v, t };
   };
   const muro = vid(movil ? 'media/sala/muro-m.mp4' : 'media/sala/muro.mp4');
+  const plato = vid(movil ? 'media/sala/sala-m.mp4?v=2' : 'media/sala/sala.mp4?v=2');
   const pgm = [vid(), vid()];
   const PGMV = { news: 'pgm-news' };
   const src = k => `media/${PGMV[datos[k].c] || datos[k].v || datos[k].c}${movil ? '-m' : ''}.mp4`;
@@ -52,7 +54,7 @@ function arranca() {
 
   const negro = new THREE.DataTexture(new Uint8Array([0, 0, 0, 255]), 1, 1); negro.needsUpdate = true;
   const U = {
-    tP: { value: tP }, tL: { value: tL }, tM: { value: tM }, tG: { value: tG }, tW: { value: muro.t },
+    tP: { value: plato.t }, tPf: { value: tPf }, vivoP: { value: 0 }, trk: { value: new THREE.Vector4(0, 0, 1, 1) }, a0: { value: new THREE.Vector2(0, 0) }, tL: { value: tL }, tM: { value: tM }, tG: { value: tG }, tW: { value: muro.t },
     tA: { value: negro }, tB: { value: negro }, tD: { value: negro }, tV: { value: negro }, pv: { value: 0 }, pvi: { value: movil ? 12 : 9 },
     caja: { value: CAJAS.map(c => new THREE.Vector4(...c)) },
     res: { value: new THREE.Vector2(1, 1) }, t: { value: 0 }, intro: { value: 9 }, ab: { value: 0 },
@@ -65,7 +67,8 @@ function arranca() {
     vertexShader: 'varying vec2 vUv;void main(){vUv=uv;gl_Position=vec4(position.xy,0.,1.);}',
     fragmentShader: `
 precision highp float;
-uniform sampler2D tP,tL,tM,tG,tW,tA,tB,tD,tV;
+uniform sampler2D tP,tPf,tL,tM,tG,tW,tA,tB,tD,tV;
+uniform vec4 trk; uniform vec2 a0; uniform float vivoP;
 uniform vec4 caja[15];
 uniform vec2 res,par; uniform float t,intro,ab,ruido,flash,sp,dd,movil,pv,pvi; uniform vec3 tinte;
 varying vec2 vUv;
@@ -82,7 +85,19 @@ vec3 programa(vec2 q){
   vec2 qq=vec2(.05,.03)+q*vec2(.9,.8); qq.x+=(h(vec2(floor(q.y*90.),floor(t*30.)))-.5)*.06*ruido;
   vec3 a=I(tA,qq),b=I(tB,qq);
   vec3 c=mix(a,b,ab);
-  c=mix(c,I(tD,qq),smoothstep(.18,.5,dd));
+  // al entrar en el programa: cortinilla de RCD (logo sobre luz del canal)
+  float id2=smoothstep(.35,.8,dd);
+  if(id2>0.){
+    float ar=(caja[8].x+caja[8].z-caja[1].x)*1.7778/(caja[8].y+caja[8].w-caja[1].y);
+    vec2 lq=(q-vec2(.5,.36))*vec2(ar,1.); float rg=exp(-dot(lq,lq)*2.2);
+    vec3 fondo=vec3(.008)+tinte*rg*.55+tinte*.04;
+    vec2 lu=(q-vec2(.5,.36))/vec2(.26,.26*ar/2.84)+.5;
+    lu.x+=(1.-id2)*.02*sin(lu.y*40.+t*9.);
+    vec4 lg=texture2D(tG,vec2(lu.x,1.-lu.y));
+    float dentroL=step(0.,lu.x)*step(lu.x,1.)*step(0.,lu.y)*step(lu.y,1.);
+    vec3 idn=mix(fondo,lg.rgb,lg.a*dentroL);
+    c=mix(c,idn,id2);
+  }
   float n=h(q*vec2(300.,170.)+floor(t*60.));
   return mix(c,vec3(n),ruido*.65);
 }
@@ -91,18 +106,27 @@ void main(){
   vec2 fr=vec2(vUv.x,1.-vUv.y);
   vec2 win=aS>aP?vec2(1.,aP/aS):vec2(aS/aP,1.);
   vec2 cen=vec2(.5,.5);
-  if(movil>.5){win*=1.22;cen=vec2(.5,.63);} else {win*=.9;cen=vec2(.5,.53);}
+  if(movil>.5){win*=1.22;cen=vec2(.5,.63);} else {win*=.94;cen=vec2(.5,.535);}
   cen+=par*vec2(.012,.008);
   vec2 g0=caja[1].xy, g1=caja[8].xy+caja[8].zw;
   vec4 b7=vec4(g0,g1-g0); vec2 c7=b7.xy+b7.zw*.5;
-  float kE=min(b7.z/win.x,b7.w/win.y)*.985;
+  // la cámara se mueve: el bloque de programa en coordenadas del vídeo
+  vec4 tk=vivoP>.5?trk:vec4(a0,1.,1.);
+  // en el móvil el muro se queda quieto (la cámara se compensa) y solo se mueve la profundidad
+  float cp=movil>.5?1.:.85;
+  cen=mix(cen,tk.xy+(cen-a0)/tk.zw,cp); win/=mix(vec2(1.),tk.zw,cp);
+  vec2 c7v=tk.xy+(c7-a0)/tk.zw; vec2 b7v=b7.zw/tk.zw;
+  float kE=min(b7v.x/win.x,b7v.y/win.y)*.985;
   float e=dd; float k=exp(mix(0.,log(kE),e));
-  vec2 c=mix(cen,c7,smoothstep(0.,.75,e));
+  vec2 c=mix(cen,c7v,smoothstep(0.,.75,e));
   win*=k;
-  vec2 p=c+(fr-.5)*win;
+  vec2 pq=c+(fr-.5)*win;
+  vec2 p=a0+(pq-tk.xy)*tk.zw;
 
-  vec3 col=sinRGB(I(tP,clamp(p,0.,1.)));
-  float fuera=smoothstep(.985,1.06,p.y);
+  vec3 raw=vivoP>.5?I(tP,clamp(pq,0.,1.)):I(tPf,clamp(pq,0.,1.));
+  // el vídeo llega ya limpio: pantallas en negro y sin derrame verde (recorte hecho fuera, a resolución completa)
+  vec3 col=sinRGB(raw);
+  float fuera=max(smoothstep(.985,1.06,pq.y),smoothstep(.015,-.06,pq.y));
   vec3 m=I(tM,p);
   float msk=m.r; float id=floor(m.g*255./16.+.5)-1.;
 
@@ -223,9 +247,11 @@ void main(){
     const zr = zap.getBoundingClientRect(), tr0 = tit ? tit.getBoundingClientRect() : null;
     const tR = tr0 ? { left: tr0.left - zr.left, right: tr0.right - zr.left, top: tr0.top - zr.top, bottom: tr0.bottom - zr.top } : null;
     const w = zap.clientWidth, h = zap.clientHeight, aS = w / h, aP = 1.7778;
-    let win = aS > aP ? [1, aP / aS] : [aS / aP, 1]; win = win.map(v => v * (movil ? 1.22 : .9));
-    const cen = [.5 + ratS.x * .012, (movil ? .63 : .53) + ratS.y * .008];
-    for (const k in eti) { const e = eti[k]; const X = ((e.x - cen[0]) / win[0] + .5) * w, Y = ((e.y - cen[1]) / win[1] + .5) * h;
+    let win = aS > aP ? [1, aP / aS] : [aS / aP, 1]; win = win.map(v => v * (movil ? 1.22 : .94));
+    const cen = [.5 + ratS.x * .012, (movil ? .63 : .535) + ratS.y * .008];
+    if (U.vivoP.value > .5) { const T0 = U.trk.value, A0 = U.a0.value, q = movil ? 1 : .85, mx = (x, y) => x + (y - x) * q; cen[0] = mx(cen[0], T0.x + (cen[0] - A0.x) / T0.z); cen[1] = mx(cen[1], T0.y + (cen[1] - A0.y) / T0.w); win = [win[0] / mx(1, T0.z), win[1] / mx(1, T0.w)]; }
+    const T = U.vivoP.value > .5 ? U.trk.value : { x: U.a0.value.x, y: U.a0.value.y, z: 1, w: 1 }, A = U.a0.value;
+    for (const k in eti) { const e = eti[k]; const ex = T.x + (e.x - A.x) / T.z, ey = T.y + (e.y - A.y) / T.w; const X = ((ex - cen[0]) / win[0] + .5) * w, Y = ((ey - cen[1]) / win[1] + .5) * h;
       e.d.style.transform = `translate(${X.toFixed(1)}px,${Y.toFixed(1)}px)` + (k === 'reloj' ? ' translateX(-100%)' : '');
       const ew = e.w || (e.w = e.d.offsetWidth || 90), x0 = k === 'reloj' ? X - ew : X;
       const bajoTit = tit && X < tR.right && x0 + ew > tR.left && Y + 12 > tR.top && Y < tR.bottom;
@@ -244,9 +270,12 @@ void main(){
   const intro = !quieto && !sessionStorage.getItem('rcdGL');
   sessionStorage.setItem('rcdGL', '1');
   if (buceo) raiz.classList.add('gl-buceo');
-  if (buceo) setTimeout(destino, 2500);
 
+  let fN = 0;
+  const marca = (now, md) => { fN = Math.round(md.mediaTime * 24); plato.v.requestVideoFrameCallback(marca); };
   function listo() {
+    plato.v.play().catch(() => {});
+    if (plato.v.requestVideoFrameCallback) plato.v.requestVideoFrameCallback(marca);
     raiz.classList.add('gl-listo', 'gl-sala');
     if (intro) { zap.classList.add('gl-intro'); setTimeout(() => zap.classList.remove('gl-intro'), 3200); }
     muro.v.play().catch(() => {});
@@ -263,6 +292,10 @@ void main(){
     if (!visible) return;
     const t = reloj.getElapsedTime();
     U.t.value = t;
+    if (TRK && plato.v.readyState >= 2) {
+      if (!plato.v.requestVideoFrameCallback) fN = Math.round(plato.v.currentTime * 24);
+      const f = TRK.f[Math.min(TRK.f.length - 1, Math.max(0, fN))]; U.trk.value.set(f[0], f[1], f[2], f[3]); U.vivoP.value = 1;
+    }
     U.intro.value = intro ? (performance.now() - t0) / 1000 : 9;
     const dc = t - tCambio;
     U.ruido.value = dc >= 0 && dc < .32 ? Math.sin(dc / .32 * Math.PI) * .9 : 0;
@@ -275,7 +308,6 @@ void main(){
     zap.style.setProperty('--sp', sp.toFixed(3));
     const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
     U.dd.value = ease(sp / .95);
-    if (sp > .01) destino();
     r.render(esc, cam);
   }
 }
