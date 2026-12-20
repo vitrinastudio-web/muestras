@@ -15,7 +15,7 @@ window.RCDf={fecha,dur,vistas};
 function ep(v,modo,i){const c=CAN[v.c]||{};const meta=[fecha(v.d),vistas(v.v)].filter(Boolean).join(' · ');
  const grande=modo==='grande';const t=grande?'640':'360';
  return `<article class="ep ${modo?'ep--'+modo:''}" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${v.t.replace(/"/g,'&quot;')}" style="--k:${c.k}">
-  <div class="ep__img"><img src="${img(v.id,t)}" ${grande?'':'srcset="'+img(v.id,'360')+' 360w, '+img(v.id,'640')+' 640w" sizes="(max-width:640px) 116px, 360px"'} alt="" loading="${i<2?'eager':'lazy'}" width="640" height="360"><span class="ep__dur">${dur(v.s)}</span></div>
+  <div class="ep__img"><img src="${img(v.id,t)}" ${grande?'':'srcset="'+img(v.id,'360')+' 360w, '+img(v.id,'640')+' 640w" sizes="(max-width:640px) 116px, 360px"'} alt="Fotograma de ${v.p}" loading="${i<2?'eager':'lazy'}" width="640" height="360"><span class="ep__dur">${dur(v.s)}</span></div>
   <div><span class="ep__can mono"><i></i>${modo==='fila'&&document.body.dataset.canal===undefined?c.nom+' · ':''}${v.p}</span><h3>${v.t}</h3><span class="ep__meta">${meta}</span></div></article>`}
 window.RCDep=ep;
 
@@ -48,11 +48,11 @@ if(zap){
   (function f(t){const im=cx.createImageData(160,90);for(let i=0;i<im.data.length;i+=4){const g=Math.random()*255;im.data[i]=im.data[i+1]=im.data[i+2]=g;im.data[i+3]=255}cx.putImageData(im,0,0);
    if(t-t0<ms)requestAnimationFrame(f);else zap.classList.remove('zapeando')})(t0)}
  function poner(i,conRuido){if(conRuido&&scrollY>innerHeight*.05){clearTimeout(timer);timer=setTimeout(()=>poner(i,true),DUR);return}const d=datos[i];actual=i;window.RCDactual=i;zap.dispatchEvent(new CustomEvent('canal',{detail:{i}}));
-  document.body.dataset.canal=d.c;
+  const ui=j=>{const e=datos[j];document.body.dataset.canal=e.c;$('#zCh').textContent='CH '+e.n;$('#zNom').textContent=e.nom;$('#zProg').textContent=e.prog;$('#zTxt').textContent=e.txt;const ir=$('#zIr');ir.href=e.url;ir.querySelector('span').textContent='Entrar a '+e.nom};
+  window.RCDui=ui;if(!zap.classList.contains('gl-sala'))ui(i);
   if(!GL())vids.forEach((v,j)=>{if(j===i){if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{});v.classList.add('on')}else{v.classList.remove('on');v.pause()}});
   btns.forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
-  $('#zCh').textContent='CH '+d.n;$('#zNom').textContent=d.nom;$('#zProg').textContent=d.prog;$('#zTxt').textContent=d.txt;
-  const ir=$('#zIr');ir.href=d.url;ir.querySelector('span').textContent='Entrar a '+d.nom;
+
   if(conRuido&&!quieto){if(GL()){zap.classList.add('zapeando');setTimeout(()=>zap.classList.remove('zapeando'),420)}else ruido(260)}
   clearTimeout(timer);if(!zap.classList.contains('quieto'))timer=setTimeout(()=>poner((actual+1)%datos.length,true),DUR)}
  btns.forEach((b,j)=>b.addEventListener('click',()=>{zap.classList.add('quieto');poner(j,true)}));
@@ -85,17 +85,33 @@ if(rej){const C=document.body.dataset.canal;const lista=V.filter(v=>v.c===C&&!v.
  const ordenP=$$('.filtros button').map(b=>b.dataset.p).filter(p=>p!=='todos');
  function mezcla(l){const g=ordenP.map(p=>l.filter(v=>v.p===p));const out=[];let i=0;while(out.length<l.length&&i<60){g.forEach(x=>{if(x[i])out.push(x[i])});i++}return out.concat(l.filter(v=>!out.includes(v)))}
  function filtra(){const l=lista.filter(v=>(prog==='todos'||v.p===prog)&&(!equipo||EQ[equipo].test(v.t+' '+v.p)));return prog==='todos'?mezcla(l):l}
- function pinta(){const l=filtra();let k=Math.min(n,l.length);if(k>3&&innerWidth>640)k=3+3*Math.floor((k-3)/3);rej.innerHTML=l.length?l.slice(0,k).map((v,i)=>ep(v,'',i)).join(''):'<p class="vacio">No hay episodios con ese filtro.</p>';
-  const m=$('#mas');if(m)m.hidden=l.length<=n}
+ const MODO={sports:'jornada',news:'news',ent:'cartel',star:'revista'}[C]||'';
+ const DS=['dom','lun','mar','mié','jue','vie','sáb'];
+ const fd=d=>{const f=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));return{dd:String(f.getDate()).padStart(2,'0')+'/'+String(f.getMonth()+1).padStart(2,'0'),ds:DS[f.getDay()]}};
+ const T=v=>v.t.replace(/</g,'&lt;');
+ const R={
+  jornada:(v,i)=>{const f=fd(v.d);return `<article class="jr" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${T(v)}"><span class="jr__f mono">${f.dd}<small>${f.ds}</small></span><span class="jr__p mono">${v.p}</span><b class="jr__t">${T(v)}</b><span class="jr__d mono">${dur(v.s)}</span><span class="jr__v mono">${vistas(v.v)||'—'}</span><span class="jr__img"><img src="${img(v.id,'360')}" alt="" loading="lazy" width="360" height="203"></span><i class="jr__ir" aria-hidden="true">▶</i></article>`},
+  news:(v,i)=>i===0?`<article class="nw nw--1" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${T(v)}"><div class="nw__img"><img src="${img(v.id,'640')}" alt="" width="640" height="360"><span class="nw__rot"><b>RCD NEWS</b><span>${v.p} · ${fecha(v.d)}</span></span></div><h3 class="titular">${T(v)}</h3><span class="ep__meta">${[dur(v.s),vistas(v.v)].filter(Boolean).join(' · ')}</span></article>`
+   :`<article class="nw" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${T(v)}"><time class="mono">${fd(v.d).dd}</time><div><span class="nw__p mono">${v.p}</span><h3>${T(v)}</h3></div><img src="${img(v.id,'360')}" alt="" loading="lazy" width="360" height="203"></article>`,
+  cartel:(v,i)=>`<article class="ct" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${T(v)}"><div class="ct__img"><img src="${img(v.id,'640')}" alt="" loading="${i<4?'eager':'lazy'}" width="640" height="360"><span class="ct__dur mono">${dur(v.s)}</span></div><span class="ct__f mono">${v.p} · ${fd(v.d).ds} ${fd(v.d).dd}</span><b class="ct__t">${T(v)}</b></article>`,
+  revista:(v,i)=>`<article class="rv${i<2?' rv--g':''}" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${T(v)}"><div class="rv__img"><img src="${img(v.id,i<2?'640':'360')}" alt="" loading="lazy" width="640" height="360"></div><span class="rv__p mono">${v.p} · ${fecha(v.d)}</span><h3>${T(v)}</h3></article>`};
+ const CUANTOS={jornada:10,news:6,cartel:12,revista:8};
+ function pinta(){const l=filtra();let k;if(MODO){k=Math.min(n===9?CUANTOS[MODO]:n,l.length)}else{k=Math.min(n,l.length);if(k>3&&innerWidth>640)k=3+3*Math.floor((k-3)/3)}
+  rej.className='rejilla'+(MODO?' rejilla--'+MODO:'');
+  rej.innerHTML=l.length?(MODO==='news'?'<div class="nw__col1">'+R.news(l[0],0)+'</div><div class="nw__col2"><span class="nw__cab mono">Últimas emisiones</span>'+l.slice(1,k).map((v,i)=>R.news(v,i+1)).join('')+'</div>':l.slice(0,k).map((v,i)=>MODO?R[MODO](v,i):ep(v,'',i)).join('')):'<p class="vacio">No hay episodios con ese filtro.</p>';
+  const m=$('#mas');if(m)m.hidden=l.length<=k||MODO==='cartel'}
  $$('.filtros button').forEach(b=>b.addEventListener('click',()=>{prog=b.dataset.p;n=9;$$('.filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));pinta()}));
  $$('.equipos button,.clasico__lado').forEach(b=>b.addEventListener('click',()=>{equipo=equipo===b.dataset.e?null:b.dataset.e;$$('.equipos button,.clasico__lado').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e===equipo));n=9;pinta();if(b.classList.contains('clasico__lado'))$('#episodios').scrollIntoView({behavior:quieto?'auto':'smooth'})}));
- $('#mas')&&$('#mas').addEventListener('click',()=>{n+=9;pinta()});
- $$('.programa[data-p]').forEach(p=>p.addEventListener('click',()=>{const b=$(`.filtros button[data-p="${p.dataset.p}"]`);if(b){b.click();$('#episodios').scrollIntoView({behavior:quieto?'auto':'smooth'})}}));
+ $('#mas')&&$('#mas').addEventListener('click',()=>{n=(n===9&&MODO?CUANTOS[MODO]:n)+9;pinta()});
+ $$('.programa[data-p],.pg[data-p]').forEach(p=>p.addEventListener('click',()=>{const b=$(`.filtros button[data-p="${p.dataset.p}"]`);if(b){b.click();$('#episodios').scrollIntoView({behavior:quieto?'auto':'smooth'})}}));
  pinta();
  $$('[data-ultimo]').forEach(a=>{const v=lista[0];if(v)a.dataset.v=v.id});
  $$('[data-fecha-prog]').forEach(el=>{const v=lista.find(x=>x.p===el.dataset.fechaProg);if(v)el.textContent='Último: '+fecha(v.d)});
+ $$('.otro--mon').forEach(o=>{const v=$('video',o);if(!v)return;const on=()=>{if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});o.classList.add('reprod')};o.addEventListener('mouseenter',on);o.addEventListener('focus',on);o.addEventListener('mouseleave',()=>{v.pause();o.classList.remove('reprod')})});
 }
 
+/* casos de marca: el vídeo corre al entrar en pantalla */
+if('IntersectionObserver'in window){const vo=new IntersectionObserver(es=>es.forEach(x=>{const v=x.target;if(x.isIntersecting&&!quieto){v.play().catch(()=>{})}else v.pause()}),{threshold:.35});$$('.caso video').forEach(v=>vo.observe(v))}
 /* ===== anúnciate ===== */
 const fa=$('#formAnun');let alc=234500,anim;
 function fmtMil(n){return n?(n/1000).toLocaleString('es-EC',{maximumFractionDigits:1})+' mil':'—'}
@@ -107,7 +123,10 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
   const seg=[...fa.querySelectorAll('input[name=canal]:checked')].reduce((a,i)=>a+ +i.dataset.seg,0);cuenta(seg);
   const marca=(f.get('marca')||'').trim(),cont=(f.get('contacto')||'').trim();
   const cuerpo=`Hola, equipo de RCD:\n\nQuiero anunciarme en: ${can.join(', ')||'—'}\nFormato: ${fmt.join(', ')||'—'}\nCuándo: ${f.get('cuando')||'—'}\n\nMarca: ${marca}\nContacto: ${cont}`;
-  const mto='mailto:info@redcanaldigital.com?subject='+encodeURIComponent('Anunciarme en RCD'+(marca?' · '+marca:''))+'&body='+encodeURIComponent(cuerpo);$('#rEnviar').href=mto;const b=$('#bEnviar');if(b)b.href=mto};
+  const mto='mailto:info@redcanaldigital.com?subject='+encodeURIComponent('Anunciarme en RCD'+(marca?' · '+marca:''))+'&body='+encodeURIComponent(cuerpo);const wa='https://wa.me/593939731582?text='+encodeURIComponent(cuerpo.replace('Hola, equipo de RCD:','Hola, equipo comercial de RCD 👋'));
+  $('#rEnviar').href=wa;const b=$('#bEnviar');if(b)b.href=wa;const ml=$('#rMail');if(ml)ml.href=mto;
+  const ch=[...fa.querySelectorAll('input[name=canal]:checked')];const vm=ch.length?Math.round(ch.reduce((a,i)=>a+ +i.dataset.vm,0)/ch.length):0,ds=ch.reduce((a,i)=>a+ +i.dataset.ds,0);
+  const rv=$('#rVm');if(rv)rv.textContent=vm?(vm>=1000?(vm/1000).toLocaleString('es-EC',{maximumFractionDigits:1})+' mil':vm):'—';const rd=$('#rDs');if(rd)rd.textContent=ds||'—'};
  fa.addEventListener('input',res);fa.addEventListener('change',res);res();
  const pre=new URLSearchParams(location.search).get('canal');if(pre){const i=fa.querySelector(`input[name=canal][data-c="${pre}"]`);if(i){fa.querySelectorAll('input[name=canal]').forEach(x=>x.checked=x===i);res()}}}
 })();
@@ -173,13 +192,25 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
  if(main){pintaAhora();setInterval(pintaAhora,30000);document.addEventListener('click',e=>{const b=e.target.closest('.ahora [data-p]');if(!b)return;const p=P[+b.dataset.p],t=ec();ver(p,enVivo(p,t.min,t.dia))})}
  /* página de parrilla */
  const riel=$('#riel');
- if(riel){const tabs=[...document.querySelectorAll('.dias button')],lista=$('#listaDia');let dia=ec().dia;for(let k=0;k<7&&deDia(dia).length<2;k++)dia=dia%7+1;
+ if(riel){const tabs=[...document.querySelectorAll('.dias button')],lista=$('#listaDia');let dia=ec().dia;{const t0=ec();if(!deDia(dia).some(p=>mins(p.h)+p.m>t0.min))for(let k=0;k<7;k++){dia=dia%7+1;if(deDia(dia).length)break}}
+  const DN=['','lunes','martes','miércoles','jueves','viernes','sábado','domingo'],BY=['','MO','TU','WE','TH','FR','SA','SU'];
+  function proximos(n){const t=ec(),out=[];for(let k=0;k<8&&out.length<n;k++){const d=(t.dia-1+k)%7+1;deDia(d).forEach(p=>{if(out.length>=n)return;const fin2=mins(p.h)+p.m;if(k===0&&fin2<=t.min)return;out.push({p,d,k,vivo:k===0&&enVivo(p,t.min,d)})})}return out}
+  function ics(p){const t=ec();let k=0;for(;k<8;k++){const d=(t.dia-1+k)%7+1;if(p.d.includes(d)&&(k>0||mins(p.h)>t.min))break}
+   const ahora=new Date(),f=new Date(ahora.getTime()+k*864e5),ymd=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Guayaquil'}).format(f).replace(/-/g,'');
+   const hh=p.h.replace(':',''),fi=fin(p).replace(':',''),dias=p.d.map(x=>BY[x]).join(',');
+   const txt=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//RCD//Parrilla//ES','BEGIN:VEVENT','UID:'+p.c+'-'+hh+'-'+ymd+'@redcanaldigital.com','DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','DTSTART;TZID=America/Guayaquil:'+ymd+'T'+hh+'00','DTEND;TZID=America/Guayaquil:'+ymd+'T'+fi+'00','RRULE:FREQ=WEEKLY;BYDAY='+dias,'SUMMARY:'+p.p+' · '+CN[p.c][1],'DESCRIPTION:En directo en '+CN[p.c][1]+' (RCD Red Canal Digital).','URL:https://www.youtube.com/channel/'+(YT[p.c]||''),'BEGIN:VALARM','TRIGGER:-PT10M','ACTION:DISPLAY','DESCRIPTION:'+p.p+' empieza en 10 minutos','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));a.download=p.p.normalize('NFD').replace(/[^\w]+/g,'-').toLowerCase()+'.ics';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+  const pa=$('#paAhora');
+  function pintaPA(){if(!pa)return;const l=proximos(3);pa.innerHTML=l.map(({p,d,k,vivo},i)=>{const c=CN[p.c],u=ultimo(p),cuando=vivo?'<span class="vivo-dot"></span> En directo ahora':(i===0?'Próximo · ':'A continuación · ')+(k===0?'hoy':k===1?'mañana':'el '+DN[d])+' '+p.h;
+   return `<article class="pa__item${vivo?' es-vivo':''}${i===0?' pa__item--1':''}" style="--k:${c[2]}"><button type="button" class="pa__img" data-p="${P.indexOf(p)}" aria-label="${vivo?'Ver en directo':'Ver el último programa de'} ${p.p}">${u?`<img src="${RAIZ}img/v/${u.id}-640.webp" alt="" width="640" height="360">`:''}<i aria-hidden="true">▶</i></button><div class="pa__txt"><span class="mono">${cuando}</span><b>${p.p}</b><span class="mono pa__can">CH ${c[0]} · ${c[1]} · ${p.h}–${fin(p)}</span><button type="button" class="pa__cal" data-ics="${P.indexOf(p)}">＋ Añadir a mi calendario</button></div></article>`}).join('')}
+  pintaPA();setInterval(pintaPA,30000);
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-ics]');if(b){e.preventDefault();e.stopPropagation();ics(P[+b.dataset.ics])}},true);
   const pos=m=>((m-14*60)/(9*60)*100);
   function pinta(){const t=ec();tabs.forEach(b=>{const s=+b.dataset.dia===dia;b.setAttribute('aria-selected',s);b.tabIndex=s?0:-1;b.classList.toggle('hoy',+b.dataset.dia===t.dia)});
    riel.querySelectorAll('.riel__fila').forEach(f=>{const c=f.dataset.c;f.querySelector('.riel__pista').innerHTML=deDia(dia).filter(p=>p.c===c).map(p=>{const v=dia===t.dia&&enVivo(p,t.min,dia),pas=dia===t.dia&&mins(p.h)+p.m<=t.min;
     return `<button type="button" class="bloque${v?' es-vivo':''}${pas?' pasado':''}" data-p="${P.indexOf(p)}" style="--i:${P.indexOf(p)%12};left:${pos(mins(p.h))}%;width:${Math.min(p.m,23*60+59-mins(p.h))/(9*60)*100}%"><span class="mono">${v?'<span class="vivo-dot"></span> EN DIRECTO':p.h+'–'+fin(p)}</span><b>${p.p}</b></button>`}).join('')||(()=>{for(let k=1;k<=7;k++){const d=(dia-1+k)%7+1,x=deDia(d).find(p=>p.c===c);if(x)return `<span class="riel__vacio mono">Vuelve el ${['','lunes','martes','miércoles','jueves','viernes','sábado','domingo'][d]} a las ${x.h}</span>`}return ''})();f.classList.toggle('vacia',!deDia(dia).some(p=>p.c===c))});
    const ah=$('#rielAhora');if(dia===t.dia&&t.min>=14*60){ah.style.left=pos(t.min)+'%';ah.style.display='block'}else ah.style.display='none';
-   const l=deDia(dia);lista.innerHTML=l.length?l.map(p=>{const v=dia===t.dia&&enVivo(p,t.min,dia),pas=dia===t.dia&&mins(p.h)+p.m<=t.min,k=CN[p.c];return `<li><button type="button" class="${v?'es-vivo':''}${pas?' pasado':''}" data-p="${P.indexOf(p)}" style="--k:${k[2]}"><span class="mono">${p.h}<br>${fin(p)}</span><span><b>${p.p}</b><span class="mono">${v?'<span class="vivo-dot"></span> En directo ahora':'CH '+k[0]+' · '+k[1]}</span></span><i aria-hidden="true">▶</i></button></li>`}).join(''):'<li class="riel__vacio mono">Sin directos este día.</li>'}
+   const l=deDia(dia);lista.innerHTML=l.length?l.map(p=>{const v=dia===t.dia&&enVivo(p,t.min,dia),pas=dia===t.dia&&mins(p.h)+p.m<=t.min,k=CN[p.c];return `<li><button type="button" class="${v?'es-vivo':''}${pas?' pasado':''}" data-p="${P.indexOf(p)}" style="--k:${k[2]}"><span class="mono">${p.h}<br>${fin(p)}</span><span><b>${p.p}</b><span class="mono">${v?'<span class="vivo-dot"></span> En directo ahora':'CH '+k[0]+' · '+k[1]}</span></span><i aria-hidden="true">▶</i></button><button type="button" class="lista-dia__cal" data-ics="${P.indexOf(p)}" aria-label="Añadir ${p.p} a mi calendario">＋ Calendario</button></li>`}).join(''):'<li class="riel__vacio mono">Sin directos este día.</li>'}
   tabs.forEach(b=>b.addEventListener('click',()=>{dia=+b.dataset.dia;pinta()}));
   document.querySelector('.dias').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;dia=(dia+(e.key==='ArrowRight'?0:5))%7+1;pinta();tabs[dia-1].focus()});
   document.addEventListener('click',e=>{const b=e.target.closest('.parrilla [data-p]');if(!b)return;const p=P[+b.dataset.p],t=ec();ver(p,dia===t.dia&&enVivo(p,t.min,dia))});

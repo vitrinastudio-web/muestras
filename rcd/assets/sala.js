@@ -43,7 +43,7 @@ function arranca() {
     return { v, t };
   };
   const muro = vid(movil ? 'media/sala/muro-m.mp4' : 'media/sala/muro.mp4');
-  const plato = vid(movil ? 'media/sala/sala-m.mp4?v=2' : 'media/sala/sala.mp4?v=2');
+  const plato = vid(movil ? 'media/sala/sala-m.mp4?v=3' : 'media/sala/sala.mp4?v=3');
   const pgm = [vid(), vid()];
   const PGMV = { news: 'pgm-news' };
   const src = k => `media/${PGMV[datos[k].c] || datos[k].v || datos[k].c}${movil ? '-m' : ''}.mp4`;
@@ -85,19 +85,6 @@ vec3 programa(vec2 q){
   vec2 qq=vec2(.05,.03)+q*vec2(.9,.8); qq.x+=(h(vec2(floor(q.y*90.),floor(t*30.)))-.5)*.06*ruido;
   vec3 a=I(tA,qq),b=I(tB,qq);
   vec3 c=mix(a,b,ab);
-  // al entrar en el programa: cortinilla de RCD (logo sobre luz del canal)
-  float id2=smoothstep(.35,.8,dd);
-  if(id2>0.){
-    float ar=(caja[8].x+caja[8].z-caja[1].x)*1.7778/(caja[8].y+caja[8].w-caja[1].y);
-    vec2 lq=(q-vec2(.5,.36))*vec2(ar,1.); float rg=exp(-dot(lq,lq)*2.2);
-    vec3 fondo=vec3(.008)+tinte*rg*.55+tinte*.04;
-    vec2 lu=(q-vec2(.5,.36))/vec2(.26,.26*ar/2.84)+.5;
-    lu.x+=(1.-id2)*.02*sin(lu.y*40.+t*9.);
-    vec4 lg=texture2D(tG,vec2(lu.x,1.-lu.y));
-    float dentroL=step(0.,lu.x)*step(lu.x,1.)*step(0.,lu.y)*step(lu.y,1.);
-    vec3 idn=mix(fondo,lg.rgb,lg.a*dentroL);
-    c=mix(c,idn,id2);
-  }
   float n=h(q*vec2(300.,170.)+floor(t*60.));
   return mix(c,vec3(n),ruido*.65);
 }
@@ -198,6 +185,7 @@ void main(){
   esc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
   const cam = new THREE.Camera();
 
+  let alAire = window.RCDactual || 0;
   let actual = window.RCDactual || 0, tCambio = -9, vivo = false, abObj = 0, enPrevio = -1, tPv = -9;
   const reloj = new THREE.Clock();
   // mesa de realización: el canal elegido entra en PREVIO (verde) y con TAKE pasa a PROGRAMA (rojo)
@@ -214,7 +202,8 @@ void main(){
     abObj = lado; tCambio = reloj.getElapsedTime();
     U.tinte.value.copy(col(k));
     // tras el corte, el previo se queda con lo que salía al aire (como en una mesa real)
-    U.tV.value = pgm[lado ^ 1].t; enPrevio = antes; rotula();
+    U.tV.value = pgm[lado ^ 1].t; enPrevio = antes; alAire = k; rotula();
+    window.RCDui && window.RCDui(k);
   };
   let antes = actual;
   const corta = k => { previo(k, () => setTimeout(() => { take(k); antes = k; }, 420)); };
@@ -235,7 +224,7 @@ void main(){
   pon('pvw', CAJAS[PV][0] + .004, CAJAS[PV][1] + CAJAS[PV][3] + .006, '', 'mv__t--pvw');
   const nom = k => datos[k] ? datos[k].nom.toUpperCase() : '';
   function rotula() {
-    eti.pgm.d.textContent = '● PGM · AL AIRE · ' + nom(actual);
+    eti.pgm.d.textContent = '● PGM · AL AIRE · ' + nom(alAire);
     eti.pvw.d.textContent = 'PVW · ' + (enPrevio >= 0 ? nom(enPrevio) : '—');
   }
   const fmt = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
