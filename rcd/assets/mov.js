@@ -319,9 +319,10 @@
     const mon = document.createElement('div'); mon.className = 'portada__mon';
     real.replaceWith(mon); mon.appendChild(real);
     const pgm = sec.querySelector('.posd'); if (pgm) mon.appendChild(pgm);
-    const IG = { sports: 'sports-ig', star: 'star-ig', yeveya: 'yeveya-ig' };
+    const IG = { sports: 'sports-ig2', star: 'star-ig', yeveya: 'yeveya-ig' };
     if (IG[canal]) { real.innerHTML = `<source media="(max-width:760px)" src="../media/${IG[canal]}-m.mp4"><source src="../media/${IG[canal]}.mp4">`; real.poster = '../media/' + IG[canal] + '.jpg'; real.load(); real.play().catch(() => {}); }
     sec.classList.add('portada--plato');
+    const pc = sec.querySelector(':scope>.pcompleta'); if (pc) mon.appendChild(pc);
     if (innerWidth > 1000) addEventListener('scroll', () => { const y = Math.min(scrollY, innerHeight); mon.style.transform = `translateY(calc(-50% + ${y * -0.08}px)) perspective(1600px) rotateY(${-6 + y * 0.006}deg)`; v.style.transform = `scale(${1.06 + y * 0.0001}) translateY(${y * 0.12}px)`; }, { passive: true });
   })();
 

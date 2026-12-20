@@ -1212,3 +1212,8 @@ body:has(.dias) .visor__id{display:none}
   .portada.portada--plato video.portada__set{position:absolute;height:72vw;min-height:300px;transform:none;box-shadow:none;border-radius:0}
   .portada.portada--plato .portada__mon>video{position:absolute;height:100%;transform:none;box-shadow:none;border-radius:0}
 }
+/* ---------- v26: Sports en resolución nativa y botón dentro del monitor ---------- */
+.portada--sports-plato .portada__mon{aspect-ratio:9/7}
+@media (min-width:1001px){.portada--sports-plato .portada__mon{width:min(40vw,660px);right:clamp(60px,8vw,150px);transform:translateY(-50%) perspective(1600px) rotateY(-9deg)}}
+@media (max-width:1000px){.portada--sports-plato .portada__mon{margin:18px 36px 0}}
+.portada__mon .pcompleta{position:absolute;top:auto;bottom:12px;right:12px;left:auto;z-index:4;min-height:38px;padding:0 12px;font-size:12px}
