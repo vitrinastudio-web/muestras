@@ -348,5 +348,11 @@
     fondo.play().catch(() => {}); mon.querySelector('video').play().catch(() => {});
   })();
 
+  /* ---------- v27: corte de zapping propio al cambiar de canal ---------- */
+  addEventListener('pagereveal', e => {
+    if (!e.viewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const h = document.documentElement; h.classList.add('zap-in'); setTimeout(() => h.classList.remove('zap-in'), 460);
+  });
+
   entraPortada();
 })();
