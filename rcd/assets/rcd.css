@@ -1671,3 +1671,7 @@ body.en-hm .sintonia{opacity:0!important}
 @media (max-width:760px){.pmask{background:#3b3b3b}.portada:has(.pmask)::after{background:linear-gradient(180deg,transparent 30%,rgba(0,0,0,.92) 62%)}}
 body .sangre h2.titular em{font-family:var(--disp)!important;font-style:normal!important;font-weight:inherit!important;font-size:1em!important;line-height:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;background:none!important;padding:0!important;color:var(--k)!important;-webkit-text-stroke:0!important;text-decoration:none!important;display:inline!important;font-variation-settings:normal!important}
 .sangre h2{font-size:clamp(46px,6.6vw,118px)}
+@media (max-width:760px){.pie a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}}
+.sangre--marca .sangre__v{object-position:50% 18%}
+.sangre--marca::before{background:linear-gradient(180deg,rgba(5,5,7,.5) 0%,rgba(5,5,7,0) 24%,rgba(5,5,7,.55) 44%,#050507 64%),linear-gradient(90deg,rgba(5,5,7,.6),rgba(5,5,7,0) 60%)}
+.hm~.ident{display:none!important}

@@ -41,7 +41,7 @@ function arranca() {
   ];
   const geo = new THREE.ExtrudeGeometry(piezas, { depth: .09, bevelEnabled: true, bevelThickness: .025, bevelSize: .016, bevelSegments: 8, curveSegments: 24 });
   geo.translate(-.5, -.5, -.08);
-  const blanco = new THREE.MeshPhysicalMaterial({ color: '#f7f6f3', roughness: .28, metalness: 0, clearcoat: 1, clearcoatRoughness: .08, sheen: .3 });
+  const blanco = new THREE.MeshPhysicalMaterial({ color: '#eeece8', roughness: .16, metalness: 0, clearcoat: 1, clearcoatRoughness: .03, envMapIntensity: 1.6 });
   const marca = new THREE.Group(); esc.add(marca);
   const cuerpo = new THREE.Mesh(geo, blanco); marca.add(cuerpo);
 
@@ -49,14 +49,17 @@ function arranca() {
   const R = .158;
   const vid = document.createElement('video'); Object.assign(vid, { muted: true, loop: true, playsInline: true, autoplay: true, crossOrigin: 'anonymous' }); vid.setAttribute('playsinline', '');
   const vtex = new THREE.VideoTexture(vid); vtex.colorSpace = THREE.SRGBColorSpace;
-  const pant = new THREE.Mesh(new THREE.CircleGeometry(R, 96), new THREE.MeshBasicMaterial({ map: vtex, toneMapped: false }));
-  pant.position.z = .02; marca.add(pant);
-  // recorte 16:9 → círculo: escalar la UV para que el vídeo llene el disco sin deformarse
-  const uv = pant.geometry.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setX(i, .5 + (uv.getX(i) - .5) * (9 / 16));
-  const aro = new THREE.Mesh(new THREE.TorusGeometry(R + .006, .012, 24, 128), new THREE.MeshPhysicalMaterial({ color: '#2f6bff', roughness: .25, metalness: .2, clearcoat: 1, emissive: '#2f6bff', emissiveIntensity: .6 }));
-  aro.position.z = .03; marca.add(aro);
-  const cupula = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 32, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .02, metalness: 0, transmission: 1, thickness: .05, ior: 1.4, clearcoat: 1, transparent: true, opacity: .35 }));
-  cupula.rotation.x = Math.PI / 2; cupula.scale.z = .35; cupula.position.z = .03; marca.add(cupula);
+  // la pantalla: el hueco cuadrado de la marca es la tele; el canal lo llena entero
+  const L = B - A - .012, sp = new THREE.Shape(), q = .035, h0 = -L / 2;
+  sp.moveTo(h0 + q, h0); sp.lineTo(-h0 - q, h0); sp.quadraticCurveTo(-h0, h0, -h0, h0 + q); sp.lineTo(-h0, -h0 - q); sp.quadraticCurveTo(-h0, -h0, -h0 - q, -h0); sp.lineTo(h0 + q, -h0); sp.quadraticCurveTo(h0, -h0, h0, -h0 - q); sp.lineTo(h0, h0 + q); sp.quadraticCurveTo(h0, h0, h0 + q, h0);
+  const pg = new THREE.ShapeGeometry(sp, 24);
+  { const uv = pg.attributes.uv, po = pg.attributes.position; for (let i = 0; i < uv.count; i++) { const u = po.getX(i) / L + .5, v = po.getY(i) / L + .5; uv.setXY(i, .5 + (u - .5) * (9 / 16), v); } }
+  const pant = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: vtex, toneMapped: false }));
+  const cx = (A + B) / 2 - .5; pant.position.set(cx, -cx, -.035); marca.add(pant);
+  // cristal de la pantalla: reflejo de estudio por encima del vídeo
+  const vidrio = new THREE.Mesh(pg, new THREE.MeshPhysicalMaterial({ color: '#ffffff', roughness: .04, metalness: 0, transparent: true, opacity: .14, clearcoat: 1, clearcoatRoughness: .02 }));
+  vidrio.position.set(cx, -cx, -.03); marca.add(vidrio);
+  const aro = { material: { color: new THREE.Color(), emissive: new THREE.Color() } };
 
   /* sombra de contacto suave (un disco con degradado) */
   const sc = document.createElement('canvas'); sc.width = sc.height = 128; const g = sc.getContext('2d'); const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(0,0,0,.55)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
@@ -96,12 +99,12 @@ function arranca() {
     const c = CAN[k]; sec.style.setProperty('--hk', c.k);
     CAN.forEach((x, j) => { x.b.classList.toggle('on', j === k); x.b.setAttribute('aria-pressed', j === k); });
     $('#hmCh').textContent = 'CH 0' + (k + 1);
-    const nom = $('#hmNom'); nom.textContent = c.n; if (!quieto && nom.animate) nom.animate([{ clipPath: 'inset(0 100% 0 0)', transform: 'translateX(-12px)' }, { clipPath: 'inset(0 0 0 0)', transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.7,0,.2,1)' });
+    const nom = $('#hmNom'); nom.textContent = c.n; if (!quieto && nom.animate) nom.animate([{ opacity: .35, transform: 'translateX(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 550, easing: 'cubic-bezier(.7,0,.2,1)' });
     const u = ultimo(c.c), pr = proximo(c.c), lt = $('.hm__lt');
     $('#hmProg').textContent = u ? u.p : 'Yeveya Producciones';
     $('#hmTit').textContent = u ? u.t : 'Producimos tu programa, tu evento y tu marca.';
     $('#hmProx').textContent = pr ? (pr.vivo ? '● ' : 'Próximo · ') + pr.p.p + ' · ' + pr.cuando : 'A la carta en YouTube';
-    if (!quieto && lt.animate) lt.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0)' }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    if (!quieto && lt.animate) lt.animate([{ opacity: .35, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)' });
     $('#hmIr').href = c.url; $('#hmIr span').textContent = 'Entrar a ' + c.n;
     aro.material.color.set(c.k); aro.material.emissive.set(c.k); halo.color.set(c.k);
   };
