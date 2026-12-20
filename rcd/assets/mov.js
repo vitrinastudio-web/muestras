@@ -110,5 +110,39 @@
     io.observe(aud);
   }
 
+  /* ---------- marco PGM: código de tiempo y recogida al bajar ---------- */
+  if (portada) {
+    const tc = $('.posd__tc', portada);
+    if (tc) {
+      const f = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+      const t0 = performance.now();
+      const tick = () => { const fr = String(Math.floor((performance.now() - t0) / 1000 * 30) % 30).padStart(2, '0'); tc.textContent = f.format(new Date()) + ':' + fr; if (!quieto) requestAnimationFrame(tick) };
+      quieto ? setInterval(tick, 1000) : tick();
+    }
+    if (!quieto && matchMedia('(min-width:761px)').matches) {
+      let raf = 0;
+      const pinta = () => { raf = 0; const r = portada.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height * .6))); portada.style.setProperty('--ps', p.toFixed(3)) };
+      addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(pinta) }, { passive: true }); pinta();
+    }
+  }
+
+  /* ---------- superficie táctil: monitores que reaccionan al cursor ---------- */
+  if (!quieto && matchMedia('(hover:hover)').matches) {
+    const SEL = '.otro--mon, .ct, .rv, .nw--1, .caso__v, .enset__v, .pa__item';
+    const ata = el => {
+      if (el.dataset.tactil) return; el.dataset.tactil = 1; el.classList.add('tactil');
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty('--gx', x * 100 + '%'); el.style.setProperty('--gy', y * 100 + '%'); el.style.setProperty('--go', 1);
+        animate(el, { rotateY: (x - .5) * 9, rotateX: (.5 - y) * 7, scale: 1.015, duration: 380, ease: 'out(3)', composition: 'replace' });
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--go', 0); animate(el, { rotateY: 0, rotateX: 0, scale: 1, ease: muelle, duration: 900 }) });
+    };
+    const barre = () => $$(SEL).forEach(ata); barre();
+    if (rej) rej.addEventListener('pintada', barre);
+    const pa = $('#paAhora'); if (pa) new MutationObserver(barre).observe(pa, { childList: true });
+    $$('.rejilla, .otros, .casos').forEach(c => { c.style.perspective = '1100px' });
+  }
+
   entraPortada();
 })();

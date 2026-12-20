@@ -877,3 +877,17 @@ body{transition:background-color .4s}
 @media (max-width:760px){.aud__fila{grid-template-columns:1fr;gap:6px}.aud__pista{height:38px}.aud__val{font-size:14px}.aud__tabs button{font-size:12px;padding:9px 10px}}
 html.mov .portada h1{opacity:0}
 @media (prefers-reduced-motion:reduce){html.mov .portada h1{opacity:1}}
+/* marco PGM en cada portada: el vídeo es la señal al aire y al bajar se recoge en un monitor */
+.posd{position:absolute;z-index:3;top:clamp(78px,8vw,104px);right:clamp(16px,3vw,40px);display:flex;gap:10px;align-items:center;font:600 12px/1 var(--mono);letter-spacing:.06em;color:#fff;pointer-events:none}
+.posd>span{background:rgba(0,0,0,.62);padding:7px 9px;backdrop-filter:blur(6px)}
+.posd__pgm i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2d2d;margin-right:7px;vertical-align:0;animation:tally 1.6s steps(2) infinite}
+.posd__pgm{border-left:3px solid var(--c)}
+@keyframes tally{50%{opacity:.25}}
+@media (min-width:761px){
+ .portada video{transform:translateY(calc(var(--ps,0)*6%)) scale(calc(1 - var(--ps,0)*.12));border-radius:calc(var(--ps,0)*14px);box-shadow:0 0 0 calc(var(--ps,0)*2px) var(--c),0 30px 80px rgba(0,0,0,calc(var(--ps,0)*.6));
+  -webkit-mask:linear-gradient(90deg,rgba(0,0,0,var(--ps,0)) 0,#000 34%);mask:linear-gradient(90deg,rgba(0,0,0,var(--ps,0)) 0,#000 34%);transition:none}
+}
+@media (max-width:760px){.posd{top:74px;bottom:auto;right:12px;font-size:10px}.posd__tc{display:none}}
+/* superficie táctil: monitores y carteles reaccionan al cursor */
+.tactil{transform-style:preserve-3d;will-change:transform;position:relative}
+.tactil::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:var(--go,0);transition:opacity .3s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 45%);mix-blend-mode:screen;z-index:2}
