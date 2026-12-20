@@ -48,7 +48,7 @@ function arranca() {
   const PGMV = movil ? { news: 'pgm-news' } : { news: 'pgm-news', sports: 'sports-ig' };
   const src = k => `media/${PGMV[datos[k].c] || datos[k].v || datos[k].c}${movil ? '-m' : ''}.mp4`;
   let lado = 0;
-  const buceo = !quieto && innerWidth > 1080;
+  const buceo = !quieto && innerWidth > 1080 && !document.querySelector('.hm');
   let dest = null;
   const destino = () => { if (!dest) { dest = vid('media/destino.mp4'); dest.v.play().catch(() => {}); U.tD.value = dest.t; } };
 
@@ -262,7 +262,7 @@ void main(){
       zap.classList.add('quieto'); window.RCDponer && window.RCDponer(k, true);
     });
   }
-  const tit = zap.querySelector('h1');
+  const tit = zap.querySelector('h1, h2');
   const coloca = () => {
     const zr = zap.getBoundingClientRect(), tr0 = tit ? tit.getBoundingClientRect() : null;
     const tR = tr0 ? { left: tr0.left - zr.left, right: tr0.right - zr.left, top: tr0.top - zr.top, bottom: tr0.bottom - zr.top } : null;

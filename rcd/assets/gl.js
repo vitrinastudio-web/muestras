@@ -281,7 +281,7 @@ function arranca() {
   const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.pow(1 - x, 3);
   const mira = new THREE.Vector3();
   // scroll: la cámara se mete en el monitor del canal activo mientras «Lo último» sube como un telón
-  const buceo = !quieto && innerWidth > 1080;
+  const buceo = !quieto && innerWidth > 1080 && !document.querySelector('.hm');
   if (buceo) raiz.classList.add('gl-buceo');
   const objetivo = new THREE.Vector3(), dentro = new THREE.Vector3(), normal = new THREE.Vector3();
   let objK = -1, objP = null;
