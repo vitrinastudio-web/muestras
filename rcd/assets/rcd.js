@@ -99,7 +99,7 @@ if(rej){const C=document.body.dataset.canal;const lista=V.filter(v=>v.c===C&&!v.
  function pinta(){const l=filtra();let k;if(MODO){k=Math.min(n===9?CUANTOS[MODO]:n,l.length)}else{k=Math.min(n,l.length);if(k>3&&innerWidth>640)k=3+3*Math.floor((k-3)/3)}
   rej.className='rejilla'+(MODO?' rejilla--'+MODO:'');
   rej.innerHTML=l.length?(MODO==='news'?'<div class="nw__col1">'+R.news(l[0],0)+'</div><div class="nw__col2"><span class="nw__cab mono">Últimas emisiones</span>'+l.slice(1,k).map((v,i)=>R.news(v,i+1)).join('')+'</div>':l.slice(0,k).map((v,i)=>MODO?R[MODO](v,i):ep(v,'',i)).join('')):'<p class="vacio">No hay episodios con ese filtro.</p>';
-  const m=$('#mas');if(m)m.hidden=l.length<=k||MODO==='cartel'}
+  const m=$('#mas');if(m)m.hidden=l.length<=k||MODO==='cartel';rej.dispatchEvent(new Event('pintada'))}
  $$('.filtros button').forEach(b=>b.addEventListener('click',()=>{prog=b.dataset.p;n=9;$$('.filtros button').forEach(x=>x.setAttribute('aria-pressed',x===b));pinta()}));
  $$('.equipos button,.clasico__lado').forEach(b=>b.addEventListener('click',()=>{equipo=equipo===b.dataset.e?null:b.dataset.e;$$('.equipos button,.clasico__lado').forEach(x=>x.setAttribute('aria-pressed',x.dataset.e===equipo));n=9;pinta();if(b.classList.contains('clasico__lado'))$('#episodios').scrollIntoView({behavior:quieto?'auto':'smooth'})}));
  $('#mas')&&$('#mas').addEventListener('click',()=>{n=(n===9&&MODO?CUANTOS[MODO]:n)+9;pinta()});

@@ -1,0 +1,114 @@
+/* Movimiento propio de cada canal (anime.js 4) + gráfico de audiencia de Anúnciate.
+   Cada canal se mueve como su formato de televisión:
+   Sports = marcador que voltea, News = rótulo que barre, Entertainment = cartel de bombillas, Star Pride = portada de revista. */
+(function () {
+  const A = window.anime;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  if (!A || !A.animate) { document.documentElement.classList.remove('mov'); return; }
+  const { animate, stagger, createSpring, splitText, createTimeline } = A;
+  const muelle = createSpring ? createSpring({ stiffness: 140, damping: 13 }) : 'out(4)';
+
+  const portada = $('.portada');
+  const canal = portada ? (portada.className.match(/portada--(\w+)/) || [])[1] : null;
+
+  /* ---------- portadas ---------- */
+  function entraPortada() {
+    document.documentElement.classList.remove('mov');
+    if (!portada || quieto) return;
+    const h1 = $('h1', portada); if (!h1) return;
+    h1.setAttribute('aria-label', h1.textContent.trim());
+    const sp = splitText ? splitText(h1, { words: { wrap: 'clip' }, chars: true }) : null;
+    if (sp && sp.words) sp.words.forEach(w => { w.style.whiteSpace = 'nowrap' });
+    const letras = sp ? sp.chars : [h1];
+    const tl = createTimeline({ defaults: { ease: 'out(4)' } });
+    if (canal === 'sports') {
+      // marcador: cada letra voltea desde arriba, de una en una
+      tl.add(letras, { rotateX: [-95, 0], y: ['-40%', '0%'], opacity: [0, 1], duration: 620, delay: stagger(28) })
+        .add($$('.chip-c, .portada__pie', portada), { x: [-40, 0], opacity: [0, 1], duration: 500, delay: stagger(90) }, '-=380');
+    } else if (canal === 'news') {
+      // rótulo: barra roja que barre y destapa el titular
+      const barra = document.createElement('i'); barra.className = 'barre'; h1.style.position = 'relative'; h1.appendChild(barra);
+      tl.add(barra, { scaleX: [0, 1], duration: 420, ease: 'inOut(3)' })
+        .add(letras, { opacity: [0, 1], duration: 10, delay: stagger(6) })
+        .add(barra, { scaleX: [1, 0], transformOrigin: ['100% 50%', '100% 50%'], duration: 420, ease: 'inOut(3)' }, '-=40')
+        .add($$('.chip-c, .portada__pie', portada), { y: [18, 0], opacity: [0, 1], duration: 450, delay: stagger(80) }, '-=200');
+    } else if (canal === 'ent') {
+      // cartel de bombillas: las letras se encienden con parpadeo
+      tl.add(letras, { opacity: [{ to: .15, duration: 60 }, { to: 1, duration: 60 }, { to: .4, duration: 60 }, { to: 1, duration: 120 }], delay: stagger(40, { from: 'random' }) })
+        .add($$('.chip-c, .portada__pie', portada), { scale: [.92, 1], opacity: [0, 1], duration: 700, ease: muelle, delay: stagger(90) }, '-=300');
+    } else if (canal === 'star') {
+      // portada de revista: letras que caen con un giro y rebotan
+      tl.add(letras, { y: ['-110%', '0%'], rotate: () => [A.utils.random(-14, 14), 0], opacity: [0, 1], ease: muelle, duration: 900, delay: stagger(35, { from: 'center' }) })
+        .add($$('.chip-c, .portada__pie', portada), { y: [24, 0], opacity: [0, 1], duration: 600, delay: stagger(90) }, '-=500');
+    } else if (canal === 'yeveya') {
+      // productora: obturador
+      tl.add(letras, { clipPath: ['inset(0 0 100% 0)', 'inset(0 0 0% 0)'], duration: 700, delay: stagger(22) })
+        .add($$('.chip-c, .portada__pie', portada), { opacity: [0, 1], y: [16, 0], duration: 500, delay: stagger(80) }, '-=400');
+    }
+  }
+
+  /* ---------- rejilla de episodios ---------- */
+  const rej = $('.rejilla');
+  let primera = true;
+  function animaRejilla() {
+    if (!rej || quieto) return;
+    const m = (rej.className.match(/rejilla--(\w+)/) || [])[1];
+    const op = { duration: 650, ease: 'out(4)' };
+    if (m === 'jornada') {
+      animate($$('.jr', rej), { x: [-60, 0], opacity: [0, 1], ...op, delay: stagger(45) });
+    } else if (m === 'news') {
+      const lead = $('.nw--1', rej);
+      if (lead) animate($('img', lead) || lead, { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'], duration: 700, ease: 'inOut(3)' });
+      const rot = $('.nw__rot', rej); if (rot) animate(rot, { scaleX: [0, 1], transformOrigin: ['0% 50%', '0% 50%'], duration: 500, delay: 450, ease: 'out(4)' });
+      animate($$('.nw:not(.nw--1)', rej), { y: [16, 0], opacity: [0, 1], ...op, delay: stagger(60, { start: 300 }) });
+    } else if (m === 'cartel') {
+      animate($$('.ct', rej), { scale: [.86, 1], rotate: () => [A.utils.random(-5, 5), 0], opacity: [0, 1], ease: muelle, duration: 900, delay: stagger(55) });
+    } else if (m === 'revista') {
+      animate($$('.rv', rej), { y: [50, 0], rotate: (el, i) => [i % 2 ? 3 : -3, 0], opacity: [0, 1], ease: muelle, duration: 1000, delay: stagger(70) });
+    } else {
+      animate($$('.ep', rej), { y: [24, 0], opacity: [0, 1], ...op, delay: stagger(50) });
+    }
+  }
+  if (rej) {
+    rej.addEventListener('pintada', () => { if (!primera) animaRejilla() });
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { primera = false; animaRejilla(); io.disconnect() } }, { threshold: .15 });
+    io.observe(rej);
+  }
+
+  /* ---------- tabla de programación ---------- */
+  $$('.pgs').forEach(t => {
+    const io = new IntersectionObserver(es => { if (!es[0].isIntersecting || quieto) return; io.disconnect();
+      animate($$('.pg', t), { x: canal === 'news' ? [40, 0] : [-40, 0], opacity: [0, 1], duration: 600, ease: 'out(4)', delay: stagger(70) }) }, { threshold: .2 });
+    io.observe(t);
+  });
+
+  /* ---------- gráfico de audiencia (Anúnciate) ---------- */
+  const aud = $('#aud');
+  if (aud) {
+    const D = JSON.parse(aud.dataset.aud), caja = $('.aud__filas', aud);
+    const fmt = (m, v) => m === 'ds' ? v + (v === 1 ? ' directo' : ' directos') : v >= 1000 ? (v / 1000).toLocaleString('es-EC', { maximumFractionDigits: 1 }) + ' mil' : v.toLocaleString('es-EC');
+    const filas = D.map(d => {
+      const f = document.createElement('div'); f.className = 'aud__fila';
+      f.innerHTML = `<span class="aud__nom">${d.nom}</span><span class="aud__pista"><i class="aud__barra" style="background:${d.k}"></i><b class="aud__val">0</b></span>`;
+      caja.appendChild(f); return { d, barra: $('.aud__barra', f), val: $('.aud__val', f), pista: $('.aud__pista', f) };
+    });
+    let metrica = 'seg';
+    function dibuja(m) {
+      metrica = m; const max = Math.max(...D.map(d => d[m])) || 1;
+      caja.setAttribute('aria-label', 'Audiencia por canal: ' + D.map(d => d.nom + ' ' + fmt(m, d[m])).join(', '));
+      filas.forEach(({ d, barra, val, pista }, i) => {
+        const o = { w: parseFloat(barra.style.width) || 0, n: 0 }, w = Math.max(1.5, 100 * d[m] / max);
+        animate(o, { w, n: d[m], duration: quieto ? 0 : 900, delay: quieto ? 0 : i * 90, ease: muelle,
+          onUpdate: () => { barra.style.width = Math.max(0, o.w) + '%'; val.textContent = fmt(m, Math.round(o.n));
+            const fuera = barra.offsetWidth < val.offsetWidth + 24; val.classList.toggle('aud__val--fuera', fuera); val.style.left = fuera ? (barra.offsetWidth + 10) + 'px' : '12px' } });
+      });
+    }
+    $$('.aud__tabs button', aud).forEach(b => b.addEventListener('click', () => {
+      $$('.aud__tabs button', aud).forEach(x => x.setAttribute('aria-selected', x === b)); dibuja(b.dataset.m) }));
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { io.disconnect(); dibuja(metrica) } }, { threshold: .3 });
+    io.observe(aud);
+  }
+
+  entraPortada();
+})();

@@ -856,3 +856,24 @@ body{transition:background-color .4s}
 .gl-buceo #contenido>section.papel,.gl-buceo .zap~section.papel{background:var(--papel)}.gl-buceo #contenido>section.anun,.gl-buceo .zap~section.anun{background:var(--c)}
 .gl-buceo .zap+section::before{content:"";position:absolute;left:0;right:0;top:-50vh;height:50vh;background:linear-gradient(rgba(6,6,8,0),#060608 92%);pointer-events:none}
 #aire-sec{padding-top:clamp(28px,3vw,48px)}
+/* movimiento de portadas (anime.js) */
+.portada h1 .barre{position:absolute;inset:-.04em -.1em;background:var(--c);transform:scaleX(0);transform-origin:0 50%;z-index:2;pointer-events:none}
+.portada h1{perspective:600px}
+/* gráfico de audiencia */
+.aud{margin:clamp(24px,3vw,40px) 0 clamp(40px,5vw,72px);padding:clamp(20px,2.6vw,36px);border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02)}
+.aud__cab{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.aud__cab>.mono{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue)}
+.aud__tabs{display:flex;gap:6px;flex-wrap:wrap}
+.aud__tabs button{font:600 13px/1 var(--disp);padding:10px 14px;border:1px solid rgba(255,255,255,.16);background:none;color:var(--suave);cursor:pointer;transition:background .25s,color .25s}
+.aud__tabs button[aria-selected=true]{background:#fff;color:#000;border-color:#fff}
+.aud__filas{display:flex;flex-direction:column;gap:14px;margin-top:8px}
+.aud__fila{display:grid;grid-template-columns:clamp(150px,18vw,230px) 1fr;align-items:center;gap:16px}
+.aud__nom{font-family:var(--disp);font-weight:800;font-size:clamp(22px,2.2vw,30px);font-variation-settings:"wdth" 62;text-transform:uppercase;line-height:1}
+.aud__pista{position:relative;height:46px;background:rgba(255,255,255,.04)}
+.aud__barra{position:absolute;inset:0 auto 0 0;width:0}
+.aud__val{position:absolute;top:50%;transform:translateY(-50%);left:12px;font:600 16px/1 var(--mono);color:#000;white-space:nowrap}
+.aud__val--fuera{color:#fff}
+.aud__fuente{font-size:12px;color:var(--tenue);margin-top:14px}
+@media (max-width:760px){.aud__fila{grid-template-columns:1fr;gap:6px}.aud__pista{height:38px}.aud__val{font-size:14px}.aud__tabs button{font-size:12px;padding:9px 10px}}
+html.mov .portada h1{opacity:0}
+@media (prefers-reduced-motion:reduce){html.mov .portada h1{opacity:1}}
