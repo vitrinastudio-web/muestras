@@ -694,3 +694,4 @@ body{transition:background-color .4s}
 .mono{font-family:var(--disp);font-weight:600;font-variation-settings:"wdth" 100;letter-spacing:.045em}
 .zap__osd .mono,.ep__dur,.ep__dur.mono{font-family:var(--mono);font-weight:500;font-variation-settings:normal}
 .ep__meta,.chip-c,.ahora__link{font-family:var(--disp);font-weight:500;font-variation-settings:"wdth" 100;letter-spacing:.01em}
+@media (max-width:1080px) and (min-width:761px){ .zap__txt{padding-bottom:88px} }
