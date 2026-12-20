@@ -104,7 +104,7 @@ void main(){
   cen=mix(cen,tk.xy+(cen-a0)/tk.zw,cp); win/=mix(vec2(1.),tk.zw,cp);
   vec2 c7v=tk.xy+(c7-a0)/tk.zw; vec2 b7v=b7.zw/tk.zw;
   float kE=min(b7v.x/win.x,b7v.y/win.y)*.985;
-  float e=dd; float k=exp(mix(0.,log(kE),e));
+  float e=dd*.62; float k=exp(mix(0.,log(kE),e));
   vec2 c=mix(cen,c7v,smoothstep(0.,.75,e));
   win*=k;
   vec2 pq=c+(fr-.5)*win;
@@ -112,7 +112,7 @@ void main(){
 
   vec3 raw=vivoP>.5?I(tP,clamp(pq,0.,1.)):I(tPf,clamp(pq,0.,1.));
   // el vídeo llega ya limpio: pantallas en negro y sin derrame verde (recorte hecho fuera, a resolución completa)
-  vec3 col=sinRGB(raw);
+  vec3 col=sinRGB(raw)*.07;
   float fuera=max(smoothstep(.985,1.06,pq.y),smoothstep(.015,-.06,pq.y));
   vec3 m=I(tM,p);
   float msk=m.r; float id=floor(m.g*255./16.+.5)-1.;
@@ -124,7 +124,7 @@ void main(){
   vec3 lp=sinRGB((I(tA,vec2(.5))*(1.-ab)+I(tB,vec2(.5))*ab+I(tA,vec2(.3,.4))*(1.-ab)+I(tB,vec2(.7,.6))*ab)*.5);
   float L=I(tL,p).r;
   vec3 luz=(lm*.25+lp*1.1+sinRGB(tinte)*flash*.7);
-  col+=L*luz*3.2*(1.-dd*.6);
+  col+=L*luz*1.6*(1.-dd*.6);
 
   vec2 g0b=caja[1].xy, g1b=caja[8].xy+caja[8].zw;
   vec2 bq=(p-g0b)/(g1b-g0b);
@@ -224,7 +224,7 @@ void main(){
   pon('pvw', CAJAS[PV][0] + .004, CAJAS[PV][1] + CAJAS[PV][3] + .006, '', 'mv__t--pvw');
   const nom = k => datos[k] ? datos[k].nom.toUpperCase() : '';
   function rotula() {
-    eti.pgm.d.textContent = '● PGM · AL AIRE · ' + nom(alAire);
+    eti.pgm.d.textContent = '● PGM · ' + nom(alAire);
     eti.pvw.d.textContent = 'PVW · ' + (enPrevio >= 0 ? nom(enPrevio) : '—');
   }
   const fmt = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });

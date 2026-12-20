@@ -1,3 +1,21 @@
+/* ---------- v29: el «EN VIVO» solo es verdad dentro del horario real (hora de Ecuador) ---------- */
+window.RCDestado = function (c) {
+  const P = (window.RCD_P || []).filter(p => p.c === c);
+  if (c === 'yeveya') return { vivo: false, rec: true, txt: 'REC · EN RODAJE' };
+  if (!P.length) return { vivo: false, txt: 'A LA CARTA' };
+  const f = new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Guayaquil', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+  const g = t => (f.find(x => x.type === t) || {}).value;
+  const dia = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(g('weekday')) + 1, ahora = (+g('hour') % 24) * 60 + +g('minute');
+  const mi = h => +h.slice(0, 2) * 60 + +h.slice(3);
+  const v = P.find(p => p.d.includes(dia) && ahora >= mi(p.h) && ahora < mi(p.h) + p.m);
+  if (v) return { vivo: true, txt: 'EN VIVO · ' + v.p.toUpperCase() };
+  const DN = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM'];
+  for (let k = 0; k < 8; k++) { const d = (dia - 1 + k) % 7 + 1;
+    const l = P.filter(p => p.d.includes(d) && (k > 0 || mi(p.h) > ahora)).sort((a, b) => mi(a.h) - mi(b.h));
+    if (l.length) return { vivo: false, txt: 'PRÓXIMO · ' + (k === 0 ? 'HOY' : k === 1 ? 'MAÑANA' : DN[d - 1]) + ' ' + l[0].h };
+  }
+  return { vivo: false, txt: 'A LA CARTA' };
+};
 /* Movimiento propio de cada canal (anime.js 4) + gráfico de audiencia de Anúnciate.
    Cada canal se mueve como su formato de televisión:
    Sports = marcador que voltea, News = rótulo que barre, Entertainment = cartel de bombillas, Star Pride = portada de revista. */
@@ -218,11 +236,11 @@
     let mo, pend = false;
     const pliega = () => {
       mo && mo.disconnect();
-      const vac = [...riel.querySelectorAll('.riel__fila.vacia')];
+      const vac = [...riel.querySelectorAll('.riel__fila.vacia[data-c=news]')];
       riel.querySelectorAll('.riel__fila.plegada:not(.vacia)').forEach(f => f.classList.remove('plegada'));
       vac.forEach(f => { if (!f.classList.contains('plegada')) f.classList.add('plegada'); });
       mira();
-      if (!vac.length) { nota.hidden = true; return; }
+      nota.hidden = true; return;
       nota.hidden = false;
       nota.innerHTML = vac.filter(f => f.dataset.c !== 'news').map(f => {
         const n = f.querySelector('.riel__can').lastChild.textContent.trim();
@@ -312,9 +330,10 @@
     if (!sec || !document.body.dataset.raiz) return;
     const real = sec.querySelector(':scope>video'); if (!real) return;
     const IG = { sports: 'sports-ig2', star: 'star-ig' };
-    if (IG[canal]) { const V = { sports: 'sports-v', star: 'star-v' }; real.innerHTML = `<source media="(max-width:760px)" src="../media/${V[canal]}.mp4"><source src="../media/${IG[canal]}.mp4">`; real.poster = '../media/' + IG[canal] + '.jpg'; real.load(); real.play().catch(() => {}); }
+    { const movil = matchMedia('(max-width:760px)').matches, des = IG[canal] || (canal === 'yeveya' ? 'reel-yeveya' : canal);
+      if ((movil && sec.classList.contains('portada--' + canal)) || IG[canal]) { real.innerHTML = `<source media="(max-width:760px)" src="../media/${canal}-v.mp4"><source src="../media/${des}.mp4">`; real.poster = '../media/' + (movil ? canal + '-v' : des) + '.jpg'; real.load(); real.play().catch(() => {}); } }
     sec.classList.add('portada--tv', 'portada--tv-' + canal);
-    if (!sec.querySelector('.tvg')) sec.insertAdjacentHTML('beforeend', '<div class="tvg" aria-hidden="true"><div class="tvg__grano"></div><div class="tvg__vivo"><i></i>EN VIVO</div></div>');
+    if (!sec.querySelector('.tvg')) { const E = window.RCDestado(canal === 'productora' ? 'yeveya' : canal); sec.insertAdjacentHTML('beforeend', `<div class="tvg" aria-hidden="true"><div class="tvg__grano"></div><div class="tvg__vivo${E.vivo ? ' es-vivo' : E.rec ? ' es-rec' : ''}"><i></i>${E.txt}</div></div>`); }
     requestAnimationFrame(() => setTimeout(() => sec.classList.add('tv-on'), 250));
   })();
 
@@ -340,12 +359,6 @@
     fondo.play().catch(() => {}); mon.querySelector('video').play().catch(() => {});
   })();
 
-  /* ---------- v27: corte de zapping propio al cambiar de canal ---------- */
-  addEventListener('pagereveal', e => {
-    if (!e.viewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const h = document.documentElement; h.classList.add('zap-in'); setTimeout(() => h.classList.remove('zap-in'), 460);
-  });
-
   /* ---------- v27: móvil, la tele vertical: cada deslizamiento es un cambio de canal ---------- */
   (() => {
     const tv = $('.tv'); if (!tv || !matchMedia('(max-width:760px)').matches) return;
@@ -367,6 +380,7 @@
     };
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) pon(+e.target.dataset.i); }), { root: tv.querySelector('.tv__feed'), threshold: [.6] });
     cans.forEach(c => io.observe(c)); pon(0);
+    cans.forEach(c => { const E = window.RCDestado(c.dataset.c), b = c.querySelector('.tv__vivo'); if (!b) return; b.classList.add(E.vivo ? 'es-vivo' : E.rec ? 'es-rec' : 'no-vivo'); b.innerHTML = `<i></i>${E.txt}` + (E.vivo || E.rec ? '<b class="tv__tc">00:00:00</b>' : ''); });
     const tcs = [...tv.querySelectorAll('.tv__tc')];
     setInterval(() => { const s = Math.floor((performance.now() - t0) / 1000), f = Math.floor((performance.now() - t0) / 33.3) % 30;
       const z = n => String(n).padStart(2, '0'); const txt = `${z(Math.floor(s / 60) % 60)}:${z(s % 60)}:${z(f)}`; tcs.forEach(t => t.textContent = txt); }, 100);

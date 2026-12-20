@@ -1348,3 +1348,35 @@ body:not(:has(.zap)) .visor{display:none!important}
   .casos .caso__t p{font-size:14px;margin-top:8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 .riel__fila[data-c=news]{display:none!important}
+/* ---------- v29: firma del cambio de canal: rótulo OSD de tele, en verde fósforo ---------- */
+html.zap-in::before{content:attr(data-osd);position:fixed;z-index:10000;pointer-events:none;top:clamp(136px,17vh,180px);right:clamp(18px,4vw,64px);
+  font-family:var(--mono);font-weight:500;font-size:clamp(22px,3.4vw,58px);letter-spacing:.06em;white-space:pre;color:#8dff7a;
+  text-shadow:0 0 14px rgba(141,255,122,.55),0 0 2px #8dff7a;animation:osd 1.1s linear forwards}
+@keyframes osd{0%{opacity:0}6%{opacity:1}12%{opacity:.35}16%,78%{opacity:1}100%{opacity:0}}
+/* ---------- v29: estado real del canal ---------- */
+.tvg__vivo:not(.es-vivo) i,.tv__vivo:not(.es-vivo) i{background:rgba(255,255,255,.45);box-shadow:none}
+.tvg__vivo.es-rec i,.tv__vivo.es-rec i{background:#ff2d2d;box-shadow:0 0 12px #ff2d2d}
+.tvg__vivo.es-vivo i,.tv__vivo.es-vivo i{animation:vivoLatido 1.4s ease-in-out infinite}
+@keyframes vivoLatido{50%{opacity:.35}}
+/* ---------- v29: parrilla con todas las filas: la fila sin emisión dice cuándo vuelve ---------- */
+.riel__fila.vacia .riel__vacio{left:10px;right:10px;top:8px;bottom:8px;transform:none;display:flex;align-items:center;padding:0 16px;
+  border:1px dashed color-mix(in srgb,var(--k) 55%,transparent);background:color-mix(in srgb,var(--k) 7%,transparent);border-radius:4px;
+  font:500 13px/1.2 var(--mono);letter-spacing:.04em;color:color-mix(in srgb,var(--k) 80%,#fff)}
+/* ---------- v29: segunda voz por canal (la palabra destacada del título) y titulares más grandes ---------- */
+:root{--serif:"Instrument Serif",Georgia,serif}
+body[data-canal=star] .titular em,body[data-canal=ent] .titular em,body[data-canal=yeveya] .titular em{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em;font-size:1.12em;line-height:.8;font-stretch:normal}
+body[data-canal=news] .titular em{font-family:var(--serif);font-style:normal;font-weight:400;text-transform:none;letter-spacing:-.015em;font-size:1.1em;line-height:.8;font-stretch:normal}
+body[data-canal=sports] .titular em{color:transparent!important;-webkit-text-stroke:2px var(--k,#2f6bff);font-style:normal}
+body[data-canal=sports] .portada .titular em{-webkit-text-stroke-width:3px}
+@media (min-width:761px){.portada--tv .titular{font-size:clamp(64px,10.5vw,200px)!important;line-height:.86!important;max-width:14ch}}
+@media (max-width:760px){.portada--tv .titular{font-size:clamp(54px,15.5vw,72px)!important;line-height:.88!important}}
+body[data-canal=sports] .titular em{-webkit-text-stroke-color:#fff!important}
+/* ---------- v29: Anúnciate con el set a lo grande; Productora sin la marca de agua del vídeo ---------- */
+@media (min-width:1001px){
+  .anun__mon{width:min(58vw,1000px)!important;top:clamp(24px,3vw,48px)!important;transform:perspective(1800px) rotateY(-6deg)!important}
+  .anun-plato .sec__cab{max-width:44%;min-height:min(38vw,640px)}
+  .anun-plato .sec__cab .titular{position:relative;z-index:2;text-shadow:0 4px 40px rgba(0,0,0,.8)}
+}
+.portada--tv-yeveya>video{transform:scale(1.12);transform-origin:28% 78%}
+@media (min-width:761px){.sec__cab{grid-template-columns:auto minmax(0,380px);justify-content:start;column-gap:clamp(32px,4vw,72px)}.sec__cab p{padding-bottom:.6em}}
+@media (max-width:480px){.revista__lista{flex-direction:column;align-items:flex-start;gap:14px}.revista__lista a{flex-direction:column;align-items:flex-start;gap:4px}.revista__lista b{font-size:34px}}
