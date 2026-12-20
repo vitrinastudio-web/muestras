@@ -306,5 +306,22 @@
   }, true);
   addEventListener('pageshow', () => { document.querySelectorAll('.otro__img').forEach(x => x.style.viewTransitionName = ''); const v = document.querySelector('.portada>video'); if (v) v.style.viewTransitionName = ''; });
 
+  /* ---------- v24: portada de canal en su plató; la señal real sale en el monitor grande ---------- */
+  (() => {
+    const SET = { sports: 'set-sports', news: 'set-news', ent: 'set-ent', star: 'set-star', yeveya: 'set-yeveya' };
+    const sec = $('.portada'), canal = document.body.dataset.canal;
+    if (!sec || !SET[canal] || innerWidth < 1001 || !document.body.dataset.raiz) return;
+    const real = sec.querySelector(':scope>video'); if (!real) return;
+    const v = document.createElement('video');
+    v.className = 'portada__set'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-hidden', 'true');
+    v.poster = '../media/' + SET[canal] + '.jpg'; v.src = '../media/' + SET[canal] + '.mp4';
+    sec.prepend(v); v.play().catch(() => {});
+    const mon = document.createElement('div'); mon.className = 'portada__mon';
+    real.replaceWith(mon); mon.appendChild(real);
+    const pgm = sec.querySelector('.posd'); if (pgm) mon.appendChild(pgm);
+    sec.classList.add('portada--plato');
+    addEventListener('scroll', () => { const y = Math.min(scrollY, innerHeight); mon.style.transform = `translateY(calc(-50% + ${y * -0.08}px)) perspective(1600px) rotateY(${-6 + y * 0.006}deg)`; v.style.transform = `scale(${1.06 + y * 0.0001}) translateY(${y * 0.12}px)`; }, { passive: true });
+  })();
+
   entraPortada();
 })();
