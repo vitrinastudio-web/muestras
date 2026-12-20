@@ -277,15 +277,19 @@
     monta();
   })();
 
-  /* ---------- v22: News, la portada de la última edición en grande ---------- */
+  const RAIZ_N = location.pathname.replace(/[^/]*$/, '').match(/\/(news|entretenimiento|sports|star-pride|productora|anunciate|parrilla)\/$/) ? '../' : '';
+  /* ---------- v22b: News, la última edición a sangre sobre el plató, con el episodio en el monitor ---------- */
   (() => {
     const rej = $('#rejilla'); if (!rej) return;
     const sube = () => {
       if (!rej.classList.contains('rejilla--news') || innerWidth < 1001) return;
-      const im = rej.querySelector('.nw--1 .nw__img img'); if (!im || im.dataset.g) return;
-      im.dataset.g = '1';
-      const g = im.getAttribute('src').replace('-640.webp', '-1280.webp');
-      const pre = new Image(); pre.onload = () => { im.src = g; im.width = 1280; im.height = 720; }; pre.src = g;
+      const caja = rej.querySelector('.nw--1 .nw__img'); if (!caja || caja.dataset.g) return;
+      caja.dataset.g = '1'; caja.classList.add('nw__img--plato');
+      const v = document.createElement('video');
+      v.className = 'nw__plato'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-hidden', 'true');
+      v.poster = RAIZ_N + 'media/set-news.jpg'; v.src = RAIZ_N + 'media/set-news.mp4';
+      caja.prepend(v); v.play().catch(() => {});
+      const im = caja.querySelector('img'); if (im) im.classList.add('nw__mon');
     };
     rej.addEventListener('pintada', sube); sube();
   })();

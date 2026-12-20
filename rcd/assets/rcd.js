@@ -95,7 +95,7 @@ if(rej){const C=document.body.dataset.canal;const lista=V.filter(v=>v.c===C&&!v.
    :`<article class="nw" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${T(v)}"><time class="mono">${fd(v.d).dd}</time><div><span class="nw__p mono">${v.p}</span><h3>${T(v)}</h3></div><img src="${img(v.id,'360')}" alt="" loading="lazy" width="360" height="203"></article>`,
   cartel:(v,i)=>`<article class="ct" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${T(v)}"><div class="ct__img"><img src="${img(v.id,'640')}" alt="" loading="${i<4?'eager':'lazy'}" width="640" height="360"><span class="ct__dur mono">${dur(v.s)}</span></div><span class="ct__f mono">${v.p} · ${fd(v.d).ds} ${fd(v.d).dd}</span><b class="ct__t">${T(v)}</b></article>`,
   revista:(v,i)=>`<article class="rv${i<2?' rv--g':''}" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${T(v)}"><div class="rv__img"><img src="${img(v.id,i<2?'640':'360')}" alt="" loading="lazy" width="640" height="360"></div><span class="rv__p mono">${v.p} · ${fecha(v.d)}</span><h3>${T(v)}</h3></article>`};
- const CUANTOS={jornada:10,news:6,cartel:12,revista:8};
+ const CUANTOS={jornada:10,news:7,cartel:12,revista:8};
  function pinta(){const l=filtra();let k;if(MODO){k=Math.min(n===9?CUANTOS[MODO]:n,l.length)}else{k=Math.min(n,l.length);if(k>3&&innerWidth>640)k=3+3*Math.floor((k-3)/3)}
   rej.className='rejilla'+(MODO?' rejilla--'+MODO:'');
   rej.innerHTML=l.length?(MODO==='news'?'<div class="nw__col1">'+R.news(l[0],0)+'</div><div class="nw__col2"><span class="nw__cab mono">Últimas emisiones</span>'+l.slice(1,k).map((v,i)=>R.news(v,i+1)).join('')+'</div>':l.slice(0,k).map((v,i)=>MODO?R[MODO](v,i):ep(v,'',i)).join('')):'<p class="vacio">No hay episodios con ese filtro.</p>';
