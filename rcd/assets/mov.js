@@ -240,7 +240,7 @@
     const v = box.querySelector('video'); if (!v) return;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'pcompleta';
     b.innerHTML = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Pantalla completa';
-    b.addEventListener('click', () => { const f = v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen; if (f) f.call(v); v.play().catch(() => {}); });
+    b.addEventListener('click', () => { const f = v.requestFullscreen || v.webkitEnterFullscreen || v.webkitRequestFullscreen; if (f) f.call(v); v.muted = false; v.play().catch(() => {}); });
     box.appendChild(b);
   });
 
@@ -319,6 +319,8 @@
     const mon = document.createElement('div'); mon.className = 'portada__mon';
     real.replaceWith(mon); mon.appendChild(real);
     const pgm = sec.querySelector('.posd'); if (pgm) mon.appendChild(pgm);
+    const IG = { sports: 'sports-ig', star: 'star-ig', yeveya: 'yeveya-ig' };
+    if (IG[canal]) { real.innerHTML = `<source media="(max-width:760px)" src="../media/${IG[canal]}-m.mp4"><source src="../media/${IG[canal]}.mp4">`; real.poster = '../media/' + IG[canal] + '.jpg'; real.load(); real.play().catch(() => {}); }
     sec.classList.add('portada--plato');
     if (innerWidth > 1000) addEventListener('scroll', () => { const y = Math.min(scrollY, innerHeight); mon.style.transform = `translateY(calc(-50% + ${y * -0.08}px)) perspective(1600px) rotateY(${-6 + y * 0.006}deg)`; v.style.transform = `scale(${1.06 + y * 0.0001}) translateY(${y * 0.12}px)`; }, { passive: true });
   })();
