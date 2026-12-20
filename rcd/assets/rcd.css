@@ -1528,3 +1528,27 @@ body[data-canal=ent] .titular em{font-family:var(--disp)!important;font-style:no
 .ident__n{font-size:22vw}
 }
 @media (max-width:760px){.ident__v{filter:grayscale(1) contrast(.8) brightness(2)}}
+/* v40: portada de canal = cartel: el vídeo solo vive dentro del nombre gigante del canal */
+.pmask{position:absolute;inset:-4%;z-index:1;background:#000;mix-blend-mode:multiply;pointer-events:none;display:flex;align-items:flex-start;padding:calc(4% + clamp(70px,9vw,110px)) calc(4% + clamp(12px,3vw,40px)) 0}
+.pmask__w{display:flex;flex-direction:column;color:#fff;font-family:var(--disp);font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.8;letter-spacing:-.02em}
+.pmask__w b{display:block;width:max-content;font-weight:900;font-size:22vw}
+.portada:has(.pmask)>video{filter:grayscale(1) contrast(.85) brightness(1.9)}
+.portada:has(.pmask)::after{background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.6))}
+.portada:has(.pmask) h1.titular{font-size:clamp(34px,4.4vw,68px)!important;line-height:.95}
+@media (max-width:760px){.pmask{padding-top:calc(4% + 112px)}.portada:has(.pmask) h1.titular{font-size:clamp(30px,9vw,40px)!important}.portada:has(.pmask)>video{filter:grayscale(1) contrast(.8) brightness(2.1)}}
+/* v41: la sala de control vuelve a ser la primera pantalla del móvil, con qué es RCD y un botón claro */
+@media (max-width:760px){
+.mvm{min-height:100svh;padding-top:72px}
+.mvm__h{margin-top:6px;font-size:clamp(40px,12vw,54px)}
+.mvm__lema{margin:2px 0 0;font-size:15px;line-height:1.4;color:rgba(243,241,236,.82);max-width:34ch}
+.mvm__wa{display:flex;justify-content:center;align-items:center;gap:8px;min-height:50px;margin-top:6px;background:#25d366;color:#04140a;font-weight:700;font-size:16px;text-decoration:none}
+.mvm__pista{display:none}
+.mvm__bajar{margin-top:4px}
+.mvm__rej{gap:6px}
+
+}
+/* la marca del canal ya la dice el nombre gigante: fuera el logo que chocaba con el titular */
+.portada:has(.pmask) .portada__marca{display:none}
+@media (max-width:760px){.portada:has(.pmask) h1.titular{font-size:clamp(38px,11.5vw,50px)!important}}
+@media (min-width:761px){.pmask__w b.m{display:none}}
+@media (max-width:760px){.pmask__w b.d{display:none}.pmask{padding-top:calc(4% + 100px)}}

@@ -438,7 +438,7 @@ window.RCDestado = function (c) {
   // precarga los vídeos de los otros canales
   ws.slice(1).forEach(w => { const l = document.createElement('link'); l.rel = 'preload'; l.as = 'video'; l.href = 'media/' + w.dataset.v + '.mp4'; document.head.appendChild(l); });
   // cada línea ocupa todo el ancho, como un cartel
-  const ajusta = w => { const anc = s.clientWidth - 24; w.querySelectorAll('b').forEach(b => { b.style.fontSize = '100px'; const r = anc / b.getBoundingClientRect().width; b.style.fontSize = Math.min(100 * r, s.clientHeight * .26) + 'px'; }); };
+  const ajusta = w => { const anc = s.clientWidth - 24; [...w.querySelectorAll('b')].filter(b => b.offsetParent).forEach(b => { b.style.fontSize = '100px'; const r = anc / b.getBoundingClientRect().width; b.style.fontSize = Math.min(100 * r, s.clientHeight * .26) + 'px'; }); };
   addEventListener('resize', () => ajusta(ws[i]));
   document.fonts && document.fonts.ready.then(() => ajusta(ws[i]));
   let i = 0, t;
@@ -457,4 +457,12 @@ window.RCDestado = function (c) {
   s.addEventListener('click', () => pon(i + 1, true));
   document.addEventListener('touchstart', () => v.paused && v.play().catch(() => {}), { once: true, passive: true });
   pon(0, false);
+})();
+
+/* v40: el nombre gigante del canal ocupa todo el ancho */
+(() => {
+  const m = document.querySelector('.pmask'); if (!m) return; const w = m.querySelector('.pmask__w');
+  const ajusta = () => { const anc = m.parentElement.clientWidth - 2 * Math.max(12, Math.min(40, innerWidth * .03)); const alto = m.parentElement.clientHeight * (innerWidth < 761 ? .40 : .40) / [...w.children].filter(b => b.offsetParent).length;
+    w.querySelectorAll('b').forEach(b => { b.style.fontSize = '100px'; const r = anc / b.getBoundingClientRect().width; b.style.fontSize = Math.min(100 * r, alto / .8) + 'px'; }); };
+  ajusta(); addEventListener('resize', ajusta); document.fonts && document.fonts.ready.then(ajusta);
 })();
