@@ -312,7 +312,6 @@ function arranca() {
 
     tinteAct.lerp(col(actual), .06);
     rim.color.copy(tinteAct); hazMat.uniforms.tinte.value.copy(tinteAct); sueloU.tinte.value.copy(tinteAct); UF.tinte.value.copy(tinteAct);
-    hazMat.uniforms.k.value = .085 + .03 * Math.sin(t * .7);
 
     // pantallas: el canal activo en color y más brillante; al cambiar, onda de estática desde el centro
     pantallas.forEach(p => {
@@ -332,6 +331,7 @@ function arranca() {
     logo.scale.setScalar((logo.userData.s || 1) * (.85 + .15 * ki));
     logo.position.set(b.x, b.y + Math.sin(t * .8) * .035, (1 - ki) * 1.2);
     const gz = ease(dc / 1.1);
+    hazMat.uniforms.k.value = .035 + .012 * Math.sin(t * .7) + (1 - gz) * .1;
     logo.rotation.y = (giro - Math.PI * 2 * (1 - gz)) + ratS.x * .55 + Math.sin(t * .45) * .12 - (b.x > 0 ? .28 : 0) + (1 - ki) * -1.4;
     logo.rotation.x = ratS.y * .3 + Math.sin(t * .33) * .04 + (1 - ki) * .3;
     if (lente) lente.rotation.y = t * .6;
