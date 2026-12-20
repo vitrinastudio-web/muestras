@@ -891,3 +891,74 @@ html.mov .portada h1{opacity:0}
 /* superficie táctil: monitores y carteles reaccionan al cursor */
 .tactil{transform-style:preserve-3d;will-change:transform;position:relative}
 .tactil::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:var(--go,0);transition:opacity .3s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.18),transparent 45%);mix-blend-mode:screen;z-index:2}
+/* ===== v18: visor de sala de control en todas las páginas ===== */
+.visor{position:fixed;inset:0;z-index:45;pointer-events:none;transition:opacity .5s}
+.visor i{position:absolute;width:26px;height:26px;border:0 solid var(--vk);opacity:.85}
+.visor i:nth-child(1){top:78px;left:14px;border-top-width:2px;border-left-width:2px}
+.visor i:nth-child(2){top:78px;right:14px;border-top-width:2px;border-right-width:2px}
+.visor i:nth-child(3){bottom:14px;left:14px;border-bottom-width:2px;border-left-width:2px}
+.visor i:nth-child(4){bottom:14px;right:14px;border-bottom-width:2px;border-right-width:2px}
+.visor__id{position:absolute;left:48px;bottom:12px;font-size:10px;letter-spacing:.14em;color:rgba(255,255,255,.72);background:rgba(0,0,0,.55);padding:5px 8px;backdrop-filter:blur(6px)}
+.visor__id b{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff2d2d;margin-right:7px;animation:tally 1.6s steps(2) infinite}
+.visor.oculto{opacity:0}
+@media (max-width:760px){.visor{display:none}}
+/* ===== v18: cabeceras propias por canal ===== */
+.cabx{align-items:end}
+.cabx--sports{display:grid;grid-template-columns:1fr auto;gap:40px}
+.marcador{display:grid;grid-template-columns:auto auto auto;align-items:center;gap:6px 18px;background:#050505;border:1px solid #222;padding:16px 22px 12px;box-shadow:inset 0 0 0 4px #0c0c0c,0 0 0 1px var(--c);background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px);background-size:5px 5px}
+.marcador div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.marcador span{font:600 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.marcador b{font:400 clamp(44px,5vw,72px)/1 var(--mono);color:var(--c);text-shadow:0 0 18px var(--c),0 0 2px #fff;font-variant-numeric:tabular-nums}
+.marcador i{font:400 48px/1 var(--mono);color:var(--c);font-style:normal;animation:tally 1.2s steps(2) infinite}
+.marcador em{grid-column:1/-1;text-align:center;font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);font-style:normal;border-top:1px solid #222;padding-top:8px}
+.cabx--news{display:block}
+.rotulo-uh{display:flex;align-items:stretch;max-width:980px;margin-bottom:34px;font-family:var(--mono);text-transform:uppercase;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.rotulo-uh b{background:var(--c);color:#fff;padding:14px 18px;font-size:13px;letter-spacing:.14em;white-space:nowrap;display:flex;align-items:center}
+.rotulo-uh span{flex:1;background:#f3f1ec;color:#0a0a0a;padding:14px 18px;font:700 17px/1.25 var(--sans,system-ui);text-transform:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rotulo-uh em{background:#0a0a0a;color:#fff;font-style:normal;padding:14px 16px;font-size:13px;display:flex;align-items:center}
+.cabx--news>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.cabx--ent{text-align:center;display:flex;flex-direction:column;align-items:center}
+.cabx--ent p{margin-inline:auto}
+.cartel-luz span{position:relative;display:inline-block;padding:.22em .5em .16em}
+.cartel-luz span::before{content:"";position:absolute;inset:0;padding:12px;border-radius:6px;background:radial-gradient(circle,#ffe7a8 0 2.6px,rgba(255,200,80,.35) 3.4px,transparent 5px) 0 0/20px 20px;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;filter:drop-shadow(0 0 6px rgba(255,196,80,.8));animation:bombillas 1.4s steps(2) infinite}
+@keyframes bombillas{50%{background-position:10px 10px}}
+.cartel-hora{font:600 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#ffd36b;margin:18px 0 10px}
+.cabx--star{display:block}
+.cabecera-rev{display:flex;justify-content:space-between;gap:12px;border-top:4px solid var(--c);border-bottom:1px solid var(--filete);padding:10px 0;margin-bottom:28px;font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--c)}
+.cabx--star>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.cabx--star h2 em{font-style:italic;color:var(--c);font-weight:300}
+@media (max-width:760px){.cabx--sports,.cabx--news>div:last-child,.cabx--star>div:last-child{grid-template-columns:1fr;gap:20px}.marcador{justify-self:start}.rotulo-uh b{font-size:10px;padding:10px}.rotulo-uh span{font-size:13px;padding:10px}.rotulo-uh em{display:none}.cabecera-rev span:nth-child(3){display:none}}
+@media (prefers-reduced-motion:reduce){.cartel-luz span::before,.marcador i,.visor__id b{animation:none}}
+/* ===== v18: Parrilla como pasillo ===== */
+.parrilla{position:relative;overflow:hidden}
+.parrilla::before{content:"";position:absolute;left:-20%;right:-20%;bottom:0;height:62%;pointer-events:none;background:linear-gradient(90deg,rgba(255,45,45,.16) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/80px 80px;transform:perspective(700px) rotateX(64deg);transform-origin:50% 100%;-webkit-mask:linear-gradient(transparent,#000 70%);mask:linear-gradient(transparent,#000 70%);opacity:.7;animation:suelo 6s linear infinite}
+@keyframes suelo{to{background-position:0 80px,0 80px}}
+.parrilla .ancho{position:relative}
+.pasillo{perspective:1400px;perspective-origin:50% 30%}
+@media (prefers-reduced-motion:reduce){.parrilla::before{animation:none}}
+/* ===== v18: Inicio, «Los canales» como muro de monitores (multivisión) ===== */
+@media (min-width:1001px){
+ .canales{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(210px,17vw,290px);gap:10px;border:0;background:#050506;padding:10px;box-shadow:0 0 0 1px var(--filete),0 40px 120px rgba(0,0,0,.5)}
+ .canales .canal{display:block;padding:0;border:0;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px #1d1d22;transition:box-shadow .3s}
+ .canales .canal--sports{grid-column:span 2;grid-row:span 2}
+ .canales .canal__prev{position:absolute;inset:0;aspect-ratio:auto;z-index:0;background:#000}
+ .canales .canal__prev video.listo{opacity:1}
+ .canales .canal--yeveya .canal__prev{display:block;background:#000}
+ .canales .canal--yeveya .canal__prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0}
+ .canales .canal::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 45%,rgba(0,0,0,.88))}
+ .canales .canal>div:nth-child(2){position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+ .canales .canal h3{font-size:clamp(28px,2.5vw,44px);text-shadow:0 2px 20px rgba(0,0,0,.6)}
+ .canales .canal--sports h3{font-size:clamp(64px,6vw,112px)}
+ .canales .canal p,.canales .canal__dato{display:none}
+ .canales .canal--sports p{display:block;color:rgba(255,255,255,.82);max-width:520px}
+ .canales .canal--sports .canal__dato{display:flex}
+ .canales .canal__ch{position:absolute;top:12px;left:12px;z-index:1;background:rgba(0,0,0,.62);padding:6px 9px;font-size:10px;letter-spacing:.12em;color:rgba(255,255,255,.75);backdrop-filter:blur(6px)}
+ .canales .canal__ch b{display:inline;font-size:12px;margin-left:4px;color:var(--k)}
+ .canales .canal__ch::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2bd46a;margin-right:7px}
+ .canales .canal:hover .canal__ch::before{background:#ff2d2d}
+ .canales .canal__prev .ir{opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;left:auto;right:12px;top:12px;bottom:auto}
+ .canales .canal:hover .canal__prev .ir{opacity:1;transform:none}
+ .canales .canal:hover{box-shadow:inset 0 0 0 3px var(--k)}
+}
+/* Parrilla: los canales sin emisión ese día ocupan menos */
+.riel__fila.vacia{height:36px;opacity:.6}

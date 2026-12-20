@@ -144,5 +144,59 @@
     $$('.rejilla, .otros, .casos').forEach(c => { c.style.perspective = '1100px' });
   }
 
+  /* ---------- visor: en Inicio aparece al salir de la sala de control ---------- */
+  const visor = $('.visor');
+  if (visor && $('.zap')) {
+    const v = () => visor.classList.toggle('oculto', scrollY < innerHeight * 1.1);
+    addEventListener('scroll', v, { passive: true }); v();
+  }
+
+  /* ---------- Parrilla: cambiar de día es avanzar por un pasillo ---------- */
+  const dias = $('.dias');
+  if (dias) {
+    const caps = ['#riel', '#listaDia'].map(s => $(s)).filter(Boolean);
+    caps.forEach(o => o.parentElement.classList.add('pasillo'));
+    const sel = () => [...dias.querySelectorAll('button')].findIndex(b => b.getAttribute('aria-selected') === 'true');
+    let prev = sel();
+    const anda = () => requestAnimationFrame(() => {
+      const i = sel(); if (i === prev) return;
+      const dir = i > prev ? 1 : -1; prev = i;
+      if (quieto) return;
+      caps.forEach(o => {
+        if (!o.offsetParent) return;
+        animate(o, { translateZ: [-620, 0], translateX: [dir * 220, 0], rotateY: [dir * -24, 0], opacity: [0, 1], duration: 950, ease: 'out(4)' });
+        const filas = o.querySelectorAll(':scope > li, .riel__fila');
+        if (filas.length) animate(filas, { translateZ: [-260, 0], opacity: [0, 1], delay: stagger(55, { start: 120 }), duration: 700, ease: 'out(3)' });
+      });
+    });
+    dias.addEventListener('click', anda);
+    dias.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') anda() });
+  }
+
+  /* ---------- cabeceras propias: entran al verse ---------- */
+  if (!quieto) {
+    const io2 = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return; io2.unobserve(e.target); const t = e.target;
+      if (t.matches('.marcador')) t.querySelectorAll('b').forEach(b => { const fin = +b.textContent, o = { n: 0 }; animate(o, { n: fin, duration: 1600, ease: 'out(3)', onUpdate: () => { b.textContent = Math.round(o.n) } }) });
+      if (t.matches('.rotulo-uh')) { animate(t.querySelector('b'), { clipPath: ['inset(0 100% 0 0)', 'inset(0 0% 0 0)'], duration: 450, ease: 'out(3)' }); animate(t.querySelectorAll('span,em'), { translateY: ['100%', 0], opacity: [0, 1], delay: stagger(120, { start: 300 }), duration: 500, ease: 'out(3)' }); }
+      if (t.matches('.cartel-luz')) animate(t, { scale: [.9, 1], opacity: [0, 1], ease: muelle });
+      if (t.matches('.cabecera-rev')) animate(t.children, { translateY: [-14, 0], opacity: [0, 1], delay: stagger(110), duration: 600, ease: 'out(3)' });
+    }), { threshold: .4 });
+    $$('.marcador, .rotulo-uh, .cartel-luz, .cabecera-rev').forEach(x => io2.observe(x));
+  }
+
+  /* ---------- Inicio: el muro de monitores está vivo (todos los canales a la vez) ---------- */
+  const muro = $('.canales');
+  if (muro && matchMedia('(min-width:1001px)').matches && !quieto) {
+    const io3 = new IntersectionObserver(es => es.forEach(e => {
+      const vs = $$('.canal__prev video', muro);
+      if (e.isIntersecting) vs.forEach(v => {
+        if (!v.src && v.dataset.src) { v.src = v.dataset.src; v.addEventListener('playing', () => v.classList.add('listo'), { once: true }) }
+        v.play().catch(() => {});
+      }); else vs.forEach(v => v.pause());
+    }), { threshold: .15 });
+    io3.observe(muro);
+  }
+
   entraPortada();
 })();
