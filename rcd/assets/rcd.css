@@ -680,3 +680,4 @@ body{transition:background-color .4s}
 .gl-buceo .zap::before{opacity:calc((var(--sp,0) - .8) * 6)}
 .gl-buceo .zap+section{margin-top:40vh}
 .gl-buceo .zap::before{opacity:0}
+.gl-buceo .zap__osd{opacity:calc(1 - var(--sp,0) * 9)}

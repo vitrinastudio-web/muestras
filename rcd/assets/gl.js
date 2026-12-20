@@ -55,7 +55,7 @@ function arranca() {
   /* ---------- logo extruido ---------- */
   const logo = new THREE.Group(), logoIn = new THREE.Group();
   logo.add(logoIn); esc.add(logo);
-  const metal = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .07, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 2.6 });
+  const metal = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: .07, clearcoat: 1, clearcoatRoughness: .05, envMapIntensity: 2 });
   const canto = new THREE.MeshPhysicalMaterial({ color: 0xdfe2e8, metalness: 1, roughness: .16, envMapIntensity: 2.2 });
   const degradado = (w, h, conico) => {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -209,7 +209,7 @@ function arranca() {
   const UB = { tA: { value: rtA.texture }, px: { value: new THREE.Vector2() } };
   const brillo = quad(`uniform sampler2D tA;uniform vec2 px;varying vec2 vUv;
     void main(){vec3 c=vec3(0.);float w=0.;
-      for(int x=-3;x<=3;x++)for(int y=-3;y<=3;y++){vec2 o=vec2(float(x),float(y));float k=exp(-dot(o,o)/7.);vec3 s=texture2D(tA,vUv+o*px*3.).rgb;c+=max(s-vec3(.85),0.)*k;w+=k;}
+      for(int x=-3;x<=3;x++)for(int y=-3;y<=3;y++){vec2 o=vec2(float(x),float(y));float k=exp(-dot(o,o)/7.);vec3 s=texture2D(tA,vUv+o*px*3.).rgb;c+=max(s-vec3(.97),0.)*k;w+=k;}
       gl_FragColor=vec4(c/w*2.2,1.);}`, UB);
   const UF = { tA: { value: rtA.texture }, tB: { value: rtB.texture }, t: { value: 0 }, ruido: { value: 0 }, enc: { value: 1 }, tinte: { value: col(0) }, bl: { value: ligero ? 0 : 1 } };
   const final = quad(`uniform sampler2D tA,tB;uniform float t,ruido,enc,bl;uniform vec3 tinte;varying vec2 vUv;
@@ -220,7 +220,7 @@ function arranca() {
       uv.x+=(h(vec2(floor(uv.y*110.),floor(t*30.)))-.5)*.06*g;
       uv.y=fract(uv.y+g*g*.25*sin(t*9.));
       vec2 d=uv-.5; float r2=dot(d,d);
-      float ab=.0015+.006*r2+.012*g;
+      float ab=.0002+.0015*r2+.012*g;
       vec3 c=vec3(texture2D(tA,uv+d*ab).r,texture2D(tA,uv).g,texture2D(tA,uv-d*ab).b);
       c+=texture2D(tB,uv).rgb*bl;
       c=aces(c*1.15);
@@ -292,6 +292,16 @@ function arranca() {
     objP.g.getWorldPosition(objetivo);
     normal.set(0, 0, 1).applyQuaternion(objP.g.getWorldQuaternion(new THREE.Quaternion()));
   };
+  // destino del viaje: un plano limpio del set de Sports (sin rótulos), solo se carga al empezar a bajar
+  let destV = null, destT = null;
+  const destino = () => {
+    if (destV) return destT;
+    destV = document.createElement('video');
+    Object.assign(destV, { muted: true, loop: true, playsInline: true, preload: 'auto', src: 'media/destino.mp4' });
+    destV.play().catch(() => {});
+    destT = new THREE.VideoTexture(destV); destT.colorSpace = THREE.NoColorSpace;
+    return destT;
+  };
   const suave = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
   function paso() {
     const t = quieto ? 6 : reloj.getElapsedTime();
@@ -339,6 +349,7 @@ function arranca() {
     zap.style.setProperty('--sp', sp.toFixed(3));
     if (buceo && sp >= 1) return;
     if (objK !== actual) elige();
+    if (buceo && sp > .01 && actual === 0) destino();
     const d = suave(sp / .85);
     const zc = cam.userData.z || 8.2;
     const kick = dc > 0 && dc < 1.2 ? Math.sin(ease(dc / 1.2) * Math.PI) * .35 : 0;
@@ -349,9 +360,10 @@ function arranca() {
       cam.position.lerp(dentro, d);
       mira.lerp(objetivo, Math.min(1, d * 1.6));
       objP.U.br.value = Math.max(objP.U.br.value, .95 + d * .25);
+      if (actual === 0 && d > .25) { const dt = destino(); if (destV.readyState >= 2) objP.U.map.value = dt; }
       if (!objP.rec0) objP.rec0 = objP.U.rec.value.clone();
       objP.U.rec.value.lerpVectors(objP.rec0, new THREE.Vector4(0, 0, 1, 1), d);
-      logo.position.y += d * 2.2; logo.rotation.x -= d * .6;
+      logo.position.y += d * 1.4; logo.position.z -= d * 9; logo.rotation.x -= d * .35;
     }
     cam.lookAt(mira); cam.updateMatrixWorld();
 
