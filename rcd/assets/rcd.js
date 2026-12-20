@@ -216,3 +216,20 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
   e.preventDefault();const d=destino(u.href);pinta(d);sessionStorage.setItem('rcdCambio',JSON.stringify(d));ov.classList.add('on','entra');estatica();setTimeout(()=>location.href=u.href,300)});
  addEventListener('pageshow',e=>{if(e.persisted){ov.classList.remove('on','entra');cancelAnimationFrame(anim)}});
 })();
+
+/* v7 · sintonizar al entrar, reloj de News y código de tiempo de la Productora */
+(()=>{
+ const q=matchMedia('(prefers-reduced-motion: reduce)').matches||/captura/.test(location.search);
+ const c=document.createElement('canvas');c.width=c.height=96;const x=c.getContext('2d'),im=x.createImageData(96,96);
+ for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
+ x.putImageData(im,0,0);document.documentElement.style.setProperty('--ruido',`url(${c.toDataURL()})`);
+ if(!q&&'IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sintoniza');io.unobserve(e.target)}}),{threshold:.25});
+  const marca=()=>document.querySelectorAll('.ep__img,.canal__prev,.programa,.otro').forEach((el,i)=>{if(el.querySelector(':scope>.estatica'))return;const s=document.createElement('i');s.className='estatica';s.setAttribute('aria-hidden','true');el.style.setProperty('--d',((i%4)*.08)+'s');el.appendChild(s);io.observe(el)});
+  marca();const mo=new MutationObserver(marca);document.querySelectorAll('#rejilla,#aireG,#aireL').forEach(n=>mo.observe(n,{childList:true}));
+ }
+ const r=document.querySelector('[data-reloj]');
+ if(r){const f=()=>{r.textContent=new Date().toLocaleTimeString('es-EC',{timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hour12:false})};f();setInterval(f,15000)}
+ const tc=document.querySelector('[data-tc]');
+ if(tc&&!q){const t0=performance.now(),p=n=>String(n).padStart(2,'0');const f=()=>{const s=(performance.now()-t0)/1000;tc.textContent=`${p(s/3600|0)}:${p(s/60%60|0)}:${p(s%60|0)}:${p((s%1)*25|0)}`;requestAnimationFrame(f)};f()}
+})();
