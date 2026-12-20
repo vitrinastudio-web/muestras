@@ -244,5 +244,59 @@
     box.appendChild(b);
   });
 
+  /* ---------- v22: Entertainment, póster grande que rota con los últimos estrenos ---------- */
+  (() => {
+    const rej = $('#rejilla'); if (!rej) return;
+    let caja = null, timer = 0, idx = 0;
+    const monta = () => {
+      if (!rej.classList.contains('rejilla--cartel')) { if (caja) caja.hidden = true; return; }
+      const cards = [...rej.querySelectorAll('.ct')].slice(0, 4);
+      if (!cards.length) return;
+      if (!caja) { caja = document.createElement('div'); caja.className = 'estreno'; caja.setAttribute('role', 'button'); caja.tabIndex = 0; rej.before(caja); }
+      caja.hidden = false;
+      const datos = cards.map(c => ({ id: c.dataset.v, f: c.querySelector('.ct__f')?.textContent || '', t: c.querySelector('.ct__t')?.textContent || '', src: (c.querySelector('img')?.getAttribute('src') || '').replace('-640.webp', '-1280.webp') }));
+      caja.innerHTML = datos.map((d, i) => `<img class="estreno__img${i === 0 ? ' si' : ''}" src="${d.src}" alt="" ${i ? 'loading="lazy"' : ''} onerror="this.onerror=null;this.src=this.src.replace('-1280.webp','-640.webp')">`).join('') +
+        `<div class="estreno__txt"><span class="estreno__f mono"></span><b class="estreno__t titular"></b><span class="estreno__ver">Ver episodio ▶</span></div>` +
+        `<div class="estreno__dots" aria-hidden="true">${datos.map((_, i) => `<i${i === 0 ? ' class="si"' : ''}><b></b></i>`).join('')}</div>`;
+      const imgs = [...caja.querySelectorAll('.estreno__img')], dots = [...caja.querySelectorAll('.estreno__dots i')];
+      const pon = i => {
+        idx = i;
+        imgs.forEach((im, k) => im.classList.toggle('si', k === i));
+        dots.forEach((d, k) => { d.classList.remove('si'); if (k === i) { void d.offsetWidth; d.classList.add('si'); } });
+        caja.querySelector('.estreno__f').textContent = 'En cartelera · ' + datos[i].f;
+        caja.querySelector('.estreno__t').textContent = datos[i].t;
+        caja.setAttribute('aria-label', 'Ver: ' + datos[i].t);
+      };
+      pon(0);
+      clearInterval(timer);
+      if (datos.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => pon((idx + 1) % datos.length), 6000);
+      const abre = () => { const c = rej.querySelector(`.ct[data-v="${datos[idx].id}"]`); if (c) c.click(); };
+      caja.onclick = abre; caja.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } };
+    };
+    rej.addEventListener('pintada', monta);
+    monta();
+  })();
+
+  /* ---------- v22: News, la portada de la última edición en grande ---------- */
+  (() => {
+    const rej = $('#rejilla'); if (!rej) return;
+    const sube = () => {
+      if (!rej.classList.contains('rejilla--news') || innerWidth < 1001) return;
+      const im = rej.querySelector('.nw--1 .nw__img img'); if (!im || im.dataset.g) return;
+      im.dataset.g = '1';
+      const g = im.getAttribute('src').replace('-640.webp', '-1280.webp');
+      const pre = new Image(); pre.onload = () => { im.src = g; im.width = 1280; im.height = 720; }; pre.src = g;
+    };
+    rej.addEventListener('pintada', sube); sube();
+  })();
+
+  /* ---------- v22: el monitor que tocas pasa a ser la portada del canal ---------- */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a.otro'); if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const v = document.querySelector('.portada>video'); if (v) v.style.viewTransitionName = 'none';
+    const im = a.querySelector('.otro__img'); if (im) im.style.viewTransitionName = 'portada';
+  }, true);
+  addEventListener('pageshow', () => { document.querySelectorAll('.otro__img').forEach(x => x.style.viewTransitionName = ''); const v = document.querySelector('.portada>video'); if (v) v.style.viewTransitionName = ''; });
+
   entraPortada();
 })();

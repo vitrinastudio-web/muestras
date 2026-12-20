@@ -43,7 +43,7 @@ function arranca() {
     return { v, t };
   };
   const muro = vid(movil ? 'media/sala/muro-m.mp4' : 'media/sala/muro.mp4');
-  const plato = vid(movil ? 'media/sala/sala-m.mp4?v=3' : 'media/sala/sala.mp4?v=3');
+  const plato = vid(movil ? 'media/sala/sala-m.mp4?v=4' : 'media/sala/sala.mp4?v=4');
   const pgm = [vid(), vid()];
   const PGMV = { news: 'pgm-news' };
   const src = k => `media/${PGMV[datos[k].c] || datos[k].v || datos[k].c}${movil ? '-m' : ''}.mp4`;
