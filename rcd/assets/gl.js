@@ -345,10 +345,12 @@ function arranca() {
     cam.position.set(ratS.x * .7 + (1 - ki) * (b.x + .6), .35 - ratS.y * .35 + (1 - ki) * .25, zc - kick - (1 - ki) * (zc - 2.6));
     mira.set(b.x * .2 + (1 - ki) * b.x * .8, .32 + (1 - ki) * (b.y - .32), 0);
     if (d > 0 && objP) {
-      dentro.copy(objetivo).addScaledVector(normal, 1.42 + (1 - d) * 2);
+      dentro.copy(objetivo).addScaledVector(normal, 1.8 + (1 - d) * 2);
       cam.position.lerp(dentro, d);
       mira.lerp(objetivo, Math.min(1, d * 1.6));
       objP.U.br.value = Math.max(objP.U.br.value, .95 + d * .25);
+      if (!objP.rec0) objP.rec0 = objP.U.rec.value.clone();
+      objP.U.rec.value.lerpVectors(objP.rec0, new THREE.Vector4(0, 0, 1, 1), d);
       logo.position.y += d * 2.2; logo.rotation.x -= d * .6;
     }
     cam.lookAt(mira); cam.updateMatrixWorld();
