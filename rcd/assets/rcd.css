@@ -1168,3 +1168,47 @@ body:has(.dias) .visor__id{display:none}
 @media (max-width:640px){.srv li{grid-template-columns:36px 1fr;}.srv img{grid-column:1/-1}}
 .portada__mon>video{view-transition-name:portada}
 @media (min-width:1001px){.portada--plato .firma--revista{display:none}}
+
+/* ---------- v25: composiciones propias en Star Pride y Entertainment ---------- */
+@media (min-width:1001px){
+  .portada--ent-plato .portada__mon{transform:translateY(-50%);overflow:visible;width:min(46vw,780px);right:clamp(48px,6vw,110px)}
+  .portada--ent-plato .portada__mon .firma--bombillas{position:absolute;inset:-34px;padding:18px;z-index:-1}
+  .portada--ent-plato .portada__mon .posd{bottom:-62px}
+  .portada--star-plato .portada__mon{aspect-ratio:4/5;width:min(30vw,470px);right:clamp(60px,9vw,170px);transform:translateY(-50%) rotate(2.2deg);transform-origin:50% 50%}
+  .portada--star-plato .portada__mon .posd{bottom:-40px}
+}
+.mon__revista{position:absolute;z-index:2;left:0;right:0;top:0;padding:16px 18px 40px;background:linear-gradient(180deg,rgba(0,0,0,.6),transparent);pointer-events:none}
+.mon__revista b{display:block;font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 62;font-size:clamp(34px,3.4vw,58px);line-height:.85;color:#ff4fc2;letter-spacing:-.01em}
+.mon__revista i{display:block;font-style:normal;font-size:12px;letter-spacing:.04em;color:#fff;margin-top:6px}
+/* ---------- v25: plató en el móvil ---------- */
+@media (max-width:1000px){
+  .portada--plato{padding-top:64px}
+  .portada--plato .portada__set{position:absolute;left:0;right:0;top:0;width:100%;height:68vw;min-height:300px;object-fit:cover;filter:brightness(.48);z-index:0}
+  .portada--plato::after{background:linear-gradient(180deg,rgba(0,0,0,.4) 0,rgba(0,0,0,0) 20%,rgba(5,5,7,.6) 52%,#050507 72%);z-index:1}
+  .portada--plato .portada__mon{position:relative;z-index:2;margin:18px 18px 0;aspect-ratio:16/9;background:#000;border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.7),0 0 0 5px rgba(8,8,10,.9),0 0 50px color-mix(in srgb,var(--c) 35%,transparent);transform:perspective(900px) rotateX(4deg) rotateY(-5deg)}
+  .portada--plato .portada__mon>video{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover;-webkit-mask:none;mask:none}
+  .portada--plato .portada__mon .posd{top:auto;bottom:-26px;right:0;font-size:10px}
+  .portada--plato>.ancho{position:relative;z-index:3;padding-top:44px}
+  .portada--star-plato .portada__mon{aspect-ratio:4/5;margin:18px auto 0;width:62%;transform:rotate(2deg)}
+  .portada--ent-plato .portada__mon .firma--bombillas{position:absolute;inset:-16px;padding:10px;z-index:-1}
+  .portada--ent-plato .portada__mon{margin:30px 30px 0;transform:none;overflow:visible}
+}
+/* ---------- v25: Anúnciate en el set de Ídolo TV ---------- */
+.anun-plato{position:relative;overflow:hidden}
+.anun__set{position:absolute;left:0;right:0;top:0;width:100%;height:min(760px,100vh);object-fit:cover;filter:brightness(.42) saturate(.9);z-index:0;-webkit-mask:linear-gradient(180deg,#000 55%,transparent);mask:linear-gradient(180deg,#000 55%,transparent)}
+.anun-plato>.ancho{position:relative;z-index:1}
+.anun__mon{position:relative;z-index:1;background:#000;aspect-ratio:16/9;border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 6px rgba(8,8,10,.9),0 0 70px rgba(47,107,255,.3);margin:0 0 clamp(40px,5vw,72px)}
+.anun__mon video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.anun__pgm{position:absolute;left:0;bottom:-28px;font-size:11px;color:#fff;display:flex;gap:8px;align-items:center}
+.anun__pgm i{width:8px;height:8px;border-radius:50%;background:#ff2d2d}
+@media (min-width:1001px){
+  .anun-plato .sec__cab{display:block;max-width:52%;min-height:min(46vw,500px)}
+  .anun-plato .sec__cab p{margin-top:22px;max-width:40ch}
+  .anun__mon{position:absolute;top:clamp(40px,4vw,70px);right:var(--pad);width:min(40vw,640px);margin:0;transform:perspective(1600px) rotateY(-7deg);transform-origin:100% 50%}
+}
+@media (max-width:760px){
+  .portada--plato{padding-top:76px}
+  .portada.portada--plato .ancho{margin-top:0;padding-top:46px}
+  .portada.portada--plato video.portada__set{position:absolute;height:72vw;min-height:300px;transform:none;box-shadow:none;border-radius:0}
+  .portada.portada--plato .portada__mon>video{position:absolute;height:100%;transform:none;box-shadow:none;border-radius:0}
+}

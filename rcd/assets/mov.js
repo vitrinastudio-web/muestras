@@ -310,17 +310,39 @@
   (() => {
     const SET = { sports: 'set-sports', news: 'set-news', ent: 'set-ent', star: 'set-star', yeveya: 'set-yeveya' };
     const sec = $('.portada'), canal = document.body.dataset.canal;
-    if (!sec || !SET[canal] || innerWidth < 1001 || !document.body.dataset.raiz) return;
+    if (!sec || !SET[canal] || !document.body.dataset.raiz) return;
     const real = sec.querySelector(':scope>video'); if (!real) return;
     const v = document.createElement('video');
     v.className = 'portada__set'; v.muted = true; v.loop = true; v.playsInline = true; v.autoplay = true; v.setAttribute('aria-hidden', 'true');
-    v.poster = '../media/' + SET[canal] + '.jpg'; v.src = '../media/' + SET[canal] + '.mp4';
+    v.poster = '../media/' + SET[canal] + '.jpg'; v.src = '../media/' + SET[canal] + (innerWidth < 761 ? '-m' : '') + '.mp4';
     sec.prepend(v); v.play().catch(() => {});
     const mon = document.createElement('div'); mon.className = 'portada__mon';
     real.replaceWith(mon); mon.appendChild(real);
     const pgm = sec.querySelector('.posd'); if (pgm) mon.appendChild(pgm);
     sec.classList.add('portada--plato');
-    addEventListener('scroll', () => { const y = Math.min(scrollY, innerHeight); mon.style.transform = `translateY(calc(-50% + ${y * -0.08}px)) perspective(1600px) rotateY(${-6 + y * 0.006}deg)`; v.style.transform = `scale(${1.06 + y * 0.0001}) translateY(${y * 0.12}px)`; }, { passive: true });
+    if (innerWidth > 1000) addEventListener('scroll', () => { const y = Math.min(scrollY, innerHeight); mon.style.transform = `translateY(calc(-50% + ${y * -0.08}px)) perspective(1600px) rotateY(${-6 + y * 0.006}deg)`; v.style.transform = `scale(${1.06 + y * 0.0001}) translateY(${y * 0.12}px)`; }, { passive: true });
+  })();
+
+  /* ---------- v25: plató también en el móvil, composiciones propias y Anúnciate en el set ---------- */
+  (() => {
+    const sec = $('.portada.portada--plato'); if (!sec) return;
+    const canal = document.body.dataset.canal;
+    sec.classList.add('portada--' + canal + '-plato');
+    if (canal === 'ent') { const f = sec.querySelector('.firma--bombillas'), m = sec.querySelector('.portada__mon'); if (f && m) m.appendChild(f); }
+    if (canal === 'star') { const m = sec.querySelector('.portada__mon'); if (m && !m.querySelector('.mon__revista')) m.insertAdjacentHTML('afterbegin', '<span class="mon__revista" aria-hidden="true"><b>STAR PRIDE+</b><i>Farándula sin filtro</i></span>'); }
+  })();
+  (() => {
+    if (!/\/anunciate\/$/.test(location.pathname)) return;
+    const sec = $('main .sec'); if (!sec || sec.classList.contains('anun-plato')) return;
+    sec.classList.add('anun-plato');
+    const fondo = document.createElement('video');
+    fondo.className = 'anun__set'; fondo.muted = true; fondo.loop = true; fondo.playsInline = true; fondo.autoplay = true; fondo.setAttribute('aria-hidden', 'true');
+    const m = innerWidth < 761 ? '-m' : '';
+    fondo.poster = '../media/set-sports.jpg'; fondo.src = '../media/set-sports' + m + '.mp4';
+    const mon = document.createElement('div'); mon.className = 'anun__mon';
+    mon.innerHTML = `<video src="../media/marca-set${m}.mp4" poster="../media/marca-set.jpg" muted loop playsinline autoplay aria-label="Ídolo TV en directo con el set de Latribet"></video><span class="mono anun__pgm"><i></i>PGM · Ídolo TV · con Latribet</span>`;
+    sec.prepend(fondo); const cab = sec.querySelector('.sec__cab'); (cab || sec.firstElementChild).after(mon);
+    fondo.play().catch(() => {}); mon.querySelector('video').play().catch(() => {});
   })();
 
   entraPortada();
