@@ -1224,3 +1224,51 @@ html.zap-in::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events
   repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 1px,transparent 1px 3px);
   mix-blend-mode:screen;animation:zapIn .42s steps(7,end) forwards}
 @keyframes zapIn{0%{opacity:1;background-position:0 0,0 0,0 0;transform:scaleY(1)}40%{opacity:.85;background-position:0 0,37px 61px,0 2px}70%{opacity:.5;background-position:0 0,-53px 19px,0 1px;transform:scaleY(.02)}100%{opacity:0;transform:scaleY(.01)}}
+
+/* ---------- v27: móvil, la red como una tele vertical ---------- */
+.tv{display:none}
+@media (max-width:760px){
+  body:has(.tv) .zap{display:none}
+  .tv{display:block;position:relative;height:100svh;background:#000;color:#fff;overflow:hidden}
+  .tv__feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior-y:auto}
+  .tv__feed::-webkit-scrollbar{display:none}
+  .tv__can{position:relative;height:100svh;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;isolation:isolate}
+  .tv__can video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:contrast(1.08) saturate(1.06) brightness(.96)}
+  .tv--sports video{object-position:50% 30%}
+  .tv--news video{object-position:58% 40%}
+  .tv--ent video{object-position:30% 35%}
+  .tv__can::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(0,0,0,.62) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 48%,rgba(0,0,0,.82) 82%,#000 100%),
+    radial-gradient(130% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.45))}
+  .tv__grano{position:absolute;inset:-50%;z-index:2;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:tvGrano .6s steps(5) infinite}
+  @keyframes tvGrano{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}100%{transform:translate(0,0)}}
+  .tv__mosca{position:absolute;z-index:3;top:78px;left:18px;display:flex;align-items:center;gap:10px;opacity:.92}
+  .tv__mosca img{height:30px;width:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.5))}
+  .tv__mosca span{font:600 11px/1 var(--mono);letter-spacing:.08em;padding:5px 7px;border:1px solid rgba(255,255,255,.35)}
+  .tv__vivo{position:absolute;z-index:3;top:80px;right:58px;display:flex;align-items:center;gap:8px;font:600 11px/1 var(--mono);letter-spacing:.08em}
+  .tv__vivo i{width:9px;height:9px;border-radius:50%;background:#ff2d2d;box-shadow:0 0 12px #ff2d2d}
+  .tv__vivo b{font-weight:500;color:rgba(255,255,255,.7);margin-left:4px}
+  .tv__lt{position:absolute;z-index:3;left:18px;right:64px;bottom:178px;display:flex;flex-direction:column;align-items:flex-start}
+  .tv__lt-can{font:700 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:var(--k);color:#fff;padding:7px 10px;clip-path:inset(0 100% 0 0);transition:clip-path .45s cubic-bezier(.2,.9,.1,1) .05s}
+  .tv--ent .tv__lt-can{color:#140d00}
+  .tv__lt-prog{display:block;font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 62;text-transform:uppercase;font-size:clamp(46px,13.5vw,62px);line-height:.88;letter-spacing:-.01em;margin-top:10px;
+    clip-path:inset(0 0 100% 0);transform:translateY(18px);transition:clip-path .5s cubic-bezier(.2,.9,.1,1) .15s,transform .5s cubic-bezier(.2,.9,.1,1) .15s}
+  .tv__lt-txt{display:block;margin-top:12px;font-size:15px;line-height:1.4;color:rgba(255,255,255,.82);max-width:30ch;opacity:0;transition:opacity .4s .35s}
+  .tv__can.on .tv__lt-can{clip-path:inset(0 0 0 0)}
+  .tv__can.on .tv__lt-prog{clip-path:inset(-10% 0 -10% 0);transform:none}
+  .tv__can.on .tv__lt-txt{opacity:1}
+  .tv__ir{position:absolute;z-index:3;left:18px;bottom:112px;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:#fff;color:#0a0a0b;font:700 15px/1 var(--disp)}
+  .tv__idx{position:absolute;z-index:4;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;list-style:none;margin:0;padding:0}
+  .tv__idx li{display:flex;align-items:center;justify-content:center;width:32px;height:32px;font:600 10px/1 var(--mono);color:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.18);transition:all .3s}
+  .tv__idx li.on{color:#fff;border-color:var(--k);background:color-mix(in srgb,var(--k) 35%,transparent);box-shadow:0 0 18px color-mix(in srgb,var(--k) 55%,transparent)}
+  .tv__pista{position:absolute;z-index:4;left:0;right:0;bottom:84px;text-align:center;font:500 11px/1 var(--mono);letter-spacing:.08em;color:rgba(255,255,255,.55);pointer-events:none;transition:opacity .4s}
+  .tv__pista span{color:#fff}
+  .tv.movido .tv__pista{opacity:0}
+  .tv__zap{position:absolute;inset:0;z-index:5;pointer-events:none;opacity:0;
+    background:linear-gradient(transparent calc(50% - 3px),var(--zk,#fff) calc(50% - 3px),var(--zk,#fff) calc(50% + 3px),transparent calc(50% + 3px)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .tv__zap.si{animation:tvZap .38s steps(6,end)}
+  @keyframes tvZap{0%{opacity:.95;transform:scaleY(1)}55%{opacity:.7;background-position:0 0,40px 70px}100%{opacity:0;transform:scaleY(.02)}}
+}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.tv__grano{animation:none}.tv__zap.si{animation:none}}

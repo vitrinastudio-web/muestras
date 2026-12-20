@@ -354,5 +354,31 @@
     const h = document.documentElement; h.classList.add('zap-in'); setTimeout(() => h.classList.remove('zap-in'), 460);
   });
 
+  /* ---------- v27: móvil, la tele vertical: cada deslizamiento es un cambio de canal ---------- */
+  (() => {
+    const tv = $('.tv'); if (!tv || !matchMedia('(max-width:760px)').matches) return;
+    const cans = [...tv.querySelectorAll('.tv__can')], idx = [...tv.querySelectorAll('.tv__idx li')], zap = tv.querySelector('.tv__zap');
+    let actual = -1; const t0 = performance.now();
+    const pon = i => {
+      if (i === actual) return; const antes = actual; actual = i;
+      cans.forEach((c, k) => { const v = c.querySelector('video'); const on = k === i; c.classList.toggle('on', on);
+        if (on) { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); } else if (v.src) v.pause(); });
+      idx.forEach((l, k) => l.classList.toggle('on', k === i));
+      if (antes >= 0) {
+        tv.classList.add('movido');
+        zap.style.setProperty('--zk', getComputedStyle(cans[i]).getPropertyValue('--k'));
+        zap.classList.remove('si'); void zap.offsetWidth; zap.classList.add('si');
+        if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
+      }
+      // precarga el siguiente
+      const sig = cans[i + 1]?.querySelector('video'); if (sig && !sig.src) { sig.src = sig.dataset.src; sig.preload = 'auto'; }
+    };
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && e.intersectionRatio > .6) pon(+e.target.dataset.i); }), { root: tv.querySelector('.tv__feed'), threshold: [.6] });
+    cans.forEach(c => io.observe(c)); pon(0);
+    const tcs = [...tv.querySelectorAll('.tv__tc')];
+    setInterval(() => { const s = Math.floor((performance.now() - t0) / 1000), f = Math.floor((performance.now() - t0) / 33.3) % 30;
+      const z = n => String(n).padStart(2, '0'); const txt = `${z(Math.floor(s / 60) % 60)}:${z(s % 60)}:${z(f)}`; tcs.forEach(t => t.textContent = txt); }, 100);
+  })();
+
   entraPortada();
 })();
