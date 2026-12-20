@@ -84,7 +84,7 @@ if(rej){const C=document.body.dataset.canal;const lista=V.filter(v=>v.c===C&&!v.
  const EQ={emelec:/emelec|corriente azul/i,bsc:/barcelona|bsc|ídolo/i};
  const ordenP=$$('.filtros button').map(b=>b.dataset.p).filter(p=>p!=='todos');
  function mezcla(l){const g=ordenP.map(p=>l.filter(v=>v.p===p));const out=[];let i=0;while(out.length<l.length&&i<60){g.forEach(x=>{if(x[i])out.push(x[i])});i++}return out.concat(l.filter(v=>!out.includes(v)))}
- function filtra(){const l=lista.filter(v=>(prog==='todos'||v.p===prog)&&(!equipo||EQ[equipo].test(v.t+' '+v.p)));return prog==='todos'?mezcla(l):l}
+ function filtra(){const l=lista.filter(v=>(prog==='todos'||v.p===prog)&&(!equipo||EQ[equipo].test(v.t+' '+v.p)));return prog==='todos'&&C!=='sports'?mezcla(l):l}
  const MODO={sports:'jornada',news:'news',ent:'cartel',star:'revista'}[C]||'';
  const DS=['dom','lun','mar','mié','jue','vie','sáb'];
  const fd=d=>{const f=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));return{dd:String(f.getDate()).padStart(2,'0')+'/'+String(f.getMonth()+1).padStart(2,'0'),ds:DS[f.getDay()]}};
@@ -106,7 +106,7 @@ if(rej){const C=document.body.dataset.canal;const lista=V.filter(v=>v.c===C&&!v.
  $$('.programa[data-p],.pg[data-p]').forEach(p=>p.addEventListener('click',()=>{const b=$(`.filtros button[data-p="${p.dataset.p}"]`);if(b){b.click();$('#episodios').scrollIntoView({behavior:quieto?'auto':'smooth'})}}));
  pinta();
  $$('[data-ultimo]').forEach(a=>{const v=lista[0];if(v)a.dataset.v=v.id});
- $$('[data-fecha-prog]').forEach(el=>{const v=lista.find(x=>x.p===el.dataset.fechaProg);if(v)el.textContent='Último: '+fecha(v.d)});
+ $$('[data-fecha-prog]').forEach(el=>{const v=lista.find(x=>x.p===el.dataset.fechaProg);if(v){const dias=(Date.now()-new Date(+v.d.slice(0,4),+v.d.slice(4,6)-1,+v.d.slice(6,8)))/864e5;el.textContent=dias<45?'Último: '+fecha(v.d):'A la carta'}});
  $$('.otro--mon').forEach(o=>{const v=$('video',o);if(!v)return;const on=()=>{if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});o.classList.add('reprod')};o.addEventListener('mouseenter',on);o.addEventListener('focus',on);o.addEventListener('mouseleave',()=>{v.pause();o.classList.remove('reprod')})});
 }
 

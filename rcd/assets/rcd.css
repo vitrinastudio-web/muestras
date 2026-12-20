@@ -1552,3 +1552,20 @@ body[data-canal=ent] .titular em{font-family:var(--disp)!important;font-style:no
 @media (max-width:760px){.portada:has(.pmask) h1.titular{font-size:clamp(38px,11.5vw,50px)!important}}
 @media (min-width:761px){.pmask__w b.m{display:none}}
 @media (max-width:760px){.pmask__w b.d{display:none}.pmask{padding-top:calc(4% + 100px)}}
+/* v42: recorrido 3D por los platós */
+.viaje{position:relative;height:calc(100vh * 5.2);background:#050507;color:#f3f1ec}
+.viaje__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.viaje__gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+.viaje__pin::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.7)),linear-gradient(90deg,rgba(5,5,7,.85),transparent 45%)}
+.viaje__cab{position:absolute;z-index:2;top:clamp(70px,9vh,96px);left:var(--pad,24px);right:var(--pad,24px);display:flex;justify-content:space-between;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,236,.7)}
+.viaje__cab i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2d2d;margin-right:8px;animation:pulso 1.4s infinite}
+.viaje__parada{position:absolute;z-index:2;left:var(--pad,24px);bottom:clamp(90px,14vh,140px);max-width:min(460px,86vw);opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s;pointer-events:none}
+.viaje__parada.on{opacity:1;transform:none;pointer-events:auto}
+.viaje__n{display:inline-block;font-size:12px;letter-spacing:.12em;padding:4px 8px;background:var(--vk);color:#000;font-weight:600}
+.viaje__parada h2{margin:10px 0 8px;font-size:clamp(44px,7vw,104px);line-height:.88;text-transform:uppercase}
+.viaje__parada p{margin:0 0 18px;font-size:clamp(15px,1.2vw,18px);line-height:1.45;color:rgba(243,241,236,.82)}
+.viaje__idx{position:absolute;z-index:2;right:var(--pad,24px);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.viaje__idx li{width:4px;height:28px;background:rgba(255,255,255,.18)}
+.viaje--sin3d .viaje__pin{background:radial-gradient(80% 60% at 50% 40%,color-mix(in srgb,var(--vk,#2f6bff) 30%,#050507),#050507)}
+@media (max-width:760px){.viaje__parada{bottom:calc(84px + env(safe-area-inset-bottom));right:var(--pad,18px)}.viaje__pin::after{background:radial-gradient(120% 90% at 50% 35%,transparent 45%,rgba(0,0,0,.75)),linear-gradient(0deg,rgba(5,5,7,.92),transparent 55%)}.viaje__idx{top:38%}}
+@media (max-width:760px){.mvm{padding-bottom:28px;min-height:auto}.mvm__bajar{padding:6px 4px 0}}
