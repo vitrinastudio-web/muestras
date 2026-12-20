@@ -328,7 +328,7 @@ void main(){
     ratS.lerp(rat, .05); U.par.value.copy(ratS); coloca();
     U.pv.value = Math.max(0, 1 - (t - tPv) * 2.2);
     capa.style.opacity = (Math.min(1, Math.max(0, (U.intro.value - 2.1) * 2)) * (1 - U.dd.value * 3)).toFixed(3);
-    const sp = buceo ? Math.min(1, Math.max(0, scrollY / zap.clientHeight)) : 0;
+    const sp = buceo ? Math.min(1, Math.max(0, scrollY / (zap.clientHeight * .55))) : 0;
     zap.style.setProperty('--sp', sp.toFixed(3));
     const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
     U.dd.value = ease(sp / .95);

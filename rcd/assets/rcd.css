@@ -1433,3 +1433,37 @@ body[data-canal=ent] .titular em{font-family:var(--disp)!important;font-style:no
 @media (max-width:760px){.mv__caja,.mv__pista{display:none}}
 @keyframes pulso{50%{opacity:.25}}
 .mv__pista{bottom:auto;top:calc(100% - 205px);right:clamp(20px,3.5vw,50px)}
+/* v36: ronda 7 limpieza */
+.gl-buceo .zap+section{margin-top:22vh}
+.gl-buceo .zap::before{opacity:calc((var(--sp,0) - .5) * 2.4)}
+.cab,.cab.solida{background:#070708}
+@media (max-width:760px){body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}.pie{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media (max-width:760px){.pie__top{display:grid;grid-template-columns:1fr 1fr;gap:26px 18px}.pie__top>div:first-child{grid-column:1/-1}.pie__top>div[style]{display:block}.pie__top h4{font-size:13px;color:var(--k);margin-bottom:8px}.pie__top ul{display:grid;gap:7px;font-size:14px}}
+/* v37: sala de control en el móvil */
+.mvm{display:none}
+@media (max-width:760px){
+.mvm{display:flex;flex-direction:column;gap:10px;min-height:100svh;padding:78px 16px 22px;background:radial-gradient(120% 60% at 50% 0%,#151519 0%,#070708 60%);color:#f3f1ec;position:relative;overflow:hidden}
+.mvm::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.mvm__top{display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,241,236,.7)}
+.mvm__top i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2d2d;margin-right:8px;box-shadow:0 0 0 4px rgba(255,45,45,.18);animation:pulso 1.4s infinite}
+.mvm__top b{color:#ffb21c;font-weight:600}
+.mvm__pgm{position:relative;aspect-ratio:16/9;border:2px solid var(--k);box-shadow:0 0 0 1px #000,0 0 34px rgba(255,45,45,.35);background:#000;overflow:hidden}
+.mvm__pgm video{width:100%;height:100%;object-fit:cover;display:block}
+.mvm__scan{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.06),transparent 30%,transparent 70%,rgba(0,0,0,.35))}
+.mvm__et{margin:0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;display:flex;gap:8px}
+.mvm__et b{color:#ff2d2d}
+.mvm__rej{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
+.mvm__in{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:5px;-webkit-tap-highlight-color:transparent}
+.mvm__in img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1.5px solid rgba(255,255,255,.14);filter:saturate(.85) brightness(.85);transition:border-color .15s,filter .15s}
+.mvm__in span{font-size:9.5px;letter-spacing:.06em;color:rgba(243,241,236,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvm__in.pvw img{border-color:#3dff7a;box-shadow:0 0 16px rgba(61,255,122,.45);filter:none}
+.mvm__in.al-aire img{border-color:#ff2d2d;filter:none}
+.mvm__in.al-aire span{color:#ff6b6b}
+.mvm__h{margin:14px 0 0;font-size:clamp(44px,13vw,60px);line-height:.9;text-transform:uppercase}
+.mvm__h em{display:block;font-style:normal;color:transparent;-webkit-text-stroke:1.5px #f3f1ec}
+.mvm__pista{margin:4px 0 0;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#3dff7a;display:flex;align-items:center;gap:8px}
+.mvm__pista i{width:7px;height:7px;border-radius:50%;background:#3dff7a;animation:pulso 1.4s infinite}
+.mvm__bajar{margin-top:auto;align-self:center;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(243,241,236,.7);padding:10px 4px}
+}
+@media (max-width:760px){.mvm__rej{grid-template-columns:repeat(3,minmax(0,1fr))}.mvm__in{min-width:0}.mvm__in img{height:auto;max-width:100%}}
+@media (max-width:760px){.mvm{padding-bottom:86px}.mvm__h{margin-top:18px}}
