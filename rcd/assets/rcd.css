@@ -690,3 +690,7 @@ body{transition:background-color .4s}
 .ep__vivo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
 .ep__img.con-vivo img{opacity:0}
 .ep__img.con-vivo .ep__dur{z-index:2}
+/* v9c: etiquetas con la letra de la marca; la mono solo para lo que en tele es mono (CH, horas, duraciones, rótulos) */
+.mono{font-family:var(--disp);font-weight:600;font-variation-settings:"wdth" 100;letter-spacing:.045em}
+.zap__osd .mono,.ep__dur,.ep__dur.mono{font-family:var(--mono);font-weight:500;font-variation-settings:normal}
+.ep__meta,.chip-c,.ahora__link{font-family:var(--disp);font-weight:500;font-variation-settings:"wdth" 100;letter-spacing:.01em}
