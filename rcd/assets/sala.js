@@ -231,6 +231,37 @@ void main(){
   const tic = () => { eti.reloj.d.textContent = 'GYE ' + fmt.format(new Date()); };
   tic(); setInterval(tic, 1000);
   let geo = { win: [1, 1], cen: [.5, .5] };
+  // multivisión interactivo (ordenador): pasar por un monitor lo pone en PREVIO (verde); clic, lo corta al aire; clic en el programa, entra al canal
+  let hov = -1, hovK = -1;
+  const caja = document.createElement('span'); caja.className = 'mv__caja'; capa.appendChild(caja);
+  const pista = document.createElement('span'); pista.className = 'mv__pista'; pista.textContent = 'Toca un monitor para ponerlo al aire'; capa.appendChild(pista);
+  const BIG = [1, 2, 3, 6, 7, 8];
+  const hit = e => {
+    if (!geo.T || U.dd.value > .05) return -1;
+    const zr = zap.getBoundingClientRect(), X = (e.clientX - zr.left) / geo.w, Y = (e.clientY - zr.top) / geo.h;
+    const ex = (X - .5) * geo.win[0] + geo.cen[0], ey = (Y - .5) * geo.win[1] + geo.cen[1];
+    const px = geo.A.x + (ex - geo.T.x) * geo.T.z, py = geo.A.y + (ey - geo.T.y) * geo.T.w;
+    const i = CAJAS.findIndex(c => px >= c[0] && px <= c[0] + c[2] && py >= c[1] && py <= c[1] + c[3]);
+    return i < 0 ? -1 : (BIG.includes(i) ? 1 : i);
+  };
+  const kDe = i => i === 1 ? alAire : datos.findIndex(d => d.c === TILE[i]);
+  const libre = e => !e.target.closest('a,button,input,h1,p,.zap__txt,.mando,.cab');
+  if (!movil) {
+    let tHov = 0;
+    zap.addEventListener('pointermove', e => {
+      const i = libre(e) ? hit(e) : -1; if (i === hov) return; hov = i; zap.style.cursor = i >= 0 ? 'pointer' : '';
+      caja.classList.toggle('es-pgm', i === 1);
+      const k = i >= 0 ? kDe(i) : -1; clearTimeout(tHov);
+      if (i > 1 && k >= 0 && k !== alAire && k !== hovK) tHov = setTimeout(() => { hovK = k; previo(k); }, 140);
+    });
+    zap.addEventListener('pointerleave', () => { hov = -1; zap.style.cursor = ''; });
+    zap.addEventListener('click', e => {
+      if (!libre(e)) return; const i = hit(e); if (i < 0) return; const k = kDe(i); if (k < 0) return;
+      pista.classList.add('fuera');
+      if (i === 1) { const u = datos[alAire] && datos[alAire].url; if (u) location.href = u; return; }
+      zap.classList.add('quieto'); window.RCDponer && window.RCDponer(k, true);
+    });
+  }
   const tit = zap.querySelector('h1');
   const coloca = () => {
     const zr = zap.getBoundingClientRect(), tr0 = tit ? tit.getBoundingClientRect() : null;
@@ -245,6 +276,10 @@ void main(){
       const ew = e.w || (e.w = e.d.offsetWidth || 90), x0 = k === 'reloj' ? X - ew : X;
       const bajoTit = tit && X < tR.right && x0 + ew > tR.left && Y + 12 > tR.top && Y < tR.bottom;
       e.d.style.visibility = (x0 < 2 || x0 + ew > w - 2 || bajoTit) ? 'hidden' : ''; }
+    geo = { win, cen, T, A, w, h };
+    if (hov >= 0) { const c = CAJAS[hov], P = (x, y) => [((T.x + (x - A.x) / T.z - cen[0]) / win[0] + .5) * w, ((T.y + (y - A.y) / T.w - cen[1]) / win[1] + .5) * h];
+      const p0 = P(c[0], c[1]), p1 = P(c[0] + c[2], c[1] + c[3]); caja.style.transform = `translate(${p0[0].toFixed(1)}px,${p0[1].toFixed(1)}px)`; caja.style.width = (p1[0] - p0[0]).toFixed(1) + 'px'; caja.style.height = (p1[1] - p0[1]).toFixed(1) + 'px'; caja.style.opacity = 1; }
+    else caja.style.opacity = 0;
   };
 
   const tam = () => {

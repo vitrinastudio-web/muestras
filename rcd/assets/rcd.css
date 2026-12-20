@@ -1416,3 +1416,20 @@ body[data-canal=ent] .titular em{font-family:var(--disp)!important;font-style:no
 }
 .cab__wa{display:none}
 @media (max-width:760px){.cab__wa{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--filete);color:#25d366;margin-right:8px}}
+/* v34: ronda 6 */
+.tv__vivo:not(.es-vivo):not(.es-rec):not(.no-vivo){visibility:hidden}
+@media (min-width:761px){main .mono{font-size:max(12.5px,.8125rem)!important}}
+:root{--tenue:#9a9aa2}
+.descanso{display:flex;align-items:center;gap:.6em;margin:0 0 14px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#f3f1ec}
+.descanso .vivo-dot{background:#f5b301;box-shadow:0 0 0 4px rgba(245,179,1,.18)}
+/* v35: multivisión interactivo */
+.mv__caja{position:absolute;left:0;top:0;border:2px solid #3dff7a;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 22px rgba(61,255,122,.35);opacity:0;transition:opacity .15s;pointer-events:none}
+.mv__caja.es-pgm{border-color:#ff2d2d;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 0 26px rgba(255,45,45,.4)}
+.mv__caja::after{content:'CLIC · AL AIRE';position:absolute;left:-2px;top:-20px;background:#3dff7a;color:#04140a;font:700 10px/1 var(--mono);letter-spacing:.1em;padding:4px 6px}
+.mv__caja.es-pgm::after{content:'CLIC · ENTRAR AL CANAL';background:#ff2d2d;color:#fff}
+.mv__pista{position:absolute;right:3vw;bottom:9vh;font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#3dff7a;padding:8px 12px;border:1px solid rgba(61,255,122,.45);background:rgba(4,20,10,.55);backdrop-filter:blur(6px);transition:opacity .4s}
+.mv__pista::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#3dff7a;margin-right:8px;vertical-align:1px;animation:pulso 1.4s infinite}
+.mv__pista.fuera{opacity:0}
+@media (max-width:760px){.mv__caja,.mv__pista{display:none}}
+@keyframes pulso{50%{opacity:.25}}
+.mv__pista{bottom:auto;top:calc(100% - 205px);right:clamp(20px,3.5vw,50px)}

@@ -192,7 +192,7 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
  if(main){pintaAhora();setInterval(pintaAhora,30000);document.addEventListener('click',e=>{const b=e.target.closest('.ahora [data-p]');if(!b)return;const p=P[+b.dataset.p],t=ec();ver(p,enVivo(p,t.min,t.dia))})}
  /* página de parrilla */
  const riel=$('#riel');
- if(riel){const tabs=[...document.querySelectorAll('.dias button')],lista=$('#listaDia');let dia=ec().dia;
+ if(riel){const tabs=[...document.querySelectorAll('.dias button')],lista=$('#listaDia');let dia=ec().dia;{const hoy=dia;let k=0;while(!deDia(dia).length&&k<7){dia=dia%7+1;k++}if(dia!==hoy){const ds=document.querySelector('.dias');if(ds&&!document.querySelector('.descanso')){const n=document.createElement('p');n.className='descanso mono';const DN2=['','lunes','martes','miércoles','jueves','viernes','sábado','domingo'];n.innerHTML='<span class="vivo-dot"></span> Hoy '+DN2[hoy]+' la red descansa · Te enseñamos la programación del '+DN2[dia];ds.before(n)}}}
   const DN=['','lunes','martes','miércoles','jueves','viernes','sábado','domingo'],BY=['','MO','TU','WE','TH','FR','SA','SU'];
   function proximos(n){const t=ec(),out=[];for(let k=0;k<8&&out.length<n;k++){const d=(t.dia-1+k)%7+1;deDia(d).forEach(p=>{if(out.length>=n)return;const fin2=mins(p.h)+p.m;if(k===0&&fin2<=t.min)return;out.push({p,d,k,vivo:k===0&&enVivo(p,t.min,d)})})}return out}
   function ics(p){const t=ec();let k=0;for(;k<8;k++){const d=(t.dia-1+k)%7+1;if(p.d.includes(d)&&(k>0||mins(p.h)>t.min))break}
