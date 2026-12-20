@@ -1569,3 +1569,34 @@ body[data-canal=ent] .titular em{font-family:var(--disp)!important;font-style:no
 .viaje--sin3d .viaje__pin{background:radial-gradient(80% 60% at 50% 40%,color-mix(in srgb,var(--vk,#2f6bff) 30%,#050507),#050507)}
 @media (max-width:760px){.viaje__parada{bottom:calc(84px + env(safe-area-inset-bottom));right:var(--pad,18px)}.viaje__pin::after{background:radial-gradient(120% 90% at 50% 35%,transparent 45%,rgba(0,0,0,.75)),linear-gradient(0deg,rgba(5,5,7,.92),transparent 55%)}.viaje__idx{top:38%}}
 @media (max-width:760px){.mvm{padding-bottom:28px;min-height:auto}.mvm__bajar{padding:6px 4px 0}}
+/* v43: sala de control del móvil a pantalla completa, vídeo vertical 1080p sin duotono */
+@media (max-width:760px){
+.mvm{min-height:100svh;justify-content:flex-end;gap:12px;padding:70px 16px 92px;background:#050507}
+.mvm__pgm{position:absolute;inset:0;aspect-ratio:auto;border:0;box-shadow:none;z-index:0}
+.mvm__pgm video,.mvm__in.al-aire img,.mvm__in.pvw img{filter:none}
+.mvm__pgm::before{background:linear-gradient(180deg,rgba(5,5,7,.7) 0%,rgba(5,5,7,0) 18%,rgba(5,5,7,0) 38%,rgba(5,5,7,.82) 66%,#050507 100%);mix-blend-mode:normal;opacity:1}
+.mvm__pgm::after{display:none}
+.mvm>*:not(.mvm__pgm){position:relative;z-index:2}
+.mvm__top{order:0;margin-bottom:auto}
+.mvm__h{order:1;margin:0;font-size:clamp(46px,14vw,64px)}
+.mvm__lema{order:2;margin:0}
+.mvm__wa{order:3}
+.mvm__et{order:4;margin:6px 0 0}
+.mvm__rej{order:5;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:0}
+.mvm__in span{display:none}
+.mvm__in img{filter:grayscale(1) brightness(.75)}
+.mvm__in{--dk:transparent}
+}
+@media (max-width:760px){.mvm__bajar{display:none!important}.mvm__pgm::before{background:linear-gradient(180deg,rgba(5,5,7,.7) 0%,rgba(5,5,7,0) 16%,rgba(5,5,7,0) 34%,rgba(5,5,7,.86) 58%,#050507 76%)}.mvm__pgm video{object-position:50% 0;height:80%}}
+@media (max-width:760px){.mvm__pgm::before{background:linear-gradient(180deg,rgba(5,5,7,.7) 0%,rgba(5,5,7,0) 16%,rgba(5,5,7,0) 30%,rgba(5,5,7,.9) 50%,#050507 60%)}}
+/* v43: pie compacto en móvil (la barra fija ya no tapa los logos) */
+@media (max-width:760px){
+.pie{padding:36px 0 calc(110px + env(safe-area-inset-bottom))}
+.pie__top{grid-template-columns:1fr!important;gap:0}
+.pie__top>div:not(:first-child){padding:12px 0;border-top:1px solid var(--filete)}
+.pie__top>div:first-child{padding-bottom:16px}
+.pie h4{margin:0 0 2px}
+.pie ul{display:flex;flex-wrap:wrap;gap:0 16px}
+.pie li a{min-height:36px;font-size:14px}
+.pie__firma{margin-top:20px}
+}

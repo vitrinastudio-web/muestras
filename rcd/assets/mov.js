@@ -417,7 +417,7 @@ window.RCDestado = function (c) {
     setTimeout(() => {
       ins.forEach(x => x.classList.remove('al-aire', 'pvw')); b.classList.add('al-aire');
       if (window.RCDcrt && manual && !matchMedia('(prefers-reduced-motion: reduce)').matches) window.RCDcrt(K[b.dataset.c] || [1,1,1]);
-      v.poster = 'media/mv/' + b.dataset.v + '.jpg'; v.src = 'media/' + b.dataset.v + '.mp4'; v.play().catch(() => {});
+      v.poster = 'media/mv/' + b.dataset.v + '-vert.jpg'; v.src = 'media/' + b.dataset.v + '-vert.mp4'; v.play().catch(() => {});
       et.textContent = b.dataset.n; pgm.style.setProperty('--mk', getComputedStyle(b).getPropertyValue('--k')); if (navigator.vibrate && manual) try { navigator.vibrate(12); } catch (e) {}
     }, manual ? 260 : 700);
   };
