@@ -1065,3 +1065,4 @@ body:has(.dias) .visor__id{display:none}
 .portada .pcompleta{bottom:auto;top:120px;right:var(--pad,24px)}
 @media (min-width:1001px){.enset{grid-template-columns:1.8fr 1fr}}
 @media (max-width:760px){.portada .pcompleta{top:auto;bottom:96px}}
+@media (min-width:761px){.portada .pcompleta{top:auto;bottom:32px}}

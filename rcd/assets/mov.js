@@ -215,9 +215,13 @@
   (() => {
     const riel = $('#riel'); if (!riel) return;
     let nota = document.createElement('p'); nota.className = 'riel__nota'; riel.after(nota);
+    let mo, pend = false;
     const pliega = () => {
+      mo && mo.disconnect();
       const vac = [...riel.querySelectorAll('.riel__fila.vacia')];
-      vac.forEach(f => f.classList.add('plegada'));
+      riel.querySelectorAll('.riel__fila.plegada:not(.vacia)').forEach(f => f.classList.remove('plegada'));
+      vac.forEach(f => { if (!f.classList.contains('plegada')) f.classList.add('plegada'); });
+      mira();
       if (!vac.length) { nota.hidden = true; return; }
       nota.hidden = false;
       nota.innerHTML = vac.map(f => {
@@ -226,7 +230,8 @@
         return `<span style="--k:${getComputedStyle(f).getPropertyValue('--k')}"><b>${n}</b> ${t.replace(/^Vuelve/, 'vuelve')}</span>`;
       }).join('');
     };
-    new MutationObserver(pliega).observe(riel, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+    function mira() { mo.observe(riel, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); }
+    mo = new MutationObserver(() => { if (pend) return; pend = true; requestAnimationFrame(() => { pend = false; pliega(); }); });
     pliega();
   })();
 
