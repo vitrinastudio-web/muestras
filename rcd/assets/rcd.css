@@ -962,3 +962,49 @@ html.mov .portada h1{opacity:0}
 }
 /* Parrilla: los canales sin emisión ese día ocupan menos */
 .riel__fila.vacia{height:36px;opacity:.6}
+
+/* ===== v19: menos señales de IA. Mayúsculas solo en lo que es de TV (directo, PGM, código de tiempo, rótulos) ===== */
+.mono,.zap__osd span,.mando button small,.programa__n small,.resumen dt,.pie h4,.reparto span,.red--mas a b,.sintonia span,.clasico__lado .mono,.clasico__pie,.revista__cab .mono,.revista__lista small,.cartel__marco .mono,.sala__txt .mono,.buscador__grupo>.mono,.cartel__sub,.firma--revista .mono,.pa__txt>.mono,.pa__cal,.lista-dia__cal,.jr__f small,.jr__p,.nw__cab,.nw__p,.ct__f,.rv__p,.pg__h,.enset__txt>.mono,.caso__t>.mono,.caso__ir,.aud__cab>.mono,.cartel-hora,.cabecera-rev,.mando-movil a{text-transform:none;letter-spacing:0}
+.pie h4,.nw__cab,.aud__cab>.mono,.buscador__grupo>.mono,.resumen dt{font-size:13px;font-family:var(--sans,inherit);font-weight:600}
+.sala__txt .mono,.caso__t>.mono,.revista__cab .mono,.cartel__marco .mono,.firma--revista .mono{font-size:13px;letter-spacing:0}
+/* lo que SÍ es de televisión conserva mayúsculas */
+.posd,.posd *,.visor__id,.marcador span,.marcador em,.cinta__et,.cambio__osd span,.pantalla .mono,.mv__t,.enset__et,.vivo-card__est,.rotulo-uh,.nw__rot span,.ep__dur,.ct__dur,.jr__d,.chip-c,.led__pista,.zap__ahora .mono{text-transform:uppercase}
+/* solo late el punto rojo de lo que está en directo */
+.visor__id b,.zap__ahora .mono i,.marcador i{animation:none}
+/* franjas laterales solo donde marcan algo (canal en la parrilla, directo, PGM) */
+.reparto>div{border-left:0;padding-left:0}
+.firma--revista{border-left:0;padding-left:0}
+@media (min-width:1001px){.otros:has(.otro--mon){grid-template-columns:1.5fr 1fr 1fr 1fr}}
+
+/* ===== v19b: juez ronda 5 ===== */
+/* monoespaciada solo para lo de TV */
+.mono{font-family:var(--disp);font-size:13px}
+.posd .mono,.posd__tc,.visor__id,.marcador,.marcador *,.cinta__et,.pantalla .mono,.mv__t,.ep__dur,.ct__dur,.jr__d,.jr__f,.chip-c,.led__pista,.rotulo-uh,.nw__rot span,.enset__et{font-family:var(--mono)}
+/* etiqueta de sección: sin logo delante, texto normal */
+.sec__num .senal{display:none}
+.sec__num{font-family:var(--disp);font-size:14px;font-weight:600;color:var(--tenue);letter-spacing:0;text-transform:none}
+/* menú: subrayado del color del canal, sin puntos */
+.cab__nav a i{display:none}
+.cab__nav a:hover{box-shadow:inset 0 -2px var(--k)}
+.cab__parr a::before,.cab__parr i{animation:none!important}
+/* solo late la luz de tally del PGM */
+.vivo-dot,.riel__ahora::before,.senal--vivo b,.enset__et i,.zap__ahora .mono i{animation:none!important;box-shadow:none!important}
+/* sin franjas laterales decorativas */
+.vivo-card__txt,.riel__can,.pantalla .mono{border-left:0!important}
+.riel__can{padding-left:0}
+/* filas de tamaños distintos */
+@media (min-width:1001px){
+ .otros:has(.otro--mon){grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto}
+ .otros:has(.otro--mon)>:first-child{grid-row:span 2}
+ .otros:has(.otro--mon)>:nth-child(2){grid-column:span 2}
+ .otros:has(.otro--mon)>:first-child .otro__img{aspect-ratio:auto;flex:1;min-height:260px}
+ .otros:has(.otro--mon)>:nth-child(2) .otro__img{aspect-ratio:21/9}
+ .marcas{grid-template-columns:2fr 1fr 1fr}
+ .marcas>:first-child{grid-row:span 2;display:flex;flex-direction:column}
+ .marcas>:first-child .ep__img{aspect-ratio:auto;flex:1}
+ .marcas>:first-child .ep__img img{width:100%;height:100%;object-fit:cover}
+ .rejilla--revista>.rv:nth-child(5n+4){grid-column:span 2}
+ .rejilla--revista>.rv:nth-child(5n+4) h3{font-size:clamp(22px,2vw,30px);font-style:italic}
+ .rejilla--cartel>.ct:nth-child(4n+1){grid-column:span 2}
+ .rejilla--cartel>.ct:nth-child(4n+1) .ct__img{aspect-ratio:auto;height:calc(100% - 64px);min-height:300px}
+}

@@ -198,5 +198,18 @@
     io3.observe(muro);
   }
 
+  /* ---------- v19b: el marco nunca tapa texto ---------- */
+  (() => {
+    const vz = $('.visor'); if (!vz) return;
+    const id = vz.querySelector('.visor__id');
+    const pie = $('footer, .pie');
+    let enPie = false;
+    if (pie) new IntersectionObserver(es => { enPie = es[0].isIntersecting; t(); }).observe(pie);
+    const t = () => { if (id) id.style.opacity = scrollY < innerHeight * 0.85 ? '' : '0'; vz.style.opacity = enPie ? '0' : ''; };
+    addEventListener('scroll', t, { passive: true }); t();
+    const m = $('.marcas > :first-child img');
+    if (m) m.src = m.src.replace('-360.webp', '-640.webp');
+  })();
+
   entraPortada();
 })();
