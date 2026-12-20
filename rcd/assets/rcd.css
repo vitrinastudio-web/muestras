@@ -696,3 +696,13 @@ body{transition:background-color .4s}
 .ep__meta,.chip-c,.ahora__link{font-family:var(--disp);font-weight:500;font-variation-settings:"wdth" 100;letter-spacing:.01em}
 @media (max-width:1080px) and (min-width:761px){ .zap__txt{padding-bottom:88px} }
 .chip-c,.chip-c *{font-family:var(--disp)!important;font-weight:600;font-variation-settings:"wdth" 100;letter-spacing:.04em}
+
+/* sala de control */
+.mv{position:absolute;inset:0;pointer-events:none;z-index:1;transition:opacity .3s}
+.mv__t{position:absolute;left:0;top:0;font:500 10px/1 var(--mono);letter-spacing:.08em;color:rgba(235,238,245,.55);white-space:nowrap;text-transform:uppercase}
+.mv__t--pgm{color:#fff;font-weight:700;font-size:11px;letter-spacing:.1em}
+.mv__t--pvw{color:#3dff7a;font-weight:700}
+.mv__t--reloj{color:#ffb21c;font-size:13px;font-weight:600;letter-spacing:.12em}
+.gl-sala .zap__osd{display:none}
+@media (min-width:761px){.gl-sala .zap__txt h1{font-size:clamp(56px,9.2vw,150px)}}
+@media (max-width:760px){.mv__t{font-size:8px}.mv__t--pgm{font-size:9px}.mv__t--reloj{font-size:10px}}
