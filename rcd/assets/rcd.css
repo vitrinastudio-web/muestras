@@ -1467,3 +1467,20 @@ body[data-canal=ent] .titular em{font-family:var(--disp)!important;font-style:no
 }
 @media (max-width:760px){.mvm__rej{grid-template-columns:repeat(3,minmax(0,1fr))}.mvm__in{min-width:0}.mvm__in img{height:auto;max-width:100%}}
 @media (max-width:760px){.mvm{padding-bottom:86px}.mvm__h{margin-top:18px}}
+/* v38: duotono por canal: el metraje se vuelve gráfico (oculta la calidad webcam) */
+.portada--sports{--dk:var(--sports)}.portada--news{--dk:var(--news)}.portada--ent{--dk:var(--ent)}.portada--star{--dk:var(--star)}.portada--yeveya{--dk:var(--yeveya)}
+.tv__can{--dk:var(--k)}
+.portada>video,.tv__can>video,.mvm__pgm video,.mvm__in img{filter:grayscale(1) contrast(1.35) brightness(.92)}
+.portada>video+*,.portada::before{}
+.portada::before,.tv__can::before,.mvm__pgm::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:var(--dk,#fff);mix-blend-mode:multiply;opacity:.92}
+.tv__can::after,.mvm__pgm::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 30%,transparent 32%);background-size:4px 4px;opacity:.35;mix-blend-mode:multiply}
+.portada .portada__trama{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.55) 30%,transparent 32%);background-size:4px 4px;opacity:.35}
+.portada>*:not(video){z-index:2}.portada>.ancho{position:relative}
+.portada::after{z-index:1}
+.mvm__pgm{--dk:var(--mk,#ff2d2d)}
+.mvm__in{--dk:var(--k)}
+.mvm__in{position:relative}
+.mvm__in::before{content:"";position:absolute;left:0;right:0;top:0;aspect-ratio:16/9;background:var(--dk);mix-blend-mode:multiply;opacity:.9;pointer-events:none}
+.mvm__pgm{--dk:var(--mk,var(--sports))}
+.portada>.ancho{position:relative!important;z-index:3}
+@media (max-width:760px){.portada .posd{display:none}}

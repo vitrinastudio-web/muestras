@@ -36,7 +36,7 @@ window.RCDestado = function (c) {
     if (!portada || quieto) return;
     const h1 = $('h1', portada); if (!h1) return;
     h1.setAttribute('aria-label', h1.textContent.trim());
-    const sp = splitText ? splitText(h1, { words: { wrap: 'clip' }, chars: true }) : null;
+    const sp = splitText ? splitText(h1, { words: true, chars: true }) : null;
     if (sp && sp.words) sp.words.forEach(w => { w.style.whiteSpace = 'nowrap' });
     const letras = sp ? sp.chars : [h1];
     const tl = createTimeline({ defaults: { ease: 'out(4)' } });
@@ -418,7 +418,7 @@ window.RCDestado = function (c) {
       ins.forEach(x => x.classList.remove('al-aire', 'pvw')); b.classList.add('al-aire');
       if (window.RCDcrt && manual && !matchMedia('(prefers-reduced-motion: reduce)').matches) window.RCDcrt(K[b.dataset.c] || [1,1,1]);
       v.poster = 'media/mv/' + b.dataset.v + '.jpg'; v.src = 'media/' + b.dataset.v + '.mp4'; v.play().catch(() => {});
-      et.textContent = b.dataset.n; if (navigator.vibrate && manual) try { navigator.vibrate(12); } catch (e) {}
+      et.textContent = b.dataset.n; pgm.style.setProperty('--mk', getComputedStyle(b).getPropertyValue('--k')); if (navigator.vibrate && manual) try { navigator.vibrate(12); } catch (e) {}
     }, manual ? 260 : 700);
   };
   ins.forEach((b, i) => b.addEventListener('click', () => { auto = false; clearTimeout(t); m.querySelector('.mvm__pista').style.opacity = 0; corta(b, true); }));
