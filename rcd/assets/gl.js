@@ -380,7 +380,7 @@ function arranca() {
     suelo.visible = true; polvo.visible = true;
 
     const ri = intro ? Math.max(0, 1 - Math.max(0, t - .5) / .6) : 0;
-    const rc = dc > 0 && dc < .5 ? Math.sin(dc / .5 * Math.PI) * .8 : 0;
+    const rc = dc > 0 && dc < .35 ? Math.sin(dc / .35 * Math.PI) * .6 : 0;
     UF.ruido.value = Math.max(ri * .6, rc);
     UF.enc.value = intro ? Math.min(1, Math.max(0, (t - .55) / .7)) : 1;
     UF.t.value = t;

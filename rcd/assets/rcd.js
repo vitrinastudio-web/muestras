@@ -40,7 +40,7 @@ if(!quieto&&'IntersectionObserver'in window){const io=new IntersectionObserver(e
 const zap=$('.zap');const GL=()=>document.documentElement.classList.contains('gl');
 if(zap){
  const vids=$$('.zap__v',zap),btns=$$('.mando button',zap),datos=JSON.parse($('#zapDatos').textContent);
- const cv=$('.zap__ruido',zap),cx=cv.getContext('2d');let actual=0,timer,DUR=6500;
+ const cv=$('.zap__ruido',zap),cx=cv.getContext('2d');let actual=0,timer,DUR=9000;
  if(quieto||innerWidth<640)zap.classList.add('quieto');
  window.RCDponer=(i,r)=>poner(i,r);
  if(!GL()&&!quieto&&!sessionStorage.getItem('rcdOn')){zap.classList.add('encendiendo');sessionStorage.setItem('rcdOn','1');setTimeout(()=>zap.classList.remove('encendiendo'),1300)}
