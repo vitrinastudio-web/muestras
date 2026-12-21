@@ -462,7 +462,7 @@ window.RCDestado = function (c) {
 /* v40: el nombre gigante del canal ocupa todo el ancho */
 (() => {
   const m = document.querySelector('.pmask'); if (!m) return; const w = m.querySelector('.pmask__w');
-  const ajusta = () => { const anc = m.parentElement.clientWidth - 2 * Math.max(12, Math.min(40, innerWidth * .03)); const nl = [...w.children].filter(b => b.offsetParent).length; const alto = m.parentElement.clientHeight * (innerWidth < 761 ? .40 : nl > 1 ? .62 : .40) / nl;
+  const ajusta = () => { const anc = m.parentElement.clientWidth - 2 * Math.max(12, Math.min(40, innerWidth * .03)); const nl = [...w.children].filter(b => b.offsetParent).length; const alto = m.parentElement.clientHeight * (innerWidth < 761 ? .40 : nl > 1 ? .47 : .40) / nl;
     w.querySelectorAll('b').forEach(b => { b.style.fontSize = '100px'; const r = anc / b.getBoundingClientRect().width; b.style.fontSize = Math.min(100 * r, alto / .8) + 'px'; }); };
   ajusta(); addEventListener('resize', ajusta); document.fonts && document.fonts.ready.then(ajusta);
 })();
