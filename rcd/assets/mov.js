@@ -428,7 +428,7 @@ window.RCDestado = function (c) {
 
 /* v39: ident de canal: letras gigantes con el vídeo del canal dentro; cambia solo cada 4,2 s o al tocar */
 (() => {
-  const s = document.querySelector('.ident'); if (!s || !matchMedia('(max-width:760px)').matches) return;
+  const s = document.querySelector('.ident'); if (!s || !matchMedia('(max-width:760px)').matches || getComputedStyle(s).display === 'none') return;
   const v = s.querySelector('.ident__v'), ws = [...s.querySelectorAll('.ident__w')], bs = [...s.querySelectorAll('.ident__barras li')];
   const ch = s.querySelector('#identCh'), sub = s.querySelector('#identSub'), reloj = s.querySelector('#identReloj');
   const K = { sports: [.18,.42,1], news: [1,.18,.18], ent: [1,.7,.11], star: [1,.31,.76], yeveya: [.22,.72,1] };

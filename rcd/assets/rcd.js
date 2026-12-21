@@ -268,3 +268,5 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
  const tc=document.querySelector('[data-tc]');
  if(tc&&!q){const t0=performance.now(),p=n=>String(n).padStart(2,'0');const f=()=>{const s=(performance.now()-t0)/1000;tc.textContent=`${p(s/3600|0)}:${p(s/60%60|0)}:${p(s%60|0)}:${p((s%1)*25|0)}`;requestAnimationFrame(f)};f()}
 })();
+/* v50: vídeos a sangre solo al acercarse */
+(function(){const vs=document.querySelectorAll('video[data-lazy]');if(!vs.length)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;io.unobserve(v);v.querySelectorAll('source[data-src]').forEach(s=>{s.src=s.dataset.src;s.removeAttribute('data-src')});v.load();v.play().catch(()=>{})}),{rootMargin:'600px 0px'});vs.forEach(v=>io.observe(v))})();

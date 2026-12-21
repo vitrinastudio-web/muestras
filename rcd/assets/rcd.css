@@ -1755,3 +1755,11 @@ body .mvm__h.titular em{background:#ff2d2d!important}
 .sangre__txt small{color:#9a9aa0;font-size:12px}
 .pie a,.pie p{font-size:13px;color:#b0b0b6}
 @media (min-width:761px){.sangre--marca .sangre__cif dt{font-size:clamp(48px,5vw,88px)}}
+/* v50: menos aire muerto en ordenador; cabecera táctil; cifras sin partir; una sola voz display */
+@media (min-width:761px){.sec{padding:clamp(48px,5vw,84px) 0}.ahora{padding-top:clamp(40px,4vw,64px)!important;padding-bottom:clamp(40px,4vw,64px)!important}}
+.cab a[aria-label],.cab button[aria-label],.cab__wa,.cab__bus{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.sangre__cif dt{white-space:nowrap}
+.sangre h2.titular,.sangre h2.titular em{font-family:var(--disp)!important;font-variation-settings:"wdth" 62!important;font-stretch:normal!important}
+.sangre__cif--uno dt{font-family:var(--disp);font-weight:800;font-variation-settings:"wdth" 62;text-transform:uppercase;line-height:.9}
+@media (min-width:761px){.sangre__cif--uno{border-left:0!important;padding-left:0!important}.sangre__cif--uno dt{font-size:clamp(72px,8vw,140px)!important;color:var(--k)}}.sangre__cif--uno dt{color:var(--k)}
+html body .sangre h2.titular em,html body .zap__txt h1.titular em,html body .mvm__h.titular em{font-family:var(--disp)!important;font-variation-settings:"wdth" 62!important}
