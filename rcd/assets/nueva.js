@@ -31,3 +31,10 @@
   new IntersectionObserver(es => { if (es[0].isIntersecting && !visto) { visto = true; const p = pasos[Math.max(cur, 0)]; v.src = 'media/' + p.dataset.v + '.mp4'; v.play().catch(() => {}); } }, { rootMargin: '200px' }).observe(d);
   addEventListener('scroll', mide, { passive: true }); mide();
 })();
+/* Móvil: el mando inferior no tapa el botón de WhatsApp de la primera pantalla; aparece al bajar. */
+(() => {
+  if (!document.querySelector('.mvm')) return;
+  const r = document.documentElement; r.classList.add('mando-oculto');
+  const f = () => r.classList.toggle('mando-oculto', scrollY < innerHeight * 0.6);
+  addEventListener('scroll', f, { passive: true }); f();
+})();

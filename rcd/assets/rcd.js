@@ -300,3 +300,20 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
  const l=Object.keys(M).map(c=>V.filter(v=>v.c===c).sort((a,b)=>b.d.localeCompare(a.d))[0]).filter(Boolean);
  el.innerHTML='<span class="mono ahora__cet">A la carta en los otros canales</span><div class="ahora__cl">'+l.map(v=>{const m=M[v.c];return `<article class="ep ahora__ce" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${v.t.replace(/"/g,'&quot;')}" style="--k:${m[2]}"><div class="ep__img"><img src="img/v/${v.id}-360.webp" alt="" loading="lazy" width="360" height="203"></div><span class="mono">CH ${m[0]} · ${m[1]}</span><b>${v.t}</b></article>`}).join('')+'</div>';
 })();
+
+/* Configurador de anunciantes: «Ver un ejemplo» rellena el formulario con un caso de muestra y enseña el mensaje que le llega a RCD por WhatsApp. */
+(function(){const fa=document.getElementById('formAnun');if(!fa)return;
+ const b=document.createElement('button');b.type='button';b.className='ejemplo__btn mono';b.textContent='Ver un ejemplo';
+ const caja=document.createElement('div');caja.className='ejemplo';caja.hidden=true;caja.setAttribute('aria-live','polite');
+ fa.prepend(b);b.after(caja);
+ const pon=(n,v,on)=>fa.querySelectorAll(`input[name=${n}]`).forEach(i=>{const k=on?on(i):i.value===v;if(i.checked!==k)i.checked=k});
+ b.addEventListener('click',()=>{
+  pon('canal',null,i=>i.dataset.c==='news');pon('formato','Mención en directo');pon('cuando','Este mes');
+  fa.elements.marca.value='Ejemplo: una farmacia';fa.elements.contacto.value='';
+  fa.dispatchEvent(new Event('change'));
+  const wa=document.getElementById('rEnviar'),t=wa?new URL(wa.href).searchParams.get('text'):'';
+  caja.innerHTML='<p class="mono ejemplo__et">Ejemplo · así le llega a RCD por WhatsApp</p><p class="ejemplo__msg"></p>';
+  caja.querySelector('.ejemplo__msg').textContent=t;caja.hidden=false;
+ });
+ fa.addEventListener('input',e=>{if(e.isTrusted)caja.hidden=true});
+})();
