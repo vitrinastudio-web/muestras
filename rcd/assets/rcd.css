@@ -1675,3 +1675,24 @@ body .sangre h2.titular em{font-family:var(--disp)!important;font-style:normal!i
 .sangre--marca .sangre__v{object-position:50% 18%}
 .sangre--marca::before{background:linear-gradient(180deg,rgba(5,5,7,.5) 0%,rgba(5,5,7,0) 24%,rgba(5,5,7,.55) 44%,#050507 64%),linear-gradient(90deg,rgba(5,5,7,.6),rgba(5,5,7,0) 60%)}
 .hm~.ident{display:none!important}
+/* v46: en móvil, la sala de control es la portada: monitor PGM + rejilla de 2x3 que se toca */
+@media (max-width:760px){
+.mvm{min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;gap:10px;padding:68px 14px 96px;background:radial-gradient(120% 60% at 50% 0%,#14141a 0%,#050507 70%)}
+.mvm__pgm{position:relative!important;inset:auto!important;order:1;aspect-ratio:16/9!important;width:100%;border:2px solid #ff2d2d!important;box-shadow:0 0 0 1px rgba(255,45,45,.35),0 0 38px rgba(255,45,45,.35)!important;overflow:hidden}
+.mvm__pgm video{position:absolute;inset:0;width:100%;height:100%!important;object-fit:cover;object-position:50% 50%!important}
+.mvm__pgm::before{display:none!important}
+.mvm__top{order:0;margin:0!important}
+.mvm__et{order:2;margin:0!important;font-size:11px;letter-spacing:.12em}
+.mvm__rej{order:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;margin:2px 0 0!important}
+.mvm__in{position:relative;border:1px solid rgba(255,255,255,.14);padding:0;background:#000;min-height:44px}
+.mvm__in img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;filter:grayscale(.35) brightness(.8)!important}
+.mvm__in span{display:block!important;font-size:9px;letter-spacing:.08em;padding:4px 5px;text-align:left;color:rgba(243,241,236,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mvm__in.al-aire{border-color:#ff2d2d}.mvm__in.al-aire img{filter:none!important}
+.mvm__in.pvw{border-color:#39d353}
+.mvm__h{order:4;margin:10px 0 0!important;font-size:clamp(44px,13vw,60px)!important}
+.mvm__lema{display:none}
+.mvm__wa{order:5}
+.mvm__pista{display:flex!important;order:6;align-items:center;gap:8px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#39d353;margin:0}
+.mvm__pista i{width:7px;height:7px;border-radius:50%;background:#39d353}
+}
+.visor{display:none!important}

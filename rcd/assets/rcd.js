@@ -259,7 +259,7 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
  for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}
  x.putImageData(im,0,0);document.documentElement.style.setProperty('--ruido',`url(${c.toDataURL()})`);
  if(!q&&'IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sintoniza');io.unobserve(e.target)}}),{threshold:.25});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('sintoniza');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px 20% 0px'});
   const marca=()=>document.querySelectorAll('.ep__img,.canal__prev,.programa,.otro').forEach((el,i)=>{if(el.querySelector(':scope>.estatica'))return;const s=document.createElement('i');s.className='estatica';s.setAttribute('aria-hidden','true');el.style.setProperty('--d',((i%4)*.08)+'s');el.appendChild(s);io.observe(el)});
   marca();const mo=new MutationObserver(marca);document.querySelectorAll('#rejilla,#aireG,#aireL').forEach(n=>mo.observe(n,{childList:true}));
  }
