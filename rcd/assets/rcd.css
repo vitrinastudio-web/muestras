@@ -1741,3 +1741,17 @@ body .mvm__h.titular em{background:#ff2d2d!important}
 }
 @media (max-width:760px){.sangre--marca .sangre__v{aspect-ratio:2.2/1}}
 @media (max-width:760px){.pmask{padding-top:calc(4% + 128px)!important}}
+.gl-buceo .zap+section{margin-top:6vh}
+.gl-buceo .zap::before{opacity:calc((var(--sp,0) - .85) * 1.5)!important}
+@media (min-width:1081px){.gl-buceo .zap+section::before{top:-140px!important;height:140px!important}}
+/* v49: feed de canales del móvil a color, sin duotono ni trama */
+.tv__can::before{background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 50%,rgba(0,0,0,.85) 84%,#000 100%)!important;mix-blend-mode:normal!important;opacity:1!important}
+.tv__can::after{display:none!important}
+.tv__can video{filter:contrast(1.1) saturate(1.15)!important}
+/* v49: textos de datos legibles */
+.ep__meta{font-size:12.5px!important}
+.ep__meta,.ult small,.lista small,.ult__meta,.ep small{color:#a8a8ae!important}
+.sangre__cif dd{color:#b4b4ba;font-size:12px!important}
+.sangre__txt small{color:#9a9aa0;font-size:12px}
+.pie a,.pie p{font-size:13px;color:#b0b0b6}
+@media (min-width:761px){.sangre--marca .sangre__cif dt{font-size:clamp(48px,5vw,88px)}}
