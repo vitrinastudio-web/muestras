@@ -1858,3 +1858,9 @@ html body .sangre h2.titular em,html body .zap__txt h1.titular em,html body .mvm
 .portada--yeveya h1.titular{max-width:13ch!important;overflow:visible}
 .portada--yeveya h1.titular em{padding-right:.12em}
 @media (max-width:760px){.portada--sports .posd,.portada--news .posd,.portada--yeveya .posd{display:none!important}.portada--news h1.titular{font-size:40px!important}}
+/* v53: móvil sin solapes ni hueco */
+@media (max-width:760px){
+.portada .tvg{display:none!important}
+.mvm__pista{display:none!important}
+.mvm{min-height:auto!important;padding-bottom:18px!important}
+}
