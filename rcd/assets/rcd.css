@@ -1696,3 +1696,30 @@ body .sangre h2.titular em{font-family:var(--disp)!important;font-style:normal!i
 .mvm__pista i{width:7px;height:7px;border-radius:50%;background:#39d353}
 }
 .visor{display:none!important}
+/* v47: «DIGITAL» plano: blanco sobre el color del canal, sin degradados ni contornos */
+body .zap__txt h1.titular em,body .mvm__h.titular em{font-family:var(--disp)!important;font-style:normal!important;font-weight:inherit!important;font-size:1em!important;line-height:inherit!important;letter-spacing:inherit!important;text-transform:inherit!important;font-variation-settings:normal!important;font-stretch:inherit!important;color:#fff!important;-webkit-text-fill-color:#fff!important;-webkit-text-stroke:0!important;background:var(--c,#ff2d2d)!important;background-image:none!important;padding:0 .1em!important;display:inline-block!important;text-decoration:none!important;transition:background-color .3s}
+body .mvm__h.titular em{background:#ff2d2d!important}
+/* v47: etalonado único de «señal de TV» para los vídeos grandes */
+.sangre__v,.mvm__pgm video,.portada>video{filter:contrast(1.1) saturate(1.15)}
+.sangre::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:var(--ruido);opacity:.06;mix-blend-mode:overlay}
+.sangre__txt{z-index:1}
+/* v47: huecos */
+#aire-sec{padding-top:clamp(40px,6vh,72px)}
+@media (max-width:760px){.ident{display:none!important}}
+@media (min-width:761px){.sangre--marca::before{background:linear-gradient(90deg,#050507 0%,rgba(5,5,7,.92) 34%,rgba(5,5,7,.2) 62%,rgba(5,5,7,0) 80%),linear-gradient(180deg,rgba(5,5,7,.5) 0%,rgba(5,5,7,0) 22%)}.sangre--marca .sangre__v{object-position:70% 18%}}
+@media (min-width:761px){
+.sangre--marca{display:block;min-height:auto;padding-top:0}
+.sangre--marca .sangre__v{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:3.19/1;object-fit:cover;object-position:50% 50%}
+.sangre--marca::before{background:linear-gradient(180deg,rgba(5,5,7,0) 0%,rgba(5,5,7,0) 38%,#050507 49%,#050507 100%)!important}
+.sangre--marca .sangre__txt{margin-top:-9vw;padding-top:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:6vw;align-items:end}
+.sangre--marca .sangre__txt>*{grid-column:1}
+.sangre--marca .sangre__cif{grid-column:2;grid-row:1/span 3;align-self:end;flex-direction:column;gap:22px;border-top:0;border-left:1px solid rgba(255,255,255,.18);padding:0 0 0 32px;margin:0}
+.sangre--marca .sangre__cif dt{font-size:clamp(56px,6vw,104px)}
+}
+@media (min-width:761px){.sangre--marca .sangre__txt>.boton{justify-self:start}}
+@media (min-width:761px){
+.sangre--marca{overflow:hidden}
+.sangre--marca::before{display:none}
+.sangre--marca .sangre__v{transform:scale(1.02);-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent 98%);mask-image:linear-gradient(180deg,#000 62%,transparent 98%)}
+.sangre--marca .sangre__txt{margin-top:-3vw}
+}
