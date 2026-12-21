@@ -140,7 +140,7 @@ void main(){
     vec3 s;
     if(enPGM){ s=programa((p-b7.xy)/b7.zw); }
     else if(id==pvi){ vec2 qv=vec2(.05,.03)+q*vec2(.9,.8); s=I(tV,qv); s=mix(s,vec3(h(q*vec2(240.,140.)+floor(t*50.))),pv*.5); }
-    else { s=feed(id,q); float g=dot(s,vec3(.3,.59,.11)); s=mix(vec3(g),s,.28)*.5; }
+    else { s=feed(id,q); float g=dot(s,vec3(.3,.59,.11)); s=mix(vec3(g),s,.85)*.82; }
     // cartel de arranque: el logo de RCD ocupa el muro y se rompe pantalla a pantalla
     vec2 w0=caja[0].xy, w1=caja[14].xy+caja[14].zw; vec2 wc=(w0+w1)*.5+vec2(movil>.5?0.:.014,0.);
     float sx=min(w1.x-w0.x,win.x/k*.92)*.62;
@@ -172,7 +172,7 @@ void main(){
   col*=1.-velo*.78*(1.-dd);
   // acabado: grano, viñeta, contraste
   float v=smoothstep(1.25,.25,length((vUv-.5)*vec2(aS/1.6,1.)));
-  col*=mix(.55,1.,v);
+  col*=mix(.82,1.,v);
   col=pow(col,vec3(1./2.2));
   col=(col-.5)*1.06+.5;
   col+=(h(vUv*res+fract(t*7.3)*100.)-.5)*.045;
