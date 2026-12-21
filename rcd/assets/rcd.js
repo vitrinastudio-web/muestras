@@ -293,3 +293,10 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
   pi.insertAdjacentHTML('beforeend','<span class="riel__vod">'+l.map(v=>`<button type="button" class="riel__ep" data-v="${v.id}" aria-label="Ver: ${v.t.replace(/"/g,'&quot;')}"><img src="${R}img/v/${v.id}-360.webp" alt="" width="96" height="54" loading="lazy"><span>${v.t}</span></button>`).join('')+'</span>')});
  const r=document.querySelector('.riel');if(!r)return;pon();new MutationObserver(pon).observe(r,{childList:true,subtree:true});
 })();
+
+/* v63: portada: a la carta de los demás canales bajo el próximo directo */
+(()=>{const el=document.getElementById('ahCarta');if(!el)return;const V=window.RCD_V||[];
+ const M={news:['02','RCD News','var(--news)'],ent:['03','Entertainment','var(--ent)'],star:['04','Star Pride','var(--star)']};
+ const l=Object.keys(M).map(c=>V.filter(v=>v.c===c).sort((a,b)=>b.d.localeCompare(a.d))[0]).filter(Boolean);
+ el.innerHTML='<span class="mono ahora__cet">A la carta en los otros canales</span><div class="ahora__cl">'+l.map(v=>{const m=M[v.c];return `<article class="ep ahora__ce" data-v="${v.id}" tabindex="0" role="button" aria-label="Ver: ${v.t.replace(/"/g,'&quot;')}" style="--k:${m[2]}"><div class="ep__img"><img src="img/v/${v.id}-360.webp" alt="" loading="lazy" width="360" height="203"></div><span class="mono">CH ${m[0]} · ${m[1]}</span><b>${v.t}</b></article>`}).join('')+'</div>';
+})();
