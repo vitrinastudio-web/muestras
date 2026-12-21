@@ -123,3 +123,34 @@ html body .zap .titular em,html body[data-canal] .zap .titular em,html body .mvm
 .mv__pista::before{background:rgba(243,241,236,.8)!important;box-shadow:none!important}
 @media (min-width:761px){.gl .zap::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 34%,rgba(0,0,0,.78) 58%,rgba(0,0,0,.94) 100%),linear-gradient(90deg,rgba(0,0,0,.5),rgba(0,0,0,0) 60%)!important}}
 @media (max-width:760px){.mando-movil a b{color:rgba(243,241,236,.55)!important}.mando-movil a[aria-current=page] b{color:#ff2d2d!important}}
+/* Ronda 29: acabados de móvil */
+@media (max-width:760px){
+ .mvm__pgm video{transform:scale(1.22);transform-origin:50% 16%}
+ .pie__top li{min-width:0;max-width:100%}
+ .pie__top li a{overflow-wrap:anywhere;word-break:break-word;display:inline-block;max-width:100%}
+ .tv__idx{background:rgba(7,7,8,.72);padding:6px 4px;border-radius:4px;backdrop-filter:blur(6px)}
+}
+a[href^="mailto:info@"]{display:inline-flex;align-items:center;min-height:44px}
+/* Vuelo v2: cierre por el plató de Una Noche con Vidan */
+.noche{position:relative;height:210vh;background:#000;--nk:0}
+.noche__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.noche__cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.noche__pan{position:absolute;overflow:hidden;opacity:0;will-change:left,top,width,height}
+.noche__pan video{width:100%;height:100%;object-fit:cover;display:block}
+.noche__velo{position:absolute;inset:0;pointer-events:none;opacity:var(--nk);background:linear-gradient(180deg,rgba(0,0,0,.35) 0,transparent 30%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.88) 100%)}
+.noche__et{position:absolute;top:calc(var(--cabh,72px) + 22px);left:clamp(18px,4vw,64px);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#f3f1ec}
+.noche__et i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2d2d;margin-right:10px;animation:tally 1.6s infinite}
+.noche__fin{position:absolute;left:clamp(18px,4vw,64px);right:clamp(18px,4vw,64px);bottom:clamp(32px,8vh,88px);opacity:var(--nk);transform:translateY(calc((1 - var(--nk)) * 28px));pointer-events:none}
+.noche__fin .boton{pointer-events:auto}
+.noche__h{font-size:clamp(52px,8.5vw,140px)!important;line-height:.86!important;color:#f3f1ec;margin:0!important}
+.noche__h em{font-style:normal;background:#ff2d2d;color:#fff;padding:0 .08em;font-family:inherit}
+.noche__p{margin:16px 0 0;font-size:clamp(16px,1.4vw,20px);color:#e9e7e2;max-width:40ch}
+.noche__dato{margin:10px 0 22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,236,.75)}
+@media (max-width:760px){.noche__velo{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6) 64%,#000 72%)}.noche__fin{bottom:calc(84px + env(safe-area-inset-bottom))}.noche__pan video{object-position:50% 100%}}
+/* Ronda 29b: el canal que sale se va antes de que entre el siguiente (sin títulos montados) */
+@media (min-width:761px){
+ .dial__paso{transition:opacity .14s ease-in,transform .14s ease-in,clip-path .14s ease-in;clip-path:inset(0 0 0 0);transform:translateY(-10px)}
+ .dial__paso.on{transition:opacity .22s ease-out .15s,transform .38s cubic-bezier(.2,.8,.2,1) .15s,clip-path .42s cubic-bezier(.2,.8,.2,1) .15s;clip-path:inset(0 0 0 0);transform:none}
+ .dial__paso:not(.on){clip-path:inset(0 0 100% 0)}
+}
+@media (min-width:761px) and (prefers-reduced-motion:reduce){.dial__paso,.dial__paso.on{transition:opacity .15s!important;clip-path:none!important;transform:none!important}}
