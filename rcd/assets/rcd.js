@@ -270,3 +270,26 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
 })();
 /* v50: vídeos a sangre solo al acercarse */
 (function(){const vs=document.querySelectorAll('video[data-lazy]');if(!vs.length)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const v=e.target;io.unobserve(v);v.querySelectorAll('source[data-src]').forEach(s=>{s.src=s.dataset.src;s.removeAttribute('data-src')});v.load();v.play().catch(()=>{})}),{rootMargin:'600px 0px'});vs.forEach(v=>io.observe(v))})();
+
+/* v61: zapping entre páginas: estática y número de canal al llegar */
+(()=>{
+ const quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_blank'||e.metaKey||e.ctrlKey)return;try{const u=new URL(a.href,location.href);if(u.origin===location.origin&&u.pathname!==location.pathname)sessionStorage.setItem('rcdZap','1')}catch(_){}},true);
+ if(quieto||!sessionStorage.getItem('rcdZap'))return;sessionStorage.removeItem('rcdZap');
+ const M={sports:['01','RCD SPORTS','#2f6bff'],news:['02','RCD NEWS','#ff2d2d'],ent:['03','RCD ENTERTAINMENT','#ffb21c'],star:['04','STAR PRIDE','#ff4fc3'],yeveya:['05','YEVEYA PRODUCCIONES','#38b8ff']};
+ const c=document.body.dataset.canal;const d=M[c]||['00','RCD · RED CANAL DIGITAL','#f3f1ec'];
+ const z=document.createElement('div');z.className='zapid';z.setAttribute('aria-hidden','true');z.style.setProperty('--zk',d[2]);
+ z.innerHTML=`<canvas></canvas><div class="zapid__osd"><b>CH ${d[0]}</b><span>${d[1]}</span></div>`;
+ document.body.appendChild(z);
+ const cv=z.querySelector('canvas'),x=cv.getContext('2d');cv.width=160;cv.height=100;const im=x.createImageData(160,100);let t0=performance.now();
+ (function f(now){const p=(now-t0);for(let i=0;i<im.data.length;i+=4){const v=Math.random()*255|0;im.data[i]=im.data[i+1]=im.data[i+2]=v;im.data[i+3]=255}x.putImageData(im,0,0);if(p<260)requestAnimationFrame(f);else z.classList.add('fuera')})(t0);
+ setTimeout(()=>z.remove(),1300);
+})();
+
+/* v62: parrilla: en las filas sin directo ese día, sus últimos programas a la carta */
+(()=>{const V=window.RCD_V||[];const R=document.body.dataset.raiz||'';
+ const pon=()=>document.querySelectorAll('.riel__fila').forEach(f=>{const pi=f.querySelector('.riel__pista');if(!pi||!pi.querySelector('.riel__vacio')||pi.querySelector('.riel__vod'))return;
+  const l=V.filter(v=>v.c===f.dataset.c).sort((a,b)=>b.d.localeCompare(a.d)).slice(0,3);if(!l.length)return;
+  pi.insertAdjacentHTML('beforeend','<span class="riel__vod">'+l.map(v=>`<button type="button" class="riel__ep" data-v="${v.id}" aria-label="Ver: ${v.t.replace(/"/g,'&quot;')}"><img src="${R}img/v/${v.id}-360.webp" alt="" width="96" height="54" loading="lazy"><span>${v.t}</span></button>`).join('')+'</span>')});
+ const r=document.querySelector('.riel');if(!r)return;pon();new MutationObserver(pon).observe(r,{childList:true,subtree:true});
+})();

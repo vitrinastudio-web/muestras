@@ -104,7 +104,7 @@ void main(){
   cen=mix(cen,tk.xy+(cen-a0)/tk.zw,cp); win/=mix(vec2(1.),tk.zw,cp);
   vec2 c7v=tk.xy+(c7-a0)/tk.zw; vec2 b7v=b7.zw/tk.zw;
   float kE=min(b7v.x/win.x,b7v.y/win.y)*.985;
-  float e=dd; float k=exp(mix(0.,log(kE),e));
+  float e=dd*.6; float k=exp(mix(0.,log(kE),e));
   vec2 c=mix(cen,c7v,smoothstep(0.,.75,e));
   win*=k;
   vec2 pq=c+(fr-.5)*win;
@@ -203,7 +203,7 @@ void main(){
     U.tinte.value.copy(col(k));
     // tras el corte, el previo se queda con lo que salía al aire (como en una mesa real)
     U.tV.value = pgm[lado ^ 1].t; enPrevio = antes; alAire = k; rotula();
-    window.RCDui && window.RCDui(k);
+    window.RCDui && window.RCDui(k); zap.style.setProperty('--ck', ['#2f6bff','#ff2d2d','#ffb21c','#ff4fc3','#38b8ff'][['sports','news','ent','star','yeveya'].indexOf(datos[k].c)] || '#ff2d2d'); zap.classList.remove('corte'); void zap.offsetWidth; zap.classList.add('corte'); const tl = zap.querySelector('.tally'); if (tl) tl.lastChild.textContent = 'AL AIRE · CAM 0' + (k + 1);
   };
   let antes = actual;
   const corta = k => { previo(k, () => setTimeout(() => { take(k); antes = k; }, 420)); };
@@ -213,7 +213,7 @@ void main(){
   const PV = movil ? 12 : 9;
   const NOMBRE = { sports: 'SPORTS', news: 'NEWS', ent: 'ENTRET.', star: 'STAR PRIDE', yeveya: 'YEVEYA' };
   const TILE = ['ent', 'sports', 'star', 'news', 'yeveya', 'sports', 'star', 'sports', 'ent', 'yeveya', 'news', 'star', 'sports', 'yeveya', 'ent'];
-  const capa = document.createElement('div'); capa.className = 'mv'; capa.setAttribute('aria-hidden', 'true');
+  zap.insertAdjacentHTML('beforeend','<span class="tally tally--d" aria-hidden="true"><i></i>AL AIRE · CAM 01</span><span class="barrido" aria-hidden="true"></span><span class="marco-pgm" aria-hidden="true"></span>'); const capa = document.createElement('div'); capa.className = 'mv'; capa.setAttribute('aria-hidden', 'true');
   zap.appendChild(capa);
   const eti = {};
   const pon = (key, x, y, txt, cls) => { const d = document.createElement('span'); d.className = 'mv__t ' + (cls || ''); d.textContent = txt; capa.appendChild(d); eti[key] = { d, x, y }; };

@@ -405,7 +405,7 @@ window.RCDestado = function (c) {
 /* v37: sala de control del móvil: tocar un monitor lo pone en previo (verde) y, al instante, al aire (rojo) */
 (() => {
   const m = document.querySelector('.mvm'); if (!m || !matchMedia('(max-width:760px)').matches) return;
-  const pgm = m.querySelector('.mvm__pgm'), v = pgm.querySelector('video'), et = m.querySelector('#mvmPgm'), ins = [...m.querySelectorAll('.mvm__in')];
+  const pgm = m.querySelector('.mvm__pgm'), v = pgm.querySelector('video'); if (!pgm.querySelector('.tally')) pgm.insertAdjacentHTML('beforeend','<span class="tally" aria-hidden="true"><i></i>AL AIRE</span><span class="barrido" aria-hidden="true"></span>'); pgm.dataset.cam = 'CAM 1'; const et = m.querySelector('#mvmPgm'), ins = [...m.querySelectorAll('.mvm__in')];
   const K = { sports: [.18,.42,1], news: [1,.18,.18], ent: [1,.7,.11], star: [1,.31,.76], yeveya: [.22,.72,1] };
   const reloj = m.querySelector('#mvmReloj'); const fmt = new Intl.DateTimeFormat('es-EC', { timeZone: 'America/Guayaquil', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   const tic = () => { reloj.textContent = 'GYE ' + fmt.format(new Date()); }; tic(); setInterval(tic, 1000);
@@ -418,7 +418,7 @@ window.RCDestado = function (c) {
       ins.forEach(x => x.classList.remove('al-aire', 'pvw')); b.classList.add('al-aire');
       if (window.RCDcrt && manual && !matchMedia('(prefers-reduced-motion: reduce)').matches) window.RCDcrt(K[b.dataset.c] || [1,1,1]);
       v.poster = 'media/mv/' + b.dataset.v + '.jpg'; v.src = 'media/' + b.dataset.v + '.mp4'; v.play().catch(() => {});
-      et.textContent = b.dataset.n; pgm.style.setProperty('--mk', getComputedStyle(b).getPropertyValue('--k')); if (navigator.vibrate && manual) try { navigator.vibrate(12); } catch (e) {}
+      et.textContent = b.dataset.n; pgm.style.setProperty('--mk', getComputedStyle(b).getPropertyValue('--k')); pgm.style.setProperty('--ck', getComputedStyle(b).getPropertyValue('--k')); pgm.classList.remove('corte'); void pgm.offsetWidth; pgm.classList.add('corte'); pgm.dataset.cam = 'CAM ' + (ins.indexOf(b)+1); if (navigator.vibrate && manual) try { navigator.vibrate(12); } catch (e) {}
     }, manual ? 260 : 700);
   };
   ins.forEach((b, i) => b.addEventListener('click', () => { auto = false; clearTimeout(t); m.querySelector('.mvm__pista').style.opacity = 0; corta(b, true); }));
