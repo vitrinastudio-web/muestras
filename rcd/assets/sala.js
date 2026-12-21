@@ -48,7 +48,7 @@ function arranca() {
   const PGMV = movil ? { news: 'pgm-news' } : { news: 'pgm-news', sports: 'sports-ig' };
   const src = k => `media/${PGMV[datos[k].c] || datos[k].v || datos[k].c}${movil ? '-m' : ''}.mp4`;
   let lado = 0;
-  const buceo = !quieto && innerWidth > 1080 && !document.querySelector('.hm');
+  const buceo = false;
   let dest = null;
   const destino = () => { if (!dest) { dest = vid('media/destino.mp4'); dest.v.play().catch(() => {}); U.tD.value = dest.t; } };
 
