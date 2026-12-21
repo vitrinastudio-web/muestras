@@ -86,3 +86,18 @@ body.nueva .nv-sombra{position:absolute;inset:0;z-index:3;pointer-events:none;ba
 }
 @media (min-width:761px) and (prefers-reduced-motion:reduce){.dial__paso{transition:none}}
 @media (min-width:761px){.dial__paso[data-c=ent] .dial__n,.dial__paso[data-c=star] .dial__n{font-size:clamp(56px,6vw,104px)!important}}
+/* Vuelo por el plató */
+.vuelo{position:relative;height:300vh;background:#000;--vk:0}
+.vuelo__pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.vuelo__cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vuelo__velo{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,transparent 25%,transparent 60%,rgba(0,0,0,.7) 100%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.55) 100%)}
+.vuelo__et{position:absolute;top:calc(var(--cabh,72px) + 22px);left:clamp(18px,4vw,64px);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#f3f1ec;opacity:calc(1 - var(--vk) * 3)}
+.vuelo__et i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff2d2d;margin-right:10px;animation:tally 1.6s infinite}
+.vuelo__fin{position:absolute;left:clamp(18px,4vw,64px);right:clamp(18px,4vw,64px);bottom:clamp(40px,9vh,96px);opacity:clamp(0,calc((var(--vk) - .72) * 5),1);transform:translateY(calc((1 - clamp(0,calc((var(--vk) - .72) * 5),1)) * 30px))}
+.vuelo__h{font-size:clamp(64px,11vw,180px)!important;line-height:.85!important;color:#f3f1ec;margin:0!important;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.vuelo__h em{font-style:normal;color:#ff2d2d;font-family:inherit}
+.vuelo__p{margin-top:16px;font-size:clamp(16px,1.4vw,20px);color:#e9e7e2;max-width:34ch}
+.vuelo__nota{position:absolute;right:clamp(18px,4vw,64px);bottom:18px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.45)}
+@media (max-width:760px){.vuelo{height:260vh}.vuelo__fin{bottom:calc(env(safe-area-inset-bottom) + 96px)}.vuelo__nota{bottom:calc(env(safe-area-inset-bottom) + 72px)}}
+@media (prefers-reduced-motion:reduce){.vuelo{height:100vh}}
+.vuelo__h em{color:#ff2d2d!important;-webkit-text-stroke:0!important;font-style:normal!important;font-family:inherit!important}

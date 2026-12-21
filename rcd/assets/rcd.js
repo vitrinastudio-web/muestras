@@ -2,7 +2,7 @@
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const V=window.RCD_V||[];const RAIZ=document.body.dataset.raiz||'';
 const CAN={sports:{n:'01',nom:'RCD Sports',k:'var(--sports)',kt:'#fff',url:'sports/'},news:{n:'02',nom:'RCD News',k:'var(--news)',kt:'#fff',url:'news/'},ent:{n:'03',nom:'RCD Entertainment',k:'var(--ent)',kt:'#140d00',url:'entretenimiento/'},star:{n:'04',nom:'Star Pride',k:'var(--star)',kt:'#1a0012',url:'star-pride/'}};
-if(innerWidth<760)document.querySelectorAll('video[data-src]').forEach(v=>{const s=v.dataset.src;if(!/-[mv]\.mp4$/.test(s))v.dataset.src=s.replace(/\.mp4$/,'-m.mp4')});
+if(innerWidth<760)document.querySelectorAll('video[data-src]').forEach(v=>{const s=v.dataset.src;if(!/-(m|v|vert)\.mp4$/.test(s))v.dataset.src=s.replace(/\.mp4$/,'-m.mp4')});
 const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches||location.search.includes('captura');
 const HOY=new Date();
 function fecha(d){const f=new Date(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));const dias=Math.round((HOY-f)/864e5);
