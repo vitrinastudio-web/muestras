@@ -2016,3 +2016,6 @@ main{padding-bottom:12px}
 .riel__vod{right:4px}
 /* v64: en /anunciate/ del móvil, una sola barra fija */
 @media (max-width:760px){body:has(.barra-anun) .mando-movil{display:none!important}body:has(.barra-anun) main{padding-bottom:90px}html:has(.barra-anun){scroll-padding-bottom:96px}}
+/* v65: acabado */
+.portada--news .tvg__vivo{display:none!important}
+body[data-canal=sports] .portada .titular em{color:var(--k,#2f6bff)!important;-webkit-text-stroke:0!important}
