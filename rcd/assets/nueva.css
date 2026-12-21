@@ -1,0 +1,88 @@
+/* Copia «nueva»: portada en 5 momentos. Móvil: un canal a pantalla completa, se cambia deslizando. */
+@media (max-width:760px){
+body.nueva .mvm{position:relative!important;height:100svh!important;min-height:0!important;padding:0!important;margin:0!important;display:block!important;overflow:hidden;background:#000}
+body.nueva .mvm__pgm{position:absolute!important;inset:0!important;width:auto!important;height:auto!important;aspect-ratio:auto!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;z-index:0}
+body.nueva .mvm__pgm video{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:cover!important}
+body.nueva .mvm__pgm::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 40%,rgba(0,0,0,.78) 70%,#000 100%);pointer-events:none;z-index:2}
+body.nueva .mvm__scan{opacity:.35}
+body.nueva .mvm__pgm .tally{top:auto!important;bottom:auto!important;left:18px!important;right:auto!important;top:76px!important;z-index:4}
+body.nueva .mvm__top{position:absolute!important;top:74px;right:18px;left:auto!important;z-index:5;margin:0!important;padding:0!important;background:none!important;border:0!important}
+body.nueva .mvm__top>span{display:none}
+body.nueva .mvm__et{position:absolute!important;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 316px);z-index:5;margin:0!important;font-size:12px!important;letter-spacing:.14em}
+body.nueva .mvm__et b{color:var(--ck,#ff2d2d)}
+body.nueva .mvm__h{position:absolute!important;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 196px);z-index:5;margin:0!important;font-size:clamp(58px,17.5vw,76px)!important;line-height:.86!important}
+body.nueva .mvm__lema{position:absolute!important;left:18px;right:30%;bottom:calc(env(safe-area-inset-bottom) + 138px);z-index:5;margin:0!important;font-size:14px!important;line-height:1.35;color:#d9d7d2}
+body.nueva .mvm__wa{position:absolute!important;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 76px);z-index:5;margin:0!important;min-height:50px;justify-content:center}
+body.nueva .mvm__rej{position:absolute!important;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:5;display:flex!important;gap:6px!important;padding:0 18px!important;margin:0!important;grid-template-columns:none!important}
+body.nueva .mvm__in{flex:1;min-width:0;height:44px!important;aspect-ratio:auto!important;padding:0!important;background:rgba(255,255,255,.08)!important;border:0!important;border-top:3px solid rgba(255,255,255,.18)!important;border-radius:0!important;overflow:hidden}
+body.nueva .mvm__in img{display:none!important}
+body.nueva .mvm__in span{position:static!important;display:block;padding:8px 2px 0!important;background:none!important;font-size:0!important;text-align:center;color:#fff}
+body.nueva .mvm__in span::first-letter{font-size:12px}
+body.nueva .mvm__in.al-aire{border-top-color:var(--k)!important;background:rgba(255,255,255,.16)!important}
+body.nueva .mvm__in.al-aire::after,body.nueva .mvm__in .al,body.nueva .mvm__in::before{display:none!important}
+body.nueva .mvm__pista{position:absolute!important;top:108px;left:18px;z-index:5;margin:0!important;font-size:11px!important}
+body.nueva .mvm__bajar{display:none!important}
+}
+@media (max-width:760px){
+body.nueva .mvm__rej{top:70px;bottom:auto!important;gap:4px!important;padding:0 12px!important}
+body.nueva .mvm__in{height:26px!important;border-top-width:3px!important;background:none!important}
+body.nueva .mvm__in.al-aire{background:none!important}
+body.nueva .mvm__in span{padding:5px 0 0!important;text-align:left}
+body.nueva .mvm__in span::first-letter{font-size:10px;color:rgba(255,255,255,.7)}
+body.nueva .mvm__pgm .tally{top:106px!important}
+body.nueva .mvm__top{top:106px}
+body.nueva .mvm__pista{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 84px);left:18px;right:18px;text-align:center;opacity:.75}
+body.nueva .mvm__wa{bottom:calc(env(safe-area-inset-bottom) + 114px)}
+body.nueva .mvm__lema{bottom:calc(env(safe-area-inset-bottom) + 178px)}
+body.nueva .mvm__h{bottom:calc(env(safe-area-inset-bottom) + 236px)}
+body.nueva .mvm__et{bottom:calc(env(safe-area-inset-bottom) + 372px)}
+}
+@media (max-width:760px){
+body.nueva .mvm__pgm::after{background:linear-gradient(180deg,rgba(0,0,0,.6) 0,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 34%,rgba(0,0,0,.72) 52%,rgba(0,0,0,.92) 68%,#000 100%)}
+body.nueva .mvm__in{border-top-color:rgba(255,255,255,.38)!important}
+body.nueva .mvm__in.al-aire{border-top-color:var(--k)!important}
+}
+@media (max-width:760px){
+body.nueva .mvm__in span{display:none!important}
+body.nueva .mvm__in{height:14px!important}
+body.nueva .mvm__pgm video{z-index:0!important}
+body.nueva .mvm__pgm::after{z-index:3!important}
+body.nueva .mvm__pgm .tally,body.nueva .mvm__top{top:94px!important}
+}
+@media (max-width:760px){
+body.nueva .nv-sombra{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 32%,rgba(0,0,0,.7) 50%,rgba(0,0,0,.92) 66%,#000 100%)}
+}
+/* Momento 2 en ordenador: los cinco canales, uno por paso de scroll, con corte de señal */
+.dial{display:none}
+@media (min-width:761px){
+.dial{display:block;position:relative;height:520vh;background:#050506;--k:var(--sports)}
+.dial__pin{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(28px,4vw,72px);padding:96px clamp(24px,4vw,64px) 64px;transition:background .6s}
+.dial__pin::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 78% 50%,color-mix(in srgb,var(--k) 26%,transparent),transparent 70%);transition:background .6s;pointer-events:none}
+.dial__cab{position:absolute;top:88px;left:clamp(24px,4vw,64px);right:clamp(24px,4vw,64px);display:flex;justify-content:space-between;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#a8a8ae}
+.dial__cab i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--k);margin-right:10px;transition:background .4s}
+.dial__txt{position:relative;grid-column:1;grid-row:1;min-height:440px}
+.dial__paso{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s;pointer-events:none}
+.dial__paso.on{opacity:1;transform:none;pointer-events:auto}
+.dial__ch{font-size:13px;letter-spacing:.2em;color:var(--k)}
+.dial__n{font-size:clamp(72px,8.6vw,150px)!important;line-height:.84!important;margin:14px 0 22px!important;color:#f3f1ec}
+.dial__paso[data-c=yeveya] .dial__n{font-size:clamp(56px,6.2vw,104px)!important}
+.dial__lema{font-size:clamp(18px,1.5vw,24px);color:#f3f1ec;max-width:30ch}
+.dial__prog{margin-top:10px;font-size:13px;color:#a8a8ae}
+.dial__cif{display:flex;gap:40px;margin:30px 0 32px}
+.dial__cif dt{font-family:var(--disp);font-size:clamp(30px,2.6vw,44px);font-weight:800;color:var(--k);line-height:1}
+.dial__cif dd{font-size:13px;color:#a8a8ae;margin-top:6px}
+.dial__ir{align-self:flex-start;display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--k);color:#000;font-weight:700}
+.dial__paso[data-c=sports] .dial__ir,.dial__paso[data-c=news] .dial__ir{color:#fff}
+.dial__mon{position:relative;grid-column:2;grid-row:1;aspect-ratio:16/9;background:#000;border:2px solid var(--k);box-shadow:0 0 0 10px #0c0c0e,0 0 0 11px rgba(255,255,255,.08),0 40px 120px -20px color-mix(in srgb,var(--k) 45%,transparent);transition:border-color .4s,box-shadow .6s}
+.dial__mon video{width:100%;height:100%;object-fit:cover;display:block}
+.dial__osd{position:absolute;top:14px;left:14px;padding:5px 9px;background:rgba(0,0,0,.7);font-size:12px;letter-spacing:.14em;color:#fff;border-left:3px solid var(--k)}
+.dial__ruido{position:absolute;inset:0;opacity:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 3px),#111;mix-blend-mode:screen}
+.dial__mon.cambia .dial__ruido{animation:dialRuido .32s steps(4)}
+@keyframes dialRuido{0%{opacity:1;transform:translateY(0)}50%{opacity:.85;transform:translateY(-6px)}100%{opacity:0;transform:translateY(0)}}
+.dial__idx{position:absolute;left:clamp(24px,4vw,64px);right:clamp(24px,4vw,64px);bottom:28px;display:grid;grid-template-columns:repeat(5,1fr);gap:8px;list-style:none;margin:0;padding:0}
+.dial__idx li{border-top:3px solid rgba(255,255,255,.14);padding-top:10px;font-size:12px;color:#77777d;transition:color .3s,border-color .3s}
+.dial__idx li b{font-family:var(--mono);margin-right:8px}
+.dial__idx li.on{border-top-color:var(--k);color:#f3f1ec}
+}
+@media (min-width:761px) and (prefers-reduced-motion:reduce){.dial__paso{transition:none}}
+@media (min-width:761px){.dial__paso[data-c=ent] .dial__n,.dial__paso[data-c=star] .dial__n{font-size:clamp(56px,6vw,104px)!important}}
