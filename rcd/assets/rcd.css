@@ -2031,3 +2031,5 @@ body[data-canal=sports] .portada .titular em{color:var(--k,#2f6bff)!important;-w
 
 /* Ronda 30: WhatsApp siempre a mano en la barra del móvil */
 @media (max-width:760px){.mando-movil a{min-width:0}.mando-movil a:not(.mando-movil__wa){font-size:9.5px!important}.mando-movil .mando-movil__wa{flex:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#1fa855;border-top:3px solid #1fa855}}
+
+@media (max-width:760px){.hx--sofa{display:none!important}}
