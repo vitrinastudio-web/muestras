@@ -938,3 +938,7 @@ button{ font-family:inherit; background:none; border:none; cursor:pointer; color
   .card-body{ width:100%; padding:16px 4px 36px; }
   .card h3{ font-size:40px; }
 }
+/* lista de fallos: fondo de la carta sin costuras, sin letras fantasma, sin ajíes sobre los números */
+#menu{ background:var(--ink) url('../assets/bk-menu.webp') top left / 1400px 1400px repeat !important; }
+.menu-bgwords{ display:none !important; }
+@media (max-width:760px){ #menu{ background-size:900px 900px !important; } #menu .mprop{ display:none; } }
