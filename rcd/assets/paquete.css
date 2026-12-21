@@ -1,0 +1,34 @@
+/* Paquete gráfico RCD (SVG). Acento único: rojo AL AIRE. */
+.pk{position:absolute;inset:0;pointer-events:none;z-index:6;overflow:hidden;--r:#ff2d2d}
+.pk__mosca{position:absolute;top:4.5%;right:3.5%;width:clamp(26px,4.2%,48px);aspect-ratio:276/284;color:#fff;opacity:.82;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.pk__svg{width:100%;height:100%;display:block}
+.pk__punto{position:absolute;left:22.5%;top:23%;width:55%;aspect-ratio:1;border-radius:50%;transform:scale(.56);background:conic-gradient(from 20deg,#ffd21c,#ff7a2f,#f5207f,#9b3fd8,#3d6bff,#10c8ff,#3fe08a,#ffd21c)}
+.pk__rot{position:absolute;left:3.5%;bottom:7%;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:0;max-width:80%;font-size:clamp(11px,1.15vw,16px);opacity:0}
+.pk__vivo{grid-row:1/3;display:flex;align-items:center;padding:0 .9em;background:var(--r);color:#fff;font-size:.72em;letter-spacing:.16em;font-weight:700}
+.pk__prog{background:#f3f1ec;color:#0a0a0b;padding:.45em .9em .35em;font-weight:800;text-transform:uppercase;letter-spacing:.01em;font-size:1.15em;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-stretch:75%}
+.pk__can,.pk__hora{background:rgba(8,8,9,.86);color:#f3f1ec;padding:.4em .9em;font-size:.68em;letter-spacing:.16em;text-transform:uppercase}
+.pk__can{grid-column:2}
+.pk__hora{position:absolute;right:0;top:100%;background:none;padding:.5em 0 0;color:rgba(243,241,236,.75)}
+.pk.entra .pk__rot{animation:pkRot .6s cubic-bezier(.2,.8,.2,1) .15s both}
+.pk.entra .pk__prog{animation:pkCorte .55s cubic-bezier(.7,0,.2,1) .2s both}
+.pk.sale .pk__rot{opacity:0;transition:opacity .15s}
+@keyframes pkRot{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+@keyframes pkCorte{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.pk__corti{position:absolute;inset:0;opacity:0}
+.pk__b{position:absolute;background:#f3f1ec;border-radius:clamp(10px,3%,28px)}
+.pk__b--v{left:34%;width:32%;top:-4%;height:108%;transform:scaleY(0);transform-origin:top}
+.pk__b--h{top:24%;height:52%;left:-4%;width:108%;transform:scaleX(0);transform-origin:left}
+.pk__c{position:absolute;left:50%;top:50%;width:min(26%,44%);aspect-ratio:1;margin:0;border-radius:50%;translate:-50% -50%;scale:0;background:conic-gradient(from 20deg,#ffd21c,#ff7a2f,#f5207f,#9b3fd8,#3d6bff,#10c8ff,#3fe08a,#ffd21c);box-shadow:0 0 0 clamp(14px,4vw,40px) #0a0a0b}
+.pk.corta .pk__corti{opacity:1;animation:pkFuera .2s linear .62s forwards}
+.pk.corta .pk__b--v{animation:pkV .76s cubic-bezier(.75,0,.25,1) both}
+.pk.corta .pk__b--h{animation:pkH .76s cubic-bezier(.75,0,.25,1) .04s both}
+.pk.corta .pk__c{animation:pkC .7s cubic-bezier(.2,.9,.3,1.2) .12s both}
+@keyframes pkV{0%{transform:scaleY(0);transform-origin:top}45%,55%{transform:scaleY(1);transform-origin:top}55.01%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@keyframes pkH{0%{transform:scaleX(0);transform-origin:left}45%,55%{transform:scaleX(1);transform-origin:left}55.01%{transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+@keyframes pkC{0%{scale:0}40%,60%{scale:1}100%{scale:0}}
+@keyframes pkFuera{to{opacity:0}}
+@media (max-width:760px){.pk__rot{font-size:12px;bottom:6%;left:3%}.pk__mosca{width:28px;top:auto;bottom:calc(6% + 58px);right:3%}}
+/* En el monitor del móvil el rótulo propio sustituye a la etiqueta de texto */
+.mvm__pgm:has(.pk) .mvm__et{opacity:0}
+.pk__hora{display:none}
+.dial__mon .pk__mosca{top:5%;right:3%}
