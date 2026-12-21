@@ -52,4 +52,4 @@ for(let i=1;i<8;i++){const q=H[(k+i)%7];if(q.length)return[false,'Cerrado ahora,
 
 {const D=[{"a": 26, "b": 46, "t": "Primera fila de su letrero de la puerta."}, {"a": 46, "b": 65, "t": "Segunda fila de su letrero de la puerta."}, {"a": 65, "b": 84, "t": "Tercera fila de su letrero de la puerta."}, {"a": 84, "b": 100, "t": "Última fila de su letrero de la puerta."}],b=[...document.querySelectorAll('.tab button')],z=document.querySelector('.pz'),m=document.querySelector('.marco');
 const ver=k=>{b.forEach((x,j)=>x.setAttribute('aria-pressed',j==k));const d=D[k];m.style.top=d.a+'%';m.style.height=(d.b-d.a)+'%';z.classList.remove('cambia');void z.offsetWidth;z.classList.add('cambia');z.textContent=d.t};
-b.forEach((x,k)=>x.onclick=()=>ver(k));ver(0)}</script></body></html>
+b.forEach((x,k)=>x.onclick=()=>{ver(k);if(innerWidth<900)setTimeout(()=>m.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'}),120)});ver(0)}</script></body></html>
