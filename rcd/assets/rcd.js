@@ -263,8 +263,8 @@ if(fa){const res=()=>{const f=new FormData(fa);const can=f.getAll('canal'),fmt=f
   const marca=()=>document.querySelectorAll('.ep__img,.canal__prev,.programa,.otro').forEach((el,i)=>{if(el.querySelector(':scope>.estatica'))return;const s=document.createElement('i');s.className='estatica';s.setAttribute('aria-hidden','true');el.style.setProperty('--d',((i%4)*.08)+'s');el.appendChild(s);io.observe(el)});
   marca();const mo=new MutationObserver(marca);document.querySelectorAll('#rejilla,#aireG,#aireL').forEach(n=>mo.observe(n,{childList:true}));
  }
- const r=document.querySelector('[data-reloj]');
- if(r){const f=()=>{r.textContent=new Date().toLocaleTimeString('es-EC',{timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hour12:false})};f();setInterval(f,15000)}
+ const rs=document.querySelectorAll('[data-reloj]');
+ if(rs.length){const f=()=>{const h=new Date().toLocaleTimeString('es-EC',{timeZone:'America/Guayaquil',hour:'2-digit',minute:'2-digit',hour12:false});rs.forEach(r=>r.textContent=h)};f();setInterval(f,15000)}
  const tc=document.querySelector('[data-tc]');
  if(tc&&!q){const t0=performance.now(),p=n=>String(n).padStart(2,'0');const f=()=>{const s=(performance.now()-t0)/1000;tc.textContent=`${p(s/3600|0)}:${p(s/60%60|0)}:${p(s%60|0)}:${p((s%1)*25|0)}`;requestAnimationFrame(f)};f()}
 })();

@@ -1766,3 +1766,95 @@ html body .sangre h2.titular em,html body .zap__txt h1.titular em,html body .mvm
 /* v51: cabecera del móvil sin cortes */
 @media (max-width:760px){.cab__buscar{display:none!important}.cab .boton{padding:0 12px;font-size:13px}.cab__wa{min-width:40px}}
 @media (max-width:370px){.cab .boton{padding:0 10px;font-size:12px}}
+/* ===== v52: una portada propia por canal (sin la palabra recortada) ===== */
+.portada .pmask{display:none!important}
+.portada>video{position:absolute;inset:0;left:0!important;right:0!important;width:100%!important;height:100%;object-fit:cover;-webkit-mask:none!important;mask:none!important}
+.portada::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(5,5,7,.88) 0%,rgba(5,5,7,.55) 38%,rgba(5,5,7,0) 70%),linear-gradient(0deg,rgba(5,5,7,.9) 0%,rgba(5,5,7,0) 45%)}
+.portada>.ancho{position:relative;z-index:2}
+.portada h1.titular{font-size:clamp(54px,7vw,128px)!important;max-width:10ch}
+.hx{position:absolute;z-index:3;pointer-events:none}
+/* Sports: rótulo de partido */
+.hx--marc{top:clamp(96px,11vh,128px);left:var(--pad);display:flex;align-items:stretch;font:800 clamp(15px,1.5vw,22px)/1 var(--disp);font-variation-settings:"wdth" 70;text-transform:uppercase;letter-spacing:.02em;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.hx--marc>span{display:flex;align-items:center;gap:10px;padding:14px 18px}
+.hx__liga{background:#0b0d12;color:#9fb6ff;font:600 12px/1 var(--mono)!important;letter-spacing:.12em!important}
+.hx__eq{background:#f3f1ec;color:#0b0b0b}
+.hx__eq i{width:12px;height:26px;display:block}
+.hx__eq--a i{background:#1d4fd8}.hx__eq--b i{background:#ffd200}
+.hx__vs{background:var(--sports);color:#fff;font-size:.8em}
+.hx__vivo{background:#ff2d2d;color:#fff;font:700 12px/1 var(--mono)!important;letter-spacing:.1em!important}
+.hx__vivo i{width:8px;height:8px;border-radius:50%;background:#fff;animation:bombilla 1s steps(1) infinite}
+.portada--sports .firma--led{height:72px}.portada--sports .led__pista{font-size:30px}
+/* News: rótulo de directo */
+.hx--rot{top:clamp(96px,11vh,128px);left:var(--pad);display:flex;font:700 13px/1 var(--mono);letter-spacing:.12em}
+.hx--rot>*{padding:11px 14px}
+.hx--rot b{background:#ff2d2d;color:#fff;font-weight:700}
+.hx--rot span{background:#f3f1ec;color:#0b0b0b}
+.hx--rot em{font-style:normal;background:#0b0b0b;color:#fff}
+.portada--news h1.titular{display:inline;background:#f3f1ec;color:#0b0b0b;padding:.04em .16em;box-decoration-break:clone;-webkit-box-decoration-break:clone;line-height:1.08}
+.portada--news h1.titular *{color:#ff2d2d!important;-webkit-text-fill-color:#ff2d2d!important;background:none!important}
+.portada--news .firma--ticker{height:62px}.portada--news .ticker__pista{font-size:20px}
+.portada--news .portada__pie{margin-top:22px}
+/* Entertainment: marquesina */
+.portada--ent .firma--bombillas{inset:76px 14px 14px!important;left:14px!important;padding:26px}
+.portada--ent .firma--bombillas::before,.portada--ent .firma--bombillas::after{background-size:34px 34px}
+.portada--ent>.ancho{padding-left:calc(var(--pad) + 24px)}
+.portada--ent h1.titular{color:#ffb21c;text-shadow:0 0 28px rgba(255,178,28,.55),0 0 2px #fff6d8}
+.portada--ent h1.titular *{color:#fff6d8!important}
+/* Star Pride: el sofá rosa */
+.portada--star{background:#ff4fc2!important}
+.portada--star::after{background:linear-gradient(90deg,#ff4fc2 0%,#ff4fc2 34%,rgba(255,79,194,0) 52%)}
+.portada--star>video{left:auto!important;right:var(--pad)!important;top:clamp(110px,14vh,150px);width:min(48vw,760px)!important;height:auto;aspect-ratio:4/5;bottom:auto;border:10px solid #fff;border-bottom-width:54px;transform:rotate(2.5deg)!important;animation:none!important;box-shadow:0 40px 90px rgba(90,0,60,.45)}
+.hx--sofa{right:calc(var(--pad) + 18px);top:calc(clamp(110px,14vh,150px) + min(48vw,760px)*1.25 - 4px);font:italic 400 30px/1 "Instrument Serif",serif;color:#1a0712;transform:rotate(2.5deg)}
+.portada--star h1.titular,.portada--star .portada__pie p,.portada--star .chip-c{color:#1a0712!important}
+.portada--star h1.titular *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.portada--star .firma--revista{display:none}
+.portada--star .posd{display:none}
+.portada--star .boton--linea{color:#1a0712;border-color:#1a0712}
+.portada--star .boton--c{background:#1a0712;color:#fff}
+/* Productora: visor de cámara */
+.hx--visor{inset:clamp(90px,10vh,110px) clamp(18px,3vw,44px) clamp(18px,3vw,44px)}
+.hx--visor i{position:absolute;width:44px;height:44px;border:2px solid rgba(255,255,255,.9)}
+.hx--visor .v1{top:0;left:0;border-right:0;border-bottom:0}.hx--visor .v2{top:0;right:0;border-left:0;border-bottom:0}
+.hx--visor .v3{bottom:0;left:0;border-right:0;border-top:0}.hx--visor .v4{bottom:0;right:0;border-left:0;border-top:0}
+.hx--visor .vc{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px;background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,linear-gradient(#fff,#fff) center/100% 2px no-repeat;opacity:.7}
+.hx--visor .vs{position:absolute;left:12%;right:12%;top:10%;bottom:10%;border:1px dashed rgba(255,255,255,.28);font:500 11px/1 var(--mono);letter-spacing:.12em;color:rgba(255,255,255,.55);padding:8px}
+.portada--yeveya .firma--claqueta{top:clamp(100px,11vh,122px);left:calc(clamp(18px,3vw,44px) + 58px);right:auto;background:none;border:0;font-size:15px}
+.portada--yeveya .firma--claqueta b{font-size:22px}
+.portada--yeveya .posd{display:none}
+@media (max-width:760px){
+  .portada{min-height:86svh}
+  .portada h1.titular{font-size:clamp(42px,12vw,58px)!important}
+  .portada::after{background:linear-gradient(0deg,rgba(5,5,7,.95) 0%,rgba(5,5,7,.7) 40%,rgba(5,5,7,0) 70%)}
+  .hx--marc{top:74px;left:12px;right:12px;flex-wrap:wrap;font-size:14px}
+  .hx--marc>span{padding:10px 11px}
+  .hx__liga{width:100%;justify-content:space-between}
+  .hx__vivo{display:none!important}
+  .portada--sports .firma--led{height:52px}.portada--sports .led__pista{font-size:20px}
+  .hx--rot{top:74px;left:12px}
+  .portada--news .ticker__pista{font-size:15px}
+  .portada--ent>.ancho{padding-left:calc(var(--pad) + 14px);padding-right:calc(var(--pad) + 14px)}
+  .portada--star::after{background:linear-gradient(0deg,#ff4fc2 0%,#ff4fc2 46%,rgba(255,79,194,0) 62%)}
+  .portada--star>video{right:8%!important;left:8%!important;top:84px;width:84%!important;aspect-ratio:4/4.4;border-width:7px;border-bottom-width:36px}
+  .hx--sofa{right:12%;top:calc(84px + 84vw*1.1 - 2px);font-size:22px}
+  .hx--visor{inset:70px 10px 10px}
+  .hx--visor .vs{display:none}
+  .portada--yeveya .firma--claqueta{top:82px;left:62px}
+}
+.portada--news h1.titular{display:block!important;width:fit-content;padding:.08em .18em .02em}
+.portada--news h1.titular *{background:none!important}
+.portada--news h1.titular>span:not([style*="absolute"]) [data-char],.portada--news h1.titular [data-char]{color:#0b0b0b!important;-webkit-text-fill-color:#0b0b0b!important}
+.portada--news h1.titular em [data-char],.portada--news h1.titular em{color:#ff2d2d!important;-webkit-text-fill-color:#ff2d2d!important}
+/* v52b: portadas a color, con etalonado por canal (sin duotono) */
+.portada::before{mix-blend-mode:soft-light!important;opacity:.38!important;background:var(--dk,#fff)!important}
+.portada>video{filter:contrast(1.12) saturate(1.12) brightness(1.02)!important}
+.portada--star::before{display:none!important}
+.portada--star>video{top:clamp(110px,14vh,150px)!important;bottom:auto!important;height:auto!important;aspect-ratio:4/5!important;width:min(40vw,560px)!important}
+.hx--sofa{top:calc(clamp(110px,14vh,150px) + min(40vw,560px)*1.25 + 10px)!important;right:calc(var(--pad) + 12px)!important}
+@media (max-width:760px){.portada--star>video{top:84px!important;width:84%!important;aspect-ratio:4/4.4!important}.hx--sofa{top:calc(84px + 84vw*1.1 + 8px)!important;right:12%!important}}
+.portada--ent .firma--bombillas{display:block!important;z-index:4}
+.portada.portada--star::after{background:linear-gradient(90deg,#ff4fc2 0%,#ff4fc2 40%,rgba(255,79,194,0) 56%)!important}
+@media (max-width:760px){.portada.portada--star::after{background:linear-gradient(0deg,#ff4fc2 0%,#ff4fc2 42%,rgba(255,79,194,0) 58%)!important}}
+.portada--news h1.titular{max-width:none!important;font-size:clamp(46px,5.6vw,100px)!important}
+.portada--yeveya h1.titular{max-width:13ch!important;overflow:visible}
+.portada--yeveya h1.titular em{padding-right:.12em}
+@media (max-width:760px){.portada--sports .posd,.portada--news .posd,.portada--yeveya .posd{display:none!important}.portada--news h1.titular{font-size:40px!important}}
