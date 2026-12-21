@@ -104,7 +104,7 @@ void main(){
   cen=mix(cen,tk.xy+(cen-a0)/tk.zw,cp); win/=mix(vec2(1.),tk.zw,cp);
   vec2 c7v=tk.xy+(c7-a0)/tk.zw; vec2 b7v=b7.zw/tk.zw;
   float kE=min(b7v.x/win.x,b7v.y/win.y)*.985;
-  float e=dd*.62; float k=exp(mix(0.,log(kE),e));
+  float e=dd; float k=exp(mix(0.,log(kE),e));
   vec2 c=mix(cen,c7v,smoothstep(0.,.75,e));
   win*=k;
   vec2 pq=c+(fr-.5)*win;
@@ -124,7 +124,7 @@ void main(){
   vec3 lp=sinRGB((I(tA,vec2(.5))*(1.-ab)+I(tB,vec2(.5))*ab+I(tA,vec2(.3,.4))*(1.-ab)+I(tB,vec2(.7,.6))*ab)*.5);
   float L=I(tL,p).r;
   vec3 luz=(lm*.25+lp*1.1+sinRGB(tinte)*flash*.7);
-  col+=L*luz*1.6*(1.-dd*.6);
+  col+=L*luz*1.6*(1.-dd);
 
   vec2 g0b=caja[1].xy, g1b=caja[8].xy+caja[8].zw;
   vec2 bq=(p-g0b)/(g1b-g0b);
@@ -178,7 +178,7 @@ void main(){
   col+=(h(vUv*res+fract(t*7.3)*100.)-.5)*.045;
   col*=1.-fuera*.92;
   float apag=smoothstep(.0,.9,intro);
-  gl_FragColor=vec4(col*apag*(1.-smoothstep(.55,1.,dd)*.35),1.);
+  gl_FragColor=vec4(col*mix(apag,1.,dd),1.);
 }`
   });
   const esc = new THREE.Scene();
