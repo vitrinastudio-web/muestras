@@ -146,7 +146,7 @@ a[href^="mailto:info@"]{display:inline-flex;align-items:center;min-height:44px}
 .noche__h em{font-style:normal;background:#ff2d2d;color:#fff;padding:0 .08em;font-family:inherit}
 .noche__p{margin:16px 0 0;font-size:clamp(16px,1.4vw,20px);color:#e9e7e2;max-width:40ch}
 .noche__dato{margin:10px 0 22px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,241,236,.75)}
-@media (max-width:760px){.noche__velo{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6) 64%,#000 72%)}.noche__fin{bottom:calc(84px + env(safe-area-inset-bottom))}.noche__pan video{object-position:50% 100%}}
+@media (max-width:760px){.noche__velo{background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.6) 64%,#000 72%)}.noche__fin{bottom:calc(84px + env(safe-area-inset-bottom))}.noche__pan video{object-position:50% 30%}}
 /* Ronda 29b: el canal que sale se va antes de que entre el siguiente (sin títulos montados) */
 @media (min-width:761px){
  .dial__paso{transition:opacity .14s ease-in,transform .14s ease-in,clip-path .14s ease-in;clip-path:inset(0 0 0 0);transform:translateY(-10px)}
