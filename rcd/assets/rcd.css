@@ -2019,3 +2019,5 @@ main{padding-bottom:12px}
 /* v65: acabado */
 .portada--news .tvg__vivo{display:none!important}
 body[data-canal=sports] .portada .titular em{color:var(--k,#2f6bff)!important;-webkit-text-stroke:0!important}
+/* v66: el pie no ensancha la página en móviles de 360 px */
+@media (max-width:760px){.pie__top>div[style*="--k"]{min-width:0;max-width:100%;overflow:hidden}.pie__top>div[style*="--k"] ul{min-width:0;flex:1 1 auto}html,body{max-width:100%}}

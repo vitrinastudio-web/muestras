@@ -1,6 +1,6 @@
 /* Copia «nueva»: en el móvil, el canal al aire va en vertical a pantalla completa y se cambia deslizando. */
 (() => {
-  const m = document.querySelector('.mvm'); if (!m || !matchMedia('(max-width:760px)').matches) return;
+  const m = document.querySelector('.mvm'); if (!m || !document.body.classList.contains('nueva') || !matchMedia('(max-width:760px)').matches) return;
   m.querySelector('.mvm__pgm').insertAdjacentHTML('beforeend','<span class="nv-sombra" aria-hidden="true"></span>'); const v = m.querySelector('.mvm__pgm video'), ins = [...m.querySelectorAll('.mvm__in')];
   ins.forEach(b => { const s = b.querySelector('span'); if (s) s.textContent = s.textContent.slice(0, 2); });
   new MutationObserver(() => { const a = v.getAttribute('src') || ''; if (a && !a.includes('-vert')) { const n = a.replace('.mp4', '-vert.mp4'); v.poster = n.replace('.mp4', '.jpg'); v.src = n; v.play().catch(() => {}); } }).observe(v, { attributes: true, attributeFilter: ['src'] });
