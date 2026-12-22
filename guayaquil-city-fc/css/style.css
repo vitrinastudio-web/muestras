@@ -56,7 +56,9 @@ ul,ol{list-style:none}
 .ht2{left:var(--pad);bottom:16vh;color:transparent;-webkit-text-stroke:2px var(--navy)}
 .medal-wrap{position:relative;width:min(62vmin,640px);aspect-ratio:1;z-index:2;margin-left:44vw}
 #medal{position:absolute;inset:-30%;width:160%;height:160%}
-.medal-fallback{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}
+.medal-fallback{position:absolute;inset:-6%;width:112%;height:112%;opacity:1;transition:opacity .4s}
+.seq #medal{inset:-6%;width:112%;height:112%;will-change:transform}
+.seq.ready .medal-fallback{opacity:0}
 .no-webgl .medal-fallback{opacity:1}
 .medal-shadow{position:absolute;left:18%;right:18%;bottom:-12%;height:9%;border-radius:50%;background:radial-gradient(closest-side,rgba(10,42,74,.32),rgba(10,42,74,0));z-index:-1}
 .hero-kicker{position:absolute;left:var(--pad);right:var(--pad);top:calc(14vh + clamp(64px,15.5vw,300px)*.86 + 10px);display:flex;justify-content:space-between;gap:20px;font-weight:700;font-stretch:115%;text-transform:uppercase;letter-spacing:.12em;font-size:12px;color:#2f6f99;z-index:3}
@@ -83,6 +85,16 @@ ul,ol{list-style:none}
 .copa-vs span{display:block}
 .copa-vs em{display:block;font-style:normal;font-size:.42em;color:var(--gold);margin:.15em 0}
 .copa-vs span:last-child{color:var(--celeste)}
+.fixture{margin:6px 0 22px;border-top:1px solid rgba(10,42,74,.14)}
+.fx-row{display:grid;grid-template-columns:72px 1fr auto;gap:4px 16px;align-items:baseline;padding:14px 0;border-bottom:1px solid rgba(10,42,74,.14);color:var(--navy)}
+.fx-row b{font-family:"BS";font-size:clamp(24px,2.2vw,32px);text-transform:uppercase;letter-spacing:.01em}
+.fx-row>span:nth-child(3){font-variant-numeric:tabular-nums;font-weight:600}
+.fx-tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--celeste);font-weight:700}
+.fx-who{grid-column:2/-1;font-size:14px;opacity:.7}.fx-who i{font-style:normal}
+.countdown{display:flex;gap:clamp(14px,2vw,28px);margin-bottom:28px}
+.countdown div{display:flex;flex-direction:column}
+.countdown b{font-family:"BS";font-size:clamp(40px,4.4vw,68px);line-height:.9;color:var(--navy);font-variant-numeric:tabular-nums;min-width:2ch}
+.countdown span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-top:6px}
 
 /* camino */
 .camino{padding:clamp(80px,12vw,170px) var(--pad);background:var(--sky2)}
@@ -107,7 +119,7 @@ ul,ol{list-style:none}
 .card figcaption small{display:block;font-family:"Archivo";font-size:11px;letter-spacing:.14em;font-weight:700;opacity:.8}
 
 /* app */
-.app{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:clamp(80px,10vw,150px) var(--pad);background:var(--navy);color:#fff}
+.app{display:grid;grid-template-columns:1fr 1.1fr;gap:40px;align-items:center;padding:clamp(80px,10vw,150px) var(--pad);background:#192d46;color:#fff}
 .app .sec-title{color:#fff}
 .app .eyebrow{color:var(--celeste2)}
 .checks{margin-top:30px;display:grid;gap:12px;font-size:19px}
@@ -116,14 +128,16 @@ ul,ol{list-style:none}
 .store{display:inline-flex;flex-direction:column;justify-content:center;min-height:58px;padding:0 22px;border-radius:14px;background:#fff;color:var(--navy);text-decoration:none;font-weight:800;font-size:18px;line-height:1.05;transition:transform .3s var(--ease)}
 .store small{font-weight:500;font-size:11px}
 .store:hover{transform:translateY(-3px)}
-.app-img img{border-radius:4px}
+.app-img img{border-radius:0;width:118%;max-width:none;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 62%,transparent 100%)}
+.app{overflow:hidden}
 
 /* estadio en 3D: sección alta, escena fija y cuatro pasos */
 .estadio{position:relative;height:420vh;background:#cfe6f5}
 .estadio-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .est-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.estadio-pin::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,28,50,.45),rgba(6,28,50,0) 30%,rgba(6,28,50,0) 50%,rgba(6,28,50,.82));pointer-events:none}
-.est-step .btn-ghost{color:#fff;border-color:#fff}
+.estadio-pin::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 55% at 0% 0%,rgba(6,28,50,.62),rgba(6,28,50,0) 70%),linear-gradient(180deg,rgba(6,28,50,.3),rgba(6,28,50,0) 30%,rgba(6,28,50,0) 50%,rgba(6,28,50,.82));pointer-events:none}
+.est-step .btn-ghost{color:#fff;background:rgba(6,28,50,.35);box-shadow:inset 0 0 0 2px #fff}
+.estadio-title,.estadio-title span{color:#fff!important}
 .estadio-title,.est-steps{z-index:2}
 .estadio-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .estadio.has-video .estadio-photo{display:none}
@@ -191,7 +205,7 @@ ul,ol{list-style:none}
   .ht{font-size:clamp(58px,19vw,160px)}
   .ht1{top:12vh}
   .ht2{bottom:24vh;left:16px;font-size:clamp(44px,14.2vw,130px)}
-  .medal-wrap{width:84vw;margin-left:0;margin-top:6vh}
+  .medal-wrap{width:72vw;margin-left:0;margin-top:2vh}
   .hero-kicker{flex-direction:column;gap:4px;top:calc(12vh + clamp(58px,19vw,160px)*.86 + 8px)}
   .hero-kicker span:last-child{display:none}
   .hero-back{left:16px;right:16px;max-width:none;top:auto;bottom:24vh}
@@ -265,7 +279,7 @@ ul,ol{list-style:none}
 /* moneda del pie */
 .coin{perspective:900px}.coin img{width:clamp(110px,12vw,150px);height:auto;filter:drop-shadow(0 18px 24px rgba(10,42,74,.25))}
 /* vídeo del estadio en vertical: centrar en la cancha */
-@media (max-width:900px){.est-video{object-position:38% 50%}}
+@media (max-width:900px){.est-video{object-position:50% 50%}}
 
 .hitos .hcoin{display:block;width:44px;height:44px;margin-bottom:14px;filter:drop-shadow(0 8px 10px rgba(10,42,74,.25))}
 .sun{left:62%}
@@ -274,3 +288,14 @@ ul,ol{list-style:none}
 
 .hb-big{line-height:1}
 .card figcaption small{display:block;margin-bottom:4px;line-height:1.1}
+@keyframes medalIn{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+.medal-wrap{animation:medalIn 1.1s cubic-bezier(.16,1,.3,1) backwards .15s}
+@media (prefers-reduced-motion:reduce){.medal-wrap{animation:none}}
+
+@media (max-width:900px){
+  .vit-tabs{flex-direction:row;gap:8px}
+  .vit-tabs button{flex-direction:column;gap:4px;border-bottom:0;padding:4px 0;align-items:center;text-align:center}
+  .vit-tabs img{width:72px;height:72px}
+  .vit-tabs span{font-size:15px;line-height:1.05}
+  .app-img img{width:112%;margin-left:-6%}
+}
