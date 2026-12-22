@@ -6,7 +6,7 @@ if (!(window.gsap && window.ScrollTrigger && window.Draggable && window.InertiaP
   const bad = document.getElementById('intro');
   if (bad) bad.remove();
   const w = document.getElementById('hero');
-  if (w) w.insertAdjacentHTML('beforeend', '<img class="static-dish" src="assets/dish-pulpo.webp" alt="Risotto con pulpo">');
+  if (w) w.insertAdjacentHTML('beforeend', '<img class="static-dish" src="assets/dish-it-polipo.webp" alt="Risotto di Polipo">');
   throw new Error('GSAP failed to load; showing static site');
 }
 
@@ -26,12 +26,12 @@ const SPRITE = { frame: [1920, 1102], box: [357, 448, 1211, 206] };
 /* ══════════════════ CONTENT — the business's own words ══════════════════ */
 
 const DISHES = [
-  { name: 'PULPO',    img: 'assets/dish-pulpo.webp',     desc: 'Risotto cremoso con pulpo dorado y perejil fresco.',          price: '' },
-  { name: 'MARISCOS', img: 'assets/dish-mariscos.webp',  desc: 'Spaghetti con camarones, almejas y salsa de tomate.',          price: '' },
-  { name: 'SALMÓN',   img: 'assets/dish-salmon.webp',    desc: 'Salmón a la plancha junto a un risotto de vegetales.',        price: '' },
-  { name: 'LOMO',     img: 'assets/dish-lomo.webp',      desc: 'Lomo en salsa oscura con espárragos y vegetales.',            price: '' },
-  { name: 'CONCHAS',  img: 'assets/dish-conchas.webp',   desc: 'Conchas gratinadas con ensalada fresca y limón.',             price: '' },
-  { name: 'PESCADO',  img: 'assets/dish-almendras.webp', desc: 'Filete con almendras sobre un risotto blanco.',               price: '' },
+  { name: 'POLIPO',   img: 'assets/dish-it-polipo.webp',  desc: 'Risotto di Polipo · risotto con salsa rosada de pulpo salteado al vodka y tomillo.', price: '29,90' },
+  { name: 'SCOGLIO',  img: 'assets/dish-it-scoglio.webp', desc: 'Allo Scoglio · spaghetti con calamares, camarones, pulpo, almejas y scallops al vino blanco.', price: '28,05' },
+  { name: 'RAVIOLI',  img: 'assets/dish-it-ravioli.webp', desc: 'Ravioli di Capra · rellenos de queso de cabra, con tomates cherry y albahaca fresca.', price: '14,35' },
+  { name: 'LASAGNA',  img: 'assets/dish-it-lasagna.webp', desc: 'Lasagna Bolognesa · lasaña abierta con ragú de carne, gratinada con parmesano.', price: '17,08' },
+  { name: 'NERO',     img: 'assets/dish-it-nero.webp',    desc: 'Nero di Seppia · risotto negro con tinta de calamar y langostinos crocantes.', price: '' },
+  { name: 'PENNE',    img: 'assets/dish-it-penne.webp',   desc: 'Belgioioso · penne en crema de gorgonzola, nueces y crocante de prosciutto.', price: '20,48' },
 ];
 
 /* ══════════════════ SHIPPED — the feel. Do not tidy these ══════════════════
@@ -207,7 +207,7 @@ function buildCards() {
         <h3>${d.name}</h3>
         <p>${d.desc}</p>
         <div class="card-foot">
-          <span class="card-price"></span>
+          <span class="card-price">${d.price ? "$" + d.price : ""}</span>
           <a class="card-order" href="#reserve">reservar</a>
         </div>
       </div>`;
@@ -713,7 +713,8 @@ function initLenis() {
       const target = document.querySelector(a.getAttribute('href'));
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target);
+      const off = (target.classList.contains('c-sec') || target.id === 'pedir') ? -(innerWidth < 761 ? 128 : 140) : 0;
+      lenis.scrollTo(target, { offset: off });
     });
   });
 }
