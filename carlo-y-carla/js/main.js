@@ -622,8 +622,8 @@ function initScroll() {
     });
     tl.from(accent, { x: -sgn * 170, opacity: 0, rotation: -sgn * 4, duration: 1.1, ease: 'expo.out' }, 0)
       .from(paper, { x: -sgn * 150, opacity: 0, rotation: -sgn * 2.5, duration: 1.05, ease: 'expo.out' }, .07)
-      .from(bits, { x: sgn * 70, opacity: 0, stagger: .08, duration: .85, ease: 'expo.out' }, .3)
-      .from(num, { scale: .4, opacity: 0, duration: .6, ease: 'back.out(2.2)' }, .55);
+      .from(num, { scale: .4, opacity: 0, duration: .6, ease: 'back.out(2.2)' }, .15)
+      .from(bits, { x: sgn * 70, opacity: 0, stagger: .1, duration: .85, ease: 'expo.out' }, .35);
 
     /* scrubbed emergence: the dish visibly slides out of the rectangle as you scroll */
     const overhang = () => {
@@ -651,8 +651,8 @@ function initScroll() {
       .fromTo(plate,
         { /* stacked mobile layout has no overhang: use a subtle scale reveal instead */
           x: () => overhang() >= 6 ? -sgn * clip.offsetWidth * .7 : 0,
-          scale: () => overhang() >= 6 ? .72 : .9,
-          rotation: () => overhang() >= 6 ? -sgn * 32 : 0 },
+          scale: () => overhang() >= 6 ? .72 : .78,
+          rotation: () => overhang() >= 6 ? -sgn * 32 : -sgn * 38 },
         { x: 0, scale: 1, rotation: 0, ease: 'none' }, 0);
   });
 
