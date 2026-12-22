@@ -51,20 +51,20 @@ addEventListener('DOMContentLoaded', () => {
   tl.to('.ht1', { xPercent: -45, opacity: 0, ease: 'power2.in', duration: .32 }, 0)
     .to('.ht2', { xPercent: 40, opacity: 0, ease: 'power2.in', duration: .32 }, 0)
     .to({}, { duration: 1, onUpdate() { const p = this.progress(); m().flip = gsap.parseEase('power2.inOut')(p); m().lift = Math.sin(p * Math.PI); } }, 0)
-    .to('.medal-wrap', { yPercent: mobile ? -16 : 0, scale: mobile ? .9 : 1.04, ease: 'power2.inOut' }, 0)
-    .to('.hero-back', { opacity: 1, y: 0, ease: 'power2.out', duration: .3 }, .5)
+    .to('.medal-wrap', { yPercent: mobile ? -30 : 0, scale: mobile ? .74 : 1.04, ease: 'power2.inOut', duration: mobile ? .45 : 1 }, 0)
+    .to('.hero-back', { opacity: 1, y: 0, ease: 'power2.out', duration: .3 }, mobile ? .42 : .34)
     .fromTo('.sun', { scale: 1 }, { scale: 1.25, ease: 'none' }, 0);
   gsap.set('.hero-back', { y: 40 });
 
   // Copa: la foto se abre y el texto entra por la derecha
   gsap.fromTo('.copa-photo', { clipPath: 'inset(12% 18% 12% 0 round 0 40px 40px 0)' }, { clipPath: 'inset(0% 0% 0% 0 round 0 0px 0px 0)', ease: 'none', scrollTrigger: { trigger: '.copa', start: 'top 85%', end: 'top 10%', scrub: true } });
   gsap.to('.copa-photo img', { scale: 1, ease: 'none', scrollTrigger: { trigger: '.copa', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.copa-vs span, .copa-vs em', { x: 120, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.copa-text', start: 'top 70%' } });
-  gsap.from('.copa-text .lead, .copa-text .row', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.copa-text', start: 'top 60%' } });
+  gsap.from('.copa-vs span, .copa-vs em', { x: 120, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.copa-text', start: 'top 88%' } });
+  gsap.from('.copa-text .lead, .copa-text .row', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.copa-text', start: 'top 88%' } });
 
   // Camino: la línea se dibuja y los años caen
-  gsap.from('.hitos li', { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .14, scrollTrigger: { trigger: '.hitos', start: 'top 80%' } });
-  gsap.from('.camino .sec-title', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.camino', start: 'top 75%' } });
+  gsap.from('.hitos li', { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .14, scrollTrigger: { trigger: '.hitos', start: 'top 88%' } });
+  gsap.from('.camino .sec-title', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.camino', start: 'top 88%' } });
 
   // Plantilla: desfile horizontal fijado (escritorio)
   function setupCards() {
@@ -72,16 +72,16 @@ addEventListener('DOMContentLoaded', () => {
     const ul = document.getElementById('cards');
     const dist = () => ul.scrollWidth - innerWidth;
     gsap.to(ul, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.plantilla', start: 'top top', end: () => '+=' + dist(), pin: '.plantilla-pin', scrub: .6, invalidateOnRefresh: true } });
-    gsap.from('.card', { y: 120, rotate: 4, opacity: 0, duration: 1, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: '.plantilla', start: 'top 70%' } });
+    gsap.from('.card', { y: 120, rotate: 4, opacity: 0, duration: 1, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: '.plantilla', start: 'top 88%' } });
   }
 
   // App
-  gsap.from('.app-img img', { x: 160, rotate: 3, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.app', start: 'top 70%' } });
-  gsap.from('.app .sec-title, .checks li, .stores .store', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.app', start: 'top 70%' } });
+  gsap.from('.app-img img', { x: 160, rotate: 3, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.app', start: 'top 88%' } });
+  gsap.from('.app .sec-title, .checks li, .stores .store', { y: 50, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.app', start: 'top 88%' } });
 
   // Banda: fotos que se acercan
   gsap.utils.toArray('.banda img').forEach((im, i) => gsap.to(im, { scale: 1, yPercent: [-6, 6, -4][i], ease: 'none', scrollTrigger: { trigger: '.banda', start: 'top bottom', end: 'bottom top', scrub: true } }));
-  gsap.from('.banda figure', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.banda', start: 'top 80%' } });
+  gsap.from('.banda figure', { clipPath: 'inset(100% 0 0 0)', duration: 1.3, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.banda', start: 'top 88%' } });
 
   // Estadio: el vuelo de dron avanza con el scroll
   { const sec = document.getElementById('estadio'), v = document.getElementById('estVideo'), steps = [...sec.querySelectorAll('.est-step')];
@@ -89,7 +89,7 @@ addEventListener('DOMContentLoaded', () => {
     if (v && !reduce) {
       v.addEventListener('loadeddata', () => { ready = true; sec.classList.add('has-video'); });
       new IntersectionObserver((e, o) => { if (!e[0].isIntersecting) return; o.disconnect();
-        fetch(v.querySelector('source').src).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); v.load(); }).catch(() => v.load()); }, { rootMargin: '1500px' }).observe(sec);
+        fetch(matchMedia('(max-width:900px) and (orientation:portrait)').matches ? 'assets/estadio-vuelo-v.mp4' : v.querySelector('source').src).then(r => r.blob()).then(b => { v.src = URL.createObjectURL(b); v.load(); }).catch(() => v.load()); }, { rootMargin: '1500px' }).observe(sec);
       const tick = () => { const r = sec.getBoundingClientRect(), span = r.height - innerHeight;
         target = Math.min(1, Math.max(0, -r.top / (span || 1)));
         cur += (target - cur) * .12;
@@ -113,26 +113,32 @@ addEventListener('DOMContentLoaded', () => {
       gsap.timeline().to(img, { rotationY: 90 * dir, opacity: 0, duration: .35, ease: 'power2.in', onComplete: swap })
         .fromTo(img, { rotationY: -90 * dir }, { rotationY: 0, opacity: 1, duration: .6, ease: 'expo.out' }); };
     tabs.forEach((t, k) => t.addEventListener('click', () => show(k)));
-    gsap.from('.vit-stage img', { y: 160, rotationY: -40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.vitrina', start: 'top 80%' } });
+    gsap.from('.vit-stage img', { y: 160, rotationY: -40, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '.vitrina', start: 'top 88%' } });
  }
 
   // Línea del tiempo: una moneda del escudo por año
-  gsap.from('.hitos .hcoin', { rotationY: 540, scale: .4, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .15, scrollTrigger: { trigger: '.hitos', start: 'top 80%' } });
+  gsap.from('.hitos .hcoin', { rotationY: 540, scale: .4, opacity: 0, duration: 1.4, ease: 'expo.out', stagger: .15, scrollTrigger: { trigger: '.hitos', start: 'top 88%' } });
 
   // Pie: el escudo gira como una moneda al llegar
   gsap.fromTo('.coin img', { rotationY: -540 }, { rotationY: 0, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'top 30%', scrub: .8 } });
-  gsap.from('.espacios li', { x: -60, opacity: 0, duration: .9, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.espacios', start: 'top 80%' } });
-  gsap.from('.tienda .sec-title', { xPercent: -20, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.tienda', start: 'top 75%' } });
+  gsap.from('.espacios li', { x: -60, opacity: 0, duration: .9, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.espacios', start: 'top 88%' } });
+  gsap.from('.tienda .sec-title', { xPercent: -20, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.tienda', start: 'top 88%' } });
 
   // Club
   gsap.fromTo('.club-bg', { scale: 1.2 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: '.club', start: 'top bottom', end: 'bottom top', scrub: true } });
-  gsap.from('.club-text > *', { x: -100, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.club', start: 'top 60%' } });
+  gsap.from('.club-text > *', { x: -100, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.club', start: 'top 88%' } });
 
   // Marcas
   gsap.from('.alcance div', { y: 80, opacity: 0, duration: 1, ease: 'expo.out', stagger: .1, scrollTrigger: { trigger: '.alcance', start: 'top 85%' } });
   gsap.from('.logos li', { y: 60, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.logos', start: 'top 90%' } });
 
   // Pie
-  gsap.from('.foot-claim', { yPercent: 70, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.foot', start: 'top 80%' } });
+  gsap.from('.foot-claim', { yPercent: 70, opacity: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: '.foot', start: 'top 88%' } });
   gsap.from('.foot-end .btn', { y: 120, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: '.foot-end', start: 'top 98%' } });
 });
+
+// Cuenta atrás al partido de ida (24-feb-2027, 19:30 Guayaquil)
+(function(){const el=document.getElementById('cd'); if(!el) return; const t=new Date(el.dataset.at).getTime(); const u=k=>el.querySelector('[data-u="'+k+'"]');
+ const tick=()=>{let d=Math.max(0,t-Date.now())/1000; const D=Math.floor(d/86400); d-=D*86400; const H=Math.floor(d/3600); d-=H*3600; const M=Math.floor(d/60); const S=Math.floor(d-M*60);
+  u('d').textContent=D; u('h').textContent=String(H).padStart(2,'0'); u('m').textContent=String(M).padStart(2,'0'); u('s').textContent=String(S).padStart(2,'0');};
+ tick(); setInterval(tick,1000);})();
