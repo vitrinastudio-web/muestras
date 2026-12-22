@@ -942,3 +942,49 @@ button{ font-family:inherit; background:none; border:none; cursor:pointer; color
 #menu{ background:var(--ink) url('../assets/bk-menu.webp') top left / 1400px 1400px repeat !important; }
 .menu-bgwords{ display:none !important; }
 @media (max-width:760px){ #menu{ background-size:900px 900px !important; } #menu .mprop{ display:none; } }
+/* carta: un solo cierre, sin un "Reservar" por plato, logo a la izquierda */
+.card-order{ display:none !important; }
+.card-foot{ display:none; }
+.menu-close{ position:relative; z-index:2; text-align:center; padding:56px 20px 0; }
+.menu-close-script{ font-family:var(--font-script); color:var(--gold); font-size:clamp(40px,5vw,64px); margin:0 0 18px; transform:rotate(-4deg); }
+.menu-close .btn{ background:var(--cream); color:var(--red-deep); }
+#menu{ padding-bottom:clamp(64px,9vh,110px) !important; }
+@media (min-width:761px){ #nav{ justify-content:space-between; } #logoBtn{ order:-1; } }
+@media (max-width:760px){
+  .card-body, .card[data-side="left"] .card-body, .card[data-side="right"] .card-body{ margin:0 !important; padding-left:0; padding-right:0; text-align:left; }
+  .card-num{ margin-left:0; }
+}
+/* momento firma: el pulpo fijo durante el scroll */
+#firma{ position:relative; height:300vh; background:var(--ink) url('../assets/bk-hero.webp') center / cover fixed; }
+#firma .firma-pin{ position:sticky; top:0; height:100vh; overflow:hidden; display:grid; place-items:center; }
+#firma .firma-pin > *{ grid-area:1/1; }
+.firma-plate{ width:min(78vw,82vh); height:auto; z-index:2; filter:drop-shadow(14px 26px 22px rgba(14,3,6,.65)); will-change:transform; }
+.firma-word{ font-family:var(--font-display); font-weight:600; font-size:22vw; line-height:1; color:var(--cream); white-space:nowrap; z-index:1; letter-spacing:.02em; text-shadow:0 10px 30px rgba(14,3,6,.5); }
+.firma-word-front{ z-index:3; color:transparent; -webkit-text-stroke:2px rgba(244,232,210,.85); text-shadow:none; }
+.firma-kicker{ align-self:start; margin-top:14vh; z-index:4; font-family:var(--font-script); color:var(--gold); font-size:clamp(34px,4vw,56px); }
+.firma-desc{ align-self:end; margin-bottom:10vh; z-index:4; max-width:420px; text-align:center; color:var(--cream); font-size:15px; background:rgba(30,6,10,.55); padding:10px 18px; border-radius:999px; backdrop-filter:blur(6px); }
+#firma.static{ height:auto; }
+#firma.static .firma-pin{ position:relative; height:auto; padding:12vh 0; }
+#firma.static .firma-word{ display:none; }
+@media (max-width:760px){ #firma{ height:240vh; background-attachment:scroll; } .firma-plate{ width:88vw; } .firma-word{ font-size:30vw; } .firma-desc{ max-width:86vw; font-size:13px; border-radius:18px; } }
+@media (min-width:761px){ .firma-plate{ width:min(58vw,66vh); } .firma-kicker{ margin-top:11vh; } .firma-desc{ margin-bottom:7vh; } }
+/* firma v2: póster final con la palabra entera */
+.firma-word{ font-size:13.5vw; }
+.firma-desc{ background:none !important; backdrop-filter:none !important; padding:0 !important; max-width:none !important; white-space:nowrap; font-size:16px; letter-spacing:.02em; text-shadow:0 2px 10px rgba(14,3,6,.8); }
+@media (max-width:760px){ .firma-word{ font-size:14.5vw; } .firma-desc{ white-space:normal; max-width:80vw !important; font-size:14px; } }
+@media (max-width:760px){
+  .firma-plate{ width:62vw; }
+  .firma-word{ font-size:17.5vw; }
+  .firma-word-front{ -webkit-text-stroke:1.5px rgba(244,232,210,.95); }
+  .firma-kicker{ align-self:center; margin:0; transform:translateY(-44vw); }
+  .firma-desc{ align-self:center; margin:0 !important; transform:translateY(42vw); }
+}
+@media (max-width:760px){
+  .firma-kicker{ transform:none; position:relative; top:-46vw; }
+  .firma-desc{ transform:none; position:relative; top:44vw; }
+}
+.firma-cta{ display:none; }
+@media (max-width:760px){
+  #firma{ background-image:url('../assets/bk-firma-m.webp'); background-size:cover; }
+  .firma-cta{ display:inline-block; position:relative; top:64vw; z-index:4; background:var(--cream); color:var(--red-deep); }
+}
