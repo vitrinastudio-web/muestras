@@ -21,10 +21,37 @@ const caps = [
   { el: cine.querySelector(".cap-4"), a: 0.86, b: 9 },
 ];
 
-/* vertical en móviles en vertical */
-const portrait = matchMedia("(max-aspect-ratio: 4/5)").matches;
-film.src = portrait ? "assets/film-v.mp4" : "assets/film.mp4";
-if (portrait) film.poster = "assets/poster-v.webp";
+/* móvil: secuencia de imágenes en un canvas (los móviles no saltan bien dentro de un vídeo) */
+const SEQ = matchMedia("(pointer: coarse)").matches || matchMedia("(max-aspect-ratio: 4/5)").matches;
+const N = 180, frames = new Array(N);
+const cv = document.getElementById("seq"), cx = cv.getContext("2d");
+let fpos = 0, drawn = -1;
+function sizeCv() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); drawn = -1;
+}
+function drawFrame(i) {
+  let k = i; while (k > 0 && !(frames[k] && frames[k].complete && frames[k].naturalWidth)) k--;
+  const im = frames[k]; if (!im || !im.naturalWidth || k === drawn) return;
+  const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
+  const w = im.naturalWidth * s, h = im.naturalHeight * s;
+  cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); drawn = k;
+}
+if (SEQ) {
+  document.body.classList.add("seq-mode");
+  film.removeAttribute("src"); film.preload = "none";
+  sizeCv(); addEventListener("resize", sizeCv);
+  const load = (i) => new Promise((r) => { const im = new Image(); im.decoding = "async"; im.onload = im.onerror = () => { drawn = -1; r(); }; im.src = `assets/seq/${String(i).padStart(3, "0")}.webp`; frames[i] = im; });
+  (async () => {
+    await load(0);
+    for (let step of [16, 8, 4, 2, 1]) {             // primero fotogramas repartidos, luego el resto
+      const todo = []; for (let i = 0; i < N; i += step) if (!frames[i]) todo.push(i);
+      for (let j = 0; j < todo.length; j += 6) await Promise.all(todo.slice(j, j + 6).map(load));
+    }
+  })();
+} else {
+  film.src = "assets/film.mp4";
+}
 
 let top0 = 0, len = 1, dur = 0;
 function layout() {
@@ -56,7 +83,11 @@ function tick(now) {
       c.el.style.opacity = o.toFixed(3);
       c.el.style.transform = `translate3d(0,${y.toFixed(1)}px,0)`;
     }
-    if (dur && !REDUCED) {
+    if (SEQ) {
+      const t = P * (N - 1);
+      fpos = Math.abs(t - fpos) < 0.05 ? t : fpos + (t - fpos) * 0.25;
+      drawFrame(Math.round(fpos));
+    } else if (dur && !REDUCED) {
       const target = P * (dur - 0.05);
       const d = target - vpos;
       if (Math.abs(d) > 0.004) vpos = Math.abs(d) < 0.04 ? target : vpos + d * 0.22;
