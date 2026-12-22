@@ -685,6 +685,35 @@ function initScroll() {
     scrollTrigger: { trigger: '.reserve-foot', start: 'top 96%' },
   });
 
+  gsap.from('.reserve-end .btn-big', {
+    y: 140, rotation: -3, duration: 1, ease: 'expo.out',
+    scrollTrigger: { trigger: '.reserve-end', start: 'top 98%' },
+  });
+
+  /* opiniones: cada reseña llega desde su borde más cercano */
+  const wide = innerWidth > 760;
+  gsap.from('#opiniones .op-head', {
+    x: () => -innerWidth * .45, rotation: -2, duration: 1.1, ease: 'expo.out',
+    scrollTrigger: { trigger: '#opiniones', start: 'top 80%' },
+  });
+  gsap.utils.toArray('#opiniones .op-list li').forEach((el, i) => {
+    gsap.from(el, {
+      x: () => innerWidth * (wide ? .5 : (i % 2 ? .6 : -.6)), rotation: (i % 2 ? 2 : -2),
+      duration: 1, ease: 'expo.out', delay: i * .09,
+      scrollTrigger: { trigger: el, start: 'top 90%' },
+    });
+  });
+  gsap.from('#opiniones .op-map', {
+    y: 160, duration: 1, ease: 'expo.out',
+    scrollTrigger: { trigger: '#opiniones .op-map', start: 'top 98%' },
+  });
+
+  /* pídelo a domicilio: los botones suben desde abajo, uno tras otro */
+  gsap.from('#pedir .pedir-btns .btn', {
+    y: 120, rotation: (i) => [-4, 0, 4][i % 3], duration: .9, ease: 'expo.out', stagger: .1,
+    scrollTrigger: { trigger: '#pedir .pedir-btns', start: 'top 95%' },
+  });
+
   /* watermark drift + CTA pulse */
   gsap.fromTo('.reserve-watermark', { yPercent: 14, rotation: -6 }, {
     yPercent: -14, rotation: 4, ease: 'none',
