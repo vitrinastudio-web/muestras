@@ -138,10 +138,22 @@
     <div class="mprop" style="right:8%; top:85%; width:22px" data-speed="-20"><img src="assets/peppercorn-1.webp" alt=""></div>
 
     <div class="cards" id="cards"></div>
+    <div class="menu-close"><p class="menu-close-script">buon appetito</p><a class="btn" href="tel:+59345019887">Reservar mesa · 04 501 9887</a></div>
   </section>
 
 
   <!-- ══════════════════ EL LUGAR ══════════════════ -->
+  <section id="firma" aria-label="Spaghetti con mariscos, el de la casa">
+    <div class="firma-pin">
+      <p class="firma-kicker">el de la casa</p>
+      <div class="firma-word" aria-hidden="true">MARISCOS</div>
+      <img class="firma-plate" src="assets/dish-mariscos.webp" alt="Spaghetti con camarones, almejas y salsa de tomate" loading="lazy">
+      <div class="firma-word firma-word-front" aria-hidden="true">MARISCOS</div>
+      <p class="firma-desc">Spaghetti con camarones, almejas y salsa de tomate.</p>
+      <a class="btn firma-cta" href="tel:+59345019887">Reservar mesa</a>
+    </div>
+  </section>
+
   <section id="lugar" aria-labelledby="lugarTitle">
     <div class="mesa-wrap">
       <div class="lugar-head">
@@ -213,6 +225,17 @@
 (()=>{const n=document.getElementById("nav");const f=()=>n.classList.toggle("scrolled",scrollY>innerHeight*.8);addEventListener("scroll",f,{passive:true});f()})();
 (()=>{const sc=document.querySelector(".sticky-call"),hero=document.getElementById("hero"),foot=document.getElementById("reserve");let hv=true,fv=false;const up=()=>sc.classList.toggle("on",!hv&&!fv);new IntersectionObserver(e=>{hv=e[0].isIntersecting;up()}).observe(hero);new IntersectionObserver(e=>{fv=e[0].isIntersecting;up()}).observe(foot)})();
 (()=>{const r=matchMedia("(prefers-reduced-motion: reduce)").matches;const fs=document.querySelectorAll("#lugar .foto, #lugar .lugar-head");if(r){fs.forEach(f=>f.classList.add("in"));const v=document.getElementById("mesaVid");if(v){v.preload="metadata"}return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});fs.forEach(f=>io.observe(f));const v=document.getElementById("mesaVid");if(v){const vo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.25});vo.observe(v)}})();
+</script>
+<script>
+(()=>{const s=document.getElementById('firma');if(!s)return;const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!window.gsap||!window.ScrollTrigger||R){s.classList.add('static');return}
+const pl=s.querySelector('.firma-plate'),w=s.querySelectorAll('.firma-word'),k=s.querySelector('.firma-kicker'),d=s.querySelector('.firma-desc');
+const tl=gsap.timeline({scrollTrigger:{trigger:s,start:'top top',end:'bottom bottom',scrub:.8,invalidateOnRefresh:true}});
+tl.fromTo(pl,{scale:matchMedia('(max-width:760px)').matches?.75:.55,rotation:-150},{scale:1,rotation:0,ease:'none',duration:1},0)
+  .fromTo(w,{xPercent:70},{xPercent:0,ease:'power2.out',duration:.85},0)
+  .fromTo(k,{opacity:0,y:30},{opacity:1,y:0,duration:.2},.05)
+  .fromTo([d,s.querySelector('.firma-cta')],{opacity:0,y:30},{opacity:1,y:0,duration:.2},.7);
+})();
 </script>
 </body>
 </html>
