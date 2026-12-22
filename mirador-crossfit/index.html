@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mirador CrossFit · Guayaquil · Tu primera clase</title>
+<meta name="description" content="Mirador CrossFit en Vía a la Costa, Vía a Samborondón y Alborada. Si nunca has hecho CrossFit, ven: elige tu sede y pide tu primera clase.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0c0a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/nave.webp" media="(min-width:701px)">
+<link rel="preload" as="image" href="assets/nave-m.webp" media="(max-width:700px)">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="muestra">Muestra · no oficial</div>
+
+<header class="cab" id="cab">
+  <a class="marca" href="#arriba" aria-label="Mirador CrossFit, inicio"><b>MIRADOR</b><span>CROSSFIT</span></a>
+  <nav class="cab__nav" aria-label="Secciones">
+    <a href="#clase">Primera clase</a><a href="#sedes">Sedes</a><a href="#entrevistas">Entrevistas</a>
+  </nav>
+  <div class="reloj" aria-label="Reloj del box"><div class="led" id="reloj" data-led="04:57"></div><span class="reloj__up">AM</span></div>
+</header>
+
+<main id="arriba">
+  <!-- 1 · PORTADA: entras a la nave -->
+  <section class="hero" id="hero" aria-label="Portada">
+    <div class="hero__fijo">
+      <div class="hero__foto" id="heroFoto" role="img" aria-label="La nave de Mirador en Vía a Samborondón: remos y bicis sobre césped, racks naranjas y el estandarte al fondo"></div>
+      <div class="hero__velo" id="heroVelo"></div>
+      <div class="puerta" id="puerta">
+        <video id="puertaVid" muted loop playsinline preload="none" poster="assets/clase.webp" aria-label="Una clase de Mirador en marcha"><source data-src="assets/clase.mp4" type="video/mp4"></video>
+      </div>
+      <p class="puerta__txt" id="puertaTxt"><span>Alborada</span>Así se entrena en Mirador.</p>
+      <div class="hero__txt" id="heroTxt">
+        <p class="hero__sedes">Vía a la Costa · Vía a Samborondón · Alborada</p>
+        <h1 class="hero__h1"><span class="hero__l1" id="heroL1">Si nunca has hecho CrossFit,</span> <span class="hero__ven" id="heroVen">ven.</span></h1>
+        <p class="hero__cifras"><span><b>4,9★</b> Vía a la Costa</span><span><b>4,7★</b> Vía a Samborondón</span><span><b>51</b> reseñas en Google</span></p>
+        <div class="hero__cta" id="heroCta">
+          <a class="btn btn--lima" href="#clase">Pide tu primera clase</a>
+          <a class="btn btn--linea" href="https://wa.me/593981764723?text=%C2%A1Hola%20Mirador!%20Quiero%20pedir%20mi%20primera%20clase." target="_blank" rel="noopener">WhatsApp 098 176 4723</a>
+        </div>
+      </div>
+      <p class="hero__pista" id="heroPista">Baja y entra</p>
+    </div>
+  </section>
+
+  <!-- 2 · LA PIZARRA: tu primera clase escrita como un WOD -->
+  <section class="clase" id="clase" aria-labelledby="claseT">
+    <div class="pizarra">
+      <div class="pizarra__cab">
+        <h2 id="claseT" class="marcador marcador--rojo">WOD · Tu primera clase</h2>
+        <p class="pizarra__sub">3 pasos. Al final te escribimos el mensaje y lo mandas tú.</p>
+      </div>
+      <div class="pizarra__cuerpo">
+        <ol class="wod">
+          <li class="wod__paso" data-paso="sede">
+            <h3 class="marcador marcador--rojo"><b>1/3</b> Elige tu sede</h3>
+            <div class="ops" role="radiogroup" aria-label="Sede">
+              <button class="op" role="radio" aria-checked="false" data-sede="samborondon">Vía a Samborondón<small>Av. León Febres Cordero</small></button>
+              <button class="op" role="radio" aria-checked="false" data-sede="costa">Vía a la Costa<small>Km 14,5, junto al colegio Logos</small></button>
+              <button class="op" role="radio" aria-checked="false" data-sede="alborada">Alborada<small>Mirador Fitness</small></button>
+            </div>
+          </li>
+          <li class="wod__paso" data-paso="hora">
+            <h3 class="marcador marcador--rojo"><b>2/3</b> Elige tu hora</h3>
+            <div class="dias" id="dias" role="tablist" aria-label="Días"></div>
+            <div class="ops ops--horas" id="horas" role="radiogroup" aria-label="Hora"><p class="ops__vacio">Primero elige la sede.</p></div>
+          </li>
+          <li class="wod__paso" data-paso="nivel">
+            <h3 class="marcador marcador--rojo"><b>3/3</b> ¿Cómo llegas?</h3>
+            <div class="ops" role="radiogroup" aria-label="Experiencia">
+              <button class="op" role="radio" aria-checked="false" data-nivel="nunca">Nunca he hecho CrossFit</button>
+              <button class="op" role="radio" aria-checked="false" data-nivel="ya">Ya he entrenado antes</button>
+            </div>
+          </li>
+        </ol>
+        <aside class="envio" aria-live="polite">
+          <p class="envio__eti">Tu mensaje</p>
+          <p class="envio__msg" id="msg">¡Hola Mirador! Quiero pedir mi primera clase…</p>
+          <a class="btn btn--lima btn--ancho" id="enviar" href="#clase" aria-disabled="true">Elige sede, hora y nivel</a>
+          <p class="envio__nota" id="nota">Lo mandas desde tu WhatsApp, directo a la sede que elijas.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · PARA TODOS: escalar -->
+  <section class="todos" aria-labelledby="todosT">
+    <p class="eti">El CrossFit es para todos</p>
+    <h2 id="todosT" class="todos__h"><span class="tinta">En el CrossFit no necesitas llegar siendo un experto.</span></h2>
+    <ul class="niveles" aria-label="Cada movimiento se escala">
+      <li><span>Principiante</span></li>
+      <li><span>Intermedio</span></li>
+      <li><span>Avanzado</span></li>
+    </ul>
+    <p class="todos__p tinta">Escalar los movimientos nos permite adaptar cada entrenamiento a las capacidades y al nivel de experiencia de cada atleta, especialmente de quienes están comenzando. Lo importante no es hacer lo mismo que los demás, sino avanzar a tu propio ritmo.</p>
+  </section>
+
+  <!-- 4 · DESDE LAS 5:00 -->
+  <section class="cinco" id="cinco" aria-labelledby="cincoT">
+    <div class="cinco__txt">
+      <div class="led led--xxl" id="ledCinco" data-led="05:00" aria-hidden="true"></div>
+      <h2 id="cincoT" class="cinco__h">Dando lo mejor desde las 5am.</h2>
+      <p class="cinco__p">Abrimos a las 5:00 de lunes a viernes, en Vía a Samborondón y en Vía a la Costa. Un box limpio y ordenado siempre.</p>
+    </div>
+    <figure class="cinco__est"><img src="assets/estandarte.webp" width="1600" height="1200" loading="lazy" alt="Estandarte de Mirador CrossFit entre las banderas de Estados Unidos y Ecuador, con el cronómetro del box debajo"></figure>
+    <figure class="cinco__piz">
+      <img src="assets/pizarra.webp" width="440" height="840" loading="lazy" alt="La pizarra de una clase en Mirador: Warm Up, Gymnastics Work y Metcon de 12 minutos">
+      <figcaption>La pizarra de una clase real: <b>12 minutos</b> de Metcon.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 5 · SEDES -->
+  <section class="sedes" id="sedes" aria-labelledby="sedesT">
+    <p class="eti">Entrena con nosotros en</p>
+    <h2 id="sedesT" class="sr">Las tres sedes</h2>
+    <article class="sede" data-sede="samborondon">
+      <figure class="sede__img"><img src="assets/sede-samborondon.webp" loading="lazy" alt="La nave de Vía a Samborondón: remos, bicis y racks naranjas"></figure>
+      <div class="sede__n">01</div>
+      <h3 class="sede__nom">Vía a Samborondón</h3>
+      <dl class="sede__datos">
+        <div><dt>Dónde</dt><dd>Av. León Febres Cordero</dd></div>
+        <div><dt>Clases</dt><dd><span class="nw">L-V 5, 6, 7, 8 y 9 am</span> · <span class="nw">4, 5, 6, 7 y 8 pm</span><br><span class="nw">Sáb 6:30, 8:30 y 5 pm</span> · <span class="nw">Dom 11 am</span></dd></div>
+        <div><dt>Google</dt><dd><b>4,7</b> ★ · 39 reseñas</dd></div>
+      </dl>
+      <div class="sede__btns">
+        <button class="btn btn--lima" data-elegir="samborondon">Primera clase aquí</button>
+        <a class="btn btn--linea" href="https://wa.me/593991886602" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--linea" href="https://www.google.com/maps/place/Mirador+Samborond%C3%B3n+CrossFit/@-2.0567676,-79.875944,17z" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </article>
+    <article class="sede" data-sede="costa">
+      <figure class="sede__img"><img src="assets/sede-costa.webp" loading="lazy" alt="El rack y la pared CrossFit Affiliate de Vía a la Costa"></figure>
+      <div class="sede__n">02</div>
+      <h3 class="sede__nom">Vía a la Costa</h3>
+      <dl class="sede__datos">
+        <div><dt>Dónde</dt><dd>Km 14,5, junto al colegio Logos</dd></div>
+        <div><dt>Horario</dt><dd><span class="nw">L-V 5:00-12:00 y 17:00-21:00</span><br><span class="nw">Sáb 7:00-10:00</span> · <span class="nw">Dom 11:00-12:00</span></dd></div>
+        <div><dt>Google</dt><dd><b>4,9</b> ★ · 12 reseñas</dd></div>
+      </dl>
+      <div class="sede__btns">
+        <button class="btn btn--lima" data-elegir="costa">Primera clase aquí</button>
+        <a class="btn btn--linea" href="https://wa.me/593991072830" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--linea" href="https://www.google.com/maps/place/Mirador+CrossFit+-+Via+a+la+Costa/@-2.1869702,-80.0075665,17z" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </article>
+    <article class="sede" data-sede="alborada">
+      <figure class="sede__img"><img src="assets/sede-alborada.webp" loading="lazy" alt="El letrero de Mirador Fitness y el cronómetro del box en Alborada"></figure>
+      <div class="sede__n">03</div>
+      <h3 class="sede__nom">Alborada <small>Mirador Fitness</small></h3>
+      <dl class="sede__datos">
+        <div><dt>Para</dt><dd>Niños, adultos mayores, personas con capacidades especiales y público en general</dd></div>
+        <div><dt>Contacto</dt><dd>Escríbenos por Instagram: @miradorfitnessec</dd></div>
+      </dl>
+      <div class="sede__btns">
+        <button class="btn btn--lima" data-elegir="alborada">Primera clase aquí</button>
+        <a class="btn btn--linea" href="https://ig.me/m/miradorfitnessec" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn--linea" href="https://www.google.com/maps/search/Mirador+Fitness+Alborada+Guayaquil" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+    </article>
+  </section>
+
+  <!-- 6 · ENTREVISTAS -->
+  <section class="entrevistas" id="entrevistas" aria-labelledby="entT">
+    <p class="eti">Entrevistas a nuestros atletas</p>
+    <h2 id="entT" class="ent__h">Cada atleta tiene una historia diferente que compartir.</h2>
+    <div class="ent__fila">
+      <article class="ent ent--activa">
+        <p class="ent__n">Entrevista 01 · 1 minuto con nuestros alumnos</p>
+        <ul class="ent__preg">
+          <li>¿Quién es más picado?</li>
+          <li>¿Quién trae a quién al CrossFit?</li>
+          <li>¿Se han comido una repetición?</li>
+          <li>¿Qué movimiento no le gusta, pero si toca igual va?</li>
+          <li>¿Quién peca más en la comida o bebida?</li>
+        </ul>
+        <div class="ent__pie"><button class="btn btn--lima" data-reel="DhGQAPNBQj3">Ver la entrevista</button><p>Más historias en <a href="https://www.instagram.com/miradorcrossfit/" target="_blank" rel="noopener">@miradorcrossfit</a></p></div>
+      </article>
+      </div>
+  </section>
+
+  <!-- 7 · RESEÑAS -->
+  <section class="resenas" aria-labelledby="resT">
+    <h2 id="resT" class="sr">Reseñas de Google</h2>
+    <div class="notas">
+      <p><b>4,9</b><span>★ Vía a la Costa · 12 reseñas en Google</span></p>
+      <p><b>4,7</b><span>★ Vía a Samborondón · 39 reseñas en Google</span></p>
+    </div>
+    <div class="citas">
+      <blockquote><p>«El mejor box!! Coaches realmente capacitados, los amigos se vuelven familia»</p><cite>María José A. · Google</cite></blockquote>
+      <blockquote><p>«Un espacio adecuado con los entrenadores capacitados para que tus entrenamientos sean guiados de la mejor manera»</p><cite>Edisson S. · Google</cite></blockquote>
+      <blockquote><p>«Feliz de cada noche entrenar en este bello lugar»</p><cite>Rosita B. · Google</cite></blockquote>
+      <blockquote><p>«El ambiente que transmite es increíble, sobre todo sus coach son los mejores»</p><cite>Ana S. · Google</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- 8 · CIERRE -->
+  <section class="cierre" aria-labelledby="cierreT">
+    <h2 id="cierreT" class="cierre__h"><span>«Los amigos se vuelven familia»</span> <em>ven.</em></h2>
+    <p class="cierre__pie">© Mirador CrossFit · Guayaquil, Ecuador · <a href="https://www.instagram.com/miradorcrossfit/" target="_blank" rel="noopener">@miradorcrossfit</a> · <a href="https://wa.me/593981764723" target="_blank" rel="noopener">WhatsApp 098 176 4723</a></p>
+    <a class="btn btn--lima btn--grande" href="#clase">Pide tu primera clase</a>
+  </section>
+</main>
+
+<a class="barra-movil" id="barraMovil" href="#clase">Pide tu primera clase</a>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal__caja" role="dialog" aria-modal="true" aria-label="Entrevista en Instagram">
+    <button class="modal__x" id="modalX" aria-label="Cerrar">×</button>
+    <iframe id="modalIf" title="Entrevista de Mirador CrossFit en Instagram" loading="lazy" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
