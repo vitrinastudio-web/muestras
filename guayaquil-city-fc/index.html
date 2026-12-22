@@ -9,7 +9,6 @@
 <link rel="icon" href="assets/foto/escudo-64.png">
 <link rel="preload" href="assets/big-shoulders-display-900-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="vendor/lenis.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsTeam","name":"Guayaquil City FC","alternateName":"El Equipo de la Ciudad","sport":"Fútbol","foundingDate":"2017-07-18","url":"https://www.guayaquilcityfc.com/","location":{"@type":"StadiumOrArena","name":"Estadio Christian Benítez Betancourt","address":"Parque Samanes, Guayaquil, Ecuador","maximumAttendeeCapacity":10152},"sameAs":["https://www.instagram.com/guayaquilcityfc/","https://x.com/GuayaquilCityFC","https://www.tiktok.com/@guayaquilcityfc","https://www.facebook.com/GuayaquilCityFC"]}</script>
 </head>
@@ -43,7 +42,7 @@
     </h1>
     <div class="medal-wrap" aria-hidden="true">
       <canvas id="medal"></canvas>
-      <img class="medal-fallback" src="assets/medal-color-1k.png" alt="" decoding="async">
+      <img class="medal-fallback" src="assets/medal/m000.webp" alt="" fetchpriority="high">
       <i class="medal-shadow"></i>
     </div>
     <div class="hero-back" aria-hidden="true">
@@ -72,6 +71,13 @@
     <p class="eyebrow">CONMEBOL Sudamericana 2027 · Fase preliminar</p>
     <h2 class="copa-vs"><span>Guayaquil City</span><em>vs</em><span>Barcelona SC</span></h2>
     <p class="lead">El sorteo del 17 de diciembre lo dejó claro: un duelo de Guayaquil abre la copa. Míralo desde la tribuna.</p>
+    <div class="fixture" aria-label="Partidos de la llave">
+      <div class="fx-row"><span class="fx-tag">Ida</span><b>Mié 24 feb</b><span>19:30</span><span class="fx-who">City <i>local</i></span></div>
+      <div class="fx-row"><span class="fx-tag">Vuelta</span><b>Mié 3 mar</b><span>19:30</span><span class="fx-who">Estadio Banco Pichincha</span></div>
+    </div>
+    <div class="countdown" id="cd" data-at="2027-02-24T19:30:00-05:00" aria-label="Cuenta atrás para el partido de ida">
+      <div><b data-u="d">--</b><span>días</span></div><div><b data-u="h">--</b><span>horas</span></div><div><b data-u="m">--</b><span>min</span></div><div><b data-u="s">--</b><span>seg</span></div>
+    </div>
     <div class="row">
       <a class="btn btn-big" href="https://www.guayaquilcityfc.com/entradas">Quiero mis entradas</a>
       <a class="link" href="https://www.guayaquilcityfc.com/noticias/guayaquil-city-enfrentar-a-barcelona-sc-en-la-fase-preliminar-de-la-conmebol-sudamericana-2027">Leer la noticia</a>
@@ -215,7 +221,7 @@
 <script defer src="vendor/ScrollTrigger.min.js"></script>
 <script type="module">import Lenis from "./vendor/lenis.js"; window.Lenis = Lenis;</script>
 <script defer src="js/main.js"></script>
-<script type="module">const go=()=>import("./js/medal.js"); if(document.readyState==="complete") setTimeout(go,30); else addEventListener("load",()=>setTimeout(go,30),{once:true}); setTimeout(go,2500);
+<script type="module">const go=()=>import("./js/medal-seq.js"); if(document.readyState==="complete") setTimeout(go,30); else addEventListener("load",()=>setTimeout(go,30),{once:true}); setTimeout(go,2500);
 </script>
 <noscript><style>.medal-fallback{opacity:1!important}.hero-back{display:none}</style></noscript>
 </body>
