@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preload" as="image" href="assets/logo-sprite.png">
 <link rel="preload" as="image" href="assets/bk-hero.webp">
-<link rel="preload" as="image" href="assets/dish-pulpo.webp">
+<link rel="preload" as="image" href="assets/dish-it-polipo.webp">
 <link rel="stylesheet" href="css/style.css">
 <noscript><style>#intro{display:none}</style></noscript>
 </head>
@@ -32,7 +32,8 @@
 <header id="nav">
   <a class="brand" href="#hero">CARLO <span>&amp;</span> CARLA</a>
   <nav class="nav-links">
-    <a href="#menu">Carta</a>
+    <a href="#carta">Carta</a>
+    <a href="#pedir">Pedir</a>
     <a href="#reserve">Reservas</a>
   </nav>
   <button id="logoBtn" aria-label="Carlo &amp; Carla, volver arriba">
@@ -55,7 +56,7 @@
     </div>
 
     <div class="hero-title">
-      <h1 id="dishTitle">PULPO</h1>
+      <h1 id="dishTitle">POLIPO</h1>
     </div>
     <p id="dishAnnounce" class="sr-only" aria-live="polite"></p>
     <!-- letters that sit in FRONT of the ribbon — the ribbon weaves through the word -->
@@ -71,7 +72,7 @@
       </div>
     </div>
 
-    <div class="script-accent" aria-hidden="true">come italiano</div>
+    <div class="script-accent" aria-hidden="true">cucina italiana</div>
 
     <!-- garnish scatter — the only parallax layer -->
     <div class="prop scatter" style="left:11%; top:21%; width:26px"  data-depth=".09"><img src="assets/peppercorn-1.webp"  alt="" data-float></div>
@@ -104,10 +105,10 @@
 
     <aside class="hero-info">
       <p class="hero-info-script">de nuestra cocina</p>
-      <p id="dishDesc">Risotto cremoso con pulpo dorado y perejil fresco.</p>
+      <p id="dishDesc">Risotto di Polipo · risotto con salsa rosada de pulpo salteado al vodka y tomillo.</p>
       <p class="hero-price" hidden><span id="dishPrice"></span></p>
       <a class="btn" href="#menu">Ver la carta</a>
-      <a class="btn btn-tel" href="tel:+59345019887">Reservar mesa</a>
+      <a class="btn btn-tel" href="https://carloycarla.mesa247.ec/reservas/carlo-y-carla" target="_blank" rel="noopener">Reservar mesa</a>
     </aside>
 
     <div class="hero-hint" aria-hidden="true">
@@ -138,19 +139,19 @@
     <div class="mprop" style="right:8%; top:85%; width:22px" data-speed="-20"><img src="assets/peppercorn-1.webp" alt=""></div>
 
     <div class="cards" id="cards"></div>
-    <div class="menu-close"><p class="menu-close-script">buon appetito</p><a class="btn" href="tel:+59345019887">Reservar mesa · 04 501 9887</a></div>
+    <div class="menu-close"><p class="menu-close-script">buon appetito</p><a class="btn" href="https://carloycarla.mesa247.ec/reservas/carlo-y-carla" target="_blank" rel="noopener">Reservar mesa</a><a class="btn btn-ghost" href="#carta">Ver la carta completa</a></div>
   </section>
 
 
   <!-- ══════════════════ EL LUGAR ══════════════════ -->
-  <section id="firma" aria-label="Spaghetti con mariscos, el de la casa">
+  <section id="firma" aria-label="Spaghetti allo Scoglio, el de la casa">
     <div class="firma-pin">
       <p class="firma-kicker">el de la casa</p>
-      <div class="firma-word" aria-hidden="true">MARISCOS</div>
-      <img class="firma-plate" src="assets/dish-mariscos.webp" alt="Spaghetti con camarones, almejas y salsa de tomate" loading="lazy">
-      <div class="firma-word firma-word-front" aria-hidden="true">MARISCOS</div>
-      <p class="firma-desc">Spaghetti con camarones, almejas y salsa de tomate.</p>
-      <a class="btn firma-cta" href="tel:+59345019887">Reservar mesa</a>
+      <div class="firma-word" aria-hidden="true">SCOGLIO</div>
+      <img class="firma-plate" src="assets/dish-it-scoglio.webp" alt="Spaghetti allo Scoglio con frutos del mar" loading="lazy">
+      <div class="firma-word firma-word-front" aria-hidden="true">SCOGLIO</div>
+      <p class="firma-desc">Allo Scoglio · spaghetti con frutos del mar al vino blanco.</p>
+      <a class="btn firma-cta" href="https://carloycarla.mesa247.ec/reservas/carlo-y-carla" target="_blank" rel="noopener">Reservar mesa</a>
     </div>
   </section>
 
@@ -159,12 +160,166 @@
       <div class="lugar-head">
         <p class="lugar-script">quince años en Plaza Lagos</p>
         <h2 id="lugarTitle">A LA MESA</h2>
-        <p class="lugar-sub">Spaghetti con mariscos, risotto, lasaña. Lo que sale cada día de la cocina de Carlo &amp; Carla, de lunes a domingo, de 12h00 a 22h00.</p>
-        <a class="btn" href="tel:+59345019887">Reservar mesa</a>
+        <p class="lugar-sub">Spaghetti allo scoglio, risotto, lasaña bolognesa. Lo que sale cada día de la cocina de Carlo &amp; Carla, de lunes a domingo, de 12h00 a 22h00.</p>
+        <a class="btn" href="https://carloycarla.mesa247.ec/reservas/carlo-y-carla" target="_blank" rel="noopener">Reservar mesa</a>
       </div>
       <figure class="foto f4"><video id="mesaVid" muted loop playsinline preload="none" poster="assets/mesa-poster.webp" aria-label="Spaghetti con mariscos y ravioli servidos en Carlo &amp; Carla"><source src="assets/mesa.mp4" type="video/mp4"></video></figure>
     </div>
   </section>
+
+<section id="carta" aria-labelledby="cartaTitle">
+  <div class="carta-head"><p class="carta-script">toda, como en la mesa</p><h2 id="cartaTitle">LA CARTA</h2>
+  <p class="carta-sub">Once secciones, de las entradas al tiramisú. Precios en dólares.</p></div>
+  <nav class="carta-chips" aria-label="Secciones de la carta">
+    <a href="#c-entradas">Entradas</a>
+    <a href="#c-mare">Del mar</a>
+    <a href="#c-zuppe">Sopas</a>
+    <a href="#c-ripiena">Rellenas</a>
+    <a href="#c-pasta">Pastas</a>
+    <a href="#c-risotti">Risottos</a>
+    <a href="#c-campo">Carnes</a>
+    <a href="#c-pesce">Pescados</a>
+    <a href="#c-cangrejo">Cangrejo</a>
+    <a href="#c-postres">Postres</a>
+    <a href="#c-bebidas">Bebidas</a>
+  </nav>
+  <div class="c-sec" id="c-entradas">
+    <h3><span>LE TENTAZIONI</span><small>Entradas</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Amarcord</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">32,36</span></p><p class="c-desc">Tabla de embutidos italianos, prosciutto, mortadella, coppa, salami y encurtidos de la casa.</p></li>
+      <li><p class="c-row"><span class="c-name">Cipriani light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">16,59</span></p><p class="c-desc">Clásico carpaccio de lomo de Angus beef, aceite extra virgen de oliva, jugo de limón, rúcula, alcaparras y virutas de queso parmigiano.</p></li>
+      <li><p class="c-row"><span class="c-name">I Formaggi</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">31,68</span></p><p class="c-desc">Degustación de cinco tipos de quesos varios con mermelada de membrillo, caramelizado de cebolla paiteña y polenta dura.</p></li>
+      <li><p class="c-row"><span class="c-name">Piqueo Mixto</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">27,34</span></p><p class="c-desc">Lomo y pollo a la plancha, camarones apanados con panko, papas fritas artesanales y salchichas. Acompaña salsa al pesto, salsa golf y salsa BBQ.</p></li>
+      <li><p class="c-row"><span class="c-name">Caprese Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">12,98</span></p><p class="c-desc">Clásica ensalada con lechuga seda, tomate, mozarella, albahaca, orégano y aceite de oliva extra virgen.</p></li>
+      <li><p class="c-row"><span class="c-name">Ultra-Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">15,08</span></p><p class="c-desc">Lechuga seda, aguacate, tomate cherry, tortilla de maíz al grill, aderezo de yogurt y jugo de limón, pechuga de pollo a la brasa.</p></li>
+      <li><p class="c-row"><span class="c-name">Cesare Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">11,48</span></p><p class="c-desc">Lechuga romana, crutones, queso parmesano, aderezo César.</p></li>
+      <li><p class="c-row"><span class="c-name">Polenta Piemonte</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">12,91</span></p><p class="c-desc">Tajadas de polenta dura a la brasa con fondue de 4 quesos y champiñones salteados.</p></li>
+      <li><p class="c-row"><span class="c-name">Burrata Caprese</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">18,95</span></p><p class="c-desc">Clásica entrada de burrata fresca acompañada con prosciutto y grissini.</p></li>
+      <li><p class="c-row"><span class="c-name">Pizza di Burrata</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">19,00</span></p><p class="c-desc">Pizza personal de masa artesanal, pomodoro, burrata, prosciutto y rúcula.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-mare">
+    <h3><span>DEL MARE</span><small>Para picar del mar</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Capitán Nemo</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">75,00</span></p><p class="c-desc">Para 4 personas. Gran entrada de mariscos: camarones a la naranja, calamares romana, pulpo a la brasa, conchitas parmesana, uñas de cangrejo con tres salsas.</p></li>
+      <li><p class="c-row"><span class="c-name">Romanesco</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">16,01</span></p><p class="c-desc">Calamares en anillos o camarones a la romana con salsa tártara.</p></li>
+      <li><p class="c-row"><span class="c-name">Barbarella Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">24,75</span></p><p class="c-desc">Original carpaccio de pulpo, condimentado con jugo de limón, vinagre de manzana, alcaparras y rúcula.</p></li>
+      <li><p class="c-row"><span class="c-name">Del Marinaio Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">33,00</span></p><p class="c-desc">Pulpo a la brasa, con polenta, cebollas, pimientos de colores a la brasa y tomates secos con su aceite.</p></li>
+      <li><p class="c-row"><span class="c-name">Mix Ajillo</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">31,90</span></p><p class="c-desc">Calamares, pulpo y camarones al ajillo con pimentón español.</p></li>
+      <li><p class="c-row"><span class="c-name">Capesante Parmigiana</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">26,00</span></p><p class="c-desc">Conchitas con scallops en salsa parmesana y gratinadas con queso parmesano.</p></li>
+      <li><p class="c-row"><span class="c-name">Mare e Mare</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">69,00</span></p><p class="c-desc">Para 4 personas. Gran parrilla de mariscos y pescado: langostinos, calamares, pulpo, corvina, berenjenas, pimientos morrones, cebolla perla, con salsa siciliana al salmoriglio.</p></li>
+      <li><p class="c-row"><span class="c-name">Suggestioni</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">33,78</span></p><p class="c-desc">Langostinos del Pacífico en salsa de naranja y Grand Marnier, gotas de jengibre y limón, servidos en conchitas y gratinados con queso parmesano.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-zuppe">
+    <h3><span>PROFUMO DI ZUPPE</span><small>Sopas</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Cacciucco Toscano</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">28,40</span></p><p class="c-desc">Sopa de mariscos mixtos con langostinos, camarones, pulpo, almejas y scallops en salsa de tomates frescos y orégano.</p></li>
+      <li><p class="c-row"><span class="c-name">Aurora</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">12,03</span></p><p class="c-desc">Crema de tomate y albahaca.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-ripiena">
+    <h3><span>LA PASTA RIPIENA</span><small>Pasta rellena</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Ravioles Piemonte</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">16,15</span></p><p class="c-desc">Rellenos con tres carnes, res, cerdo y pollo, con reducción de su misma salsa.</p></li>
+      <li><p class="c-row"><span class="c-name">Della Nonna</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">18,40</span></p><p class="c-desc">Agnolotti de pasta verde rellenos de queso ricotta, espinacas, champiñones y queso parmesano, con salsa alla peppo.</p></li>
+      <li><p class="c-row"><span class="c-name">Lasagna Bolognesa de Carne</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">17,08</span></p><p class="c-desc">Lasaña abierta con ragú de carne a la boloñesa, gratinada con queso parmesano.</p></li>
+      <li><p class="c-row"><span class="c-name">Ravioli di Capra</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">14,35</span></p><p class="c-desc">Rellenos de queso de cabra, cubiertos con salsa de tomates cherry y albahaca fresca.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-pasta">
+    <h3><span>LA PASTA CHE PASSIONE</span><small>Pastas</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Alla Peppo Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">14,69</span></p><p class="c-desc">Spaghettini con salsa de tomates frescos salteados con aceite de oliva, ajo, perejil y albahaca fresca.</p></li>
+      <li><p class="c-row"><span class="c-name">Del Vecchio Marinaio Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">24,08</span></p><p class="c-desc">Spaghetti en salsa de aceite de oliva, ajo, camarones, pulpo a la brasa, tomatito cherry y orégano.</p></li>
+      <li><p class="c-row"><span class="c-name">Allo Scoglio</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">28,05</span></p><p class="c-desc">Spaghetti con frutos del mar, calamares, camarones, pulpo, almejas y scallops en salsa de vino blanco, tomate fresco, ajo, orégano y perejil.</p></li>
+      <li><p class="c-row"><span class="c-name">Rigatoni Vesuvio</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">16,86</span></p><p class="c-desc">Macarrones en salsa de aceite de oliva, tomates frescos, alcaparras, albahaca y gratinados con mozzarella.</p></li>
+      <li><p class="c-row"><span class="c-name">Belgioioso</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">20,48</span></p><p class="c-desc">Penne en crema de gorgonzola importado, con nueces picadas y crocante de prosciutto de Parma.</p></li>
+      <li><p class="c-row"><span class="c-name">Rosalpina</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">20,48</span></p><p class="c-desc">Fettuccine hechos en casa con funghi porcini, champiñones portobello, ajo, vino blanco, crema de leche y pimienta.</p></li>
+      <li><p class="c-row"><span class="c-name">Arma tu Pasta</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">15,08</span></p><p class="c-desc">Elige la salsa tradicional con tu tipo de pasta preferida.</p></li>
+      <li><p class="c-row"><span class="c-name">Del Cardinale</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">32,28</span></p><p class="c-desc">Fideo conchita con langosta, salsa rosada, gratinado con queso raclette.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-risotti">
+    <h3><span>RISOTTI AL DENTE</span><small>Risottos</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Canal Grande</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">22,41</span></p><p class="c-desc">Risotto negro con vino blanco, tinta de calamar y anillos de calamar.</p></li>
+      <li><p class="c-row"><span class="c-name">Tarantina</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">17,23</span></p><p class="c-desc">Risotto al vino blanco con salsa napolitana y camarones salteados.</p></li>
+      <li><p class="c-row"><span class="c-name">Frutti di Mare</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">30,73</span></p><p class="c-desc">Risotto al vino blanco con camarón, pulpo, calamares, almejas, scallops, pomodoro fresco, perejil y orégano.</p></li>
+      <li><p class="c-row"><span class="c-name">Risotto Funghi</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">25,31</span></p><p class="c-desc">Típico risotto de los Alpes con vino tinto, funghi porcini y crema de parmesano reggiano.</p></li>
+      <li><p class="c-row"><span class="c-name">Cuatro Formaggi</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">25,45</span></p><p class="c-desc">Risotto al vino blanco con fondue de gruyère, fontina, gorgonzola, crema de leche y parmesano.</p></li>
+      <li><p class="c-row"><span class="c-name">Risotto del Golfo</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">50,03</span></p><p class="c-desc">Risotto al champagne con langosta, perfumado al vodka y caviar negro (en temporada); alternativa con langostinos jumbo.</p></li>
+      <li><p class="c-row"><span class="c-name">Risotto Encocado</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">23,03</span></p><p class="c-desc">Risotto al vino blanco y parmesano, mantecado con encocado de camarones, leche de coco, ralladura de coco y un toque de maní.</p></li>
+      <li><p class="c-row"><span class="c-name">Risotto di Polipo</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">29,90</span></p><p class="c-desc">Risotto con salsa rosada a base de pulpo salteado con vodka y tomillo.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-campo">
+    <h3><span>I SAPORI DEL CAMPO</span><small>Carnes y pollo</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Terra Mare</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">28,00</span></p><p class="c-desc">Langostino jumbo salteado al Chardonnay y eneldo, sobre lomo fino de res con chutney de naranja y jengibre, y brócoli al ajo.</p></li>
+      <li><p class="c-row"><span class="c-name">A la Fellini</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">26,60</span></p><p class="c-desc">Lomo fino de res en reducción de vinagre balsámico, crocante de prosciutto y macedonia de verduras salteadas.</p></li>
+      <li><p class="c-row"><span class="c-name">Alla Boscaiola con Champiñones</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">26,50</span></p><p class="c-desc">Lomo fino a la plancha con salsa de champiñones y crema de leche, con risotto a la parmesana.</p></li>
+      <li><p class="c-row"><span class="c-name">Alle Erbe</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">21,05</span></p><p class="c-desc">Lomo fino a la plancha con salsa de finas hierbas y verduras al grill o al vapor.</p></li>
+      <li><p class="c-row"><span class="c-name">Gigoló</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">23,00</span></p><p class="c-desc">Lomo fino con salsa de pimienta negra y puré de papas.</p></li>
+      <li><p class="c-row"><span class="c-name">Del Borromeo</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">21,86</span></p><p class="c-desc">Osso buco de res horneado con su salsa de cocción y risotto a la milanesa con azafrán.</p></li>
+      <li><p class="c-row"><span class="c-name">Bombolotto alla Novarese</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">25,50</span></p><p class="c-desc">Medallones de lomo fino en salsa de gorgonzola con puré a la parmesana.</p></li>
+      <li><p class="c-row"><span class="c-name">Pollo Rolle</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">19,08</span></p><p class="c-desc">Pechuga de pollo enrollada con tocino ahumado y queso gruyère, con su salsa y risotto cuatro quesos.</p></li>
+      <li><p class="c-row"><span class="c-name">Pollo a la Suiza</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">18,59</span></p><p class="c-desc">Pollo a la plancha con jamón, gruyère derretido y champiñones salteados, con risotto a la parmesana.</p></li>
+      <li><p class="c-row"><span class="c-name">Milanesa de Pollo Napolitana</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">18,59</span></p><p class="c-desc">Clásica milanesa de pollo con salsa pomodoro, jamón y mozzarella gratinada, con puré de papas.</p></li>
+      <li><p class="c-row"><span class="c-name">Corte de Res Importado</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">40,00</span></p><p class="c-desc">Res madurada importada de 300 g, a elegir por temporada, con risotto cuatro quesos.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-pesce">
+    <h3><span>I CAPRICCI DEL MARE</span><small>Pescados</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Oceanico</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">26,80</span></p><p class="c-desc">Filete de salmón del Pacífico en salsa de pimienta verde, flambeado al vodka, con risottino al pesto y portobello salteado.</p></li>
+      <li><p class="c-row"><span class="c-name">Mediterráneo Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">26,00</span></p><p class="c-desc">Filete de róbalo en salsa mediterránea, aceite de oliva, limón, vino blanco, tomatito cherry y perejil, con brócoli salteado.</p></li>
+      <li><p class="c-row"><span class="c-name">Corvina Blanc de Blanc</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">27,00</span></p><p class="c-desc">Al sartén con mantequilla, cebolla, pimientos de colores y vino blanc de blanc, flambeada con brandy, con risotto a la parmesana.</p></li>
+      <li><p class="c-row"><span class="c-name">Panteleria</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">26,00</span></p><p class="c-desc">Filete de corvina a la plancha con salsa de naranja y almendras, con risotto al limón.</p></li>
+      <li><p class="c-row"><span class="c-name">Corvina al Cartoccio</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">30,00</span></p><p class="c-desc">Róbalo al cartoccio con aceite de oliva, ajo, calamares, camarones, pulpo, tomatito cherry, alcaparras y perejil.</p></li>
+      <li><p class="c-row"><span class="c-name">A la Piedra Light</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">25,00</span></p><p class="c-desc">Lomo de róbalo con aceite de oliva, romero y tomillo, servido en la misma piedra, con champiñones y tomatito cherry.</p></li>
+      <li><p class="c-row"><span class="c-name">Zarina</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">25,60</span></p><p class="c-desc">Filete de salmón con salsa de alcaparras, vodka, eneldo y limón, con risotto primavera.</p></li>
+      <li><p class="c-row"><span class="c-name">Venus</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">47,34</span></p><p class="c-desc">Langosta braseada al coñac con mantequilla, mostaza y jengibre, gratinada con parmesano, con vegetales al vapor.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-cangrejo">
+    <h3><span>MARAVILLOSO CANGREJO</span><small>Cangrejo</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Uñas al Ajillo</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">21,00</span></p><p class="c-desc">Uñas de cangrejo al ajillo.</p></li>
+      <li><p class="c-row"><span class="c-name">Spaghetti con Cangrejo</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">22,38</span></p><p class="c-desc">Con cangrejo, aceite de oliva, ajo, ají, tomatito cherry, alcaparras, perejil y vino blanco.</p></li>
+      <li><p class="c-row"><span class="c-name">Corvina del Caribe</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">30,00</span></p><p class="c-desc">Corvina rellena de cangrejo salteado al ron, salsa de pimienta negra y crema, con papitas doradas y ensalada.</p></li>
+      <li><p class="c-row"><span class="c-name">Rialto</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">28,00</span></p><p class="c-desc">Risotto al Sauvignon Blanc con carne de cangrejo al limón y eneldo, con botarga de atún.</p></li>
+      <li><p class="c-row"><span class="c-name">Delirio</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">26,00</span></p><p class="c-desc">Soufflé de cangrejo con sus uñas, crema de leche y vodka, gratinado con queso de cabra.</p></li>
+      <li><p class="c-row"><span class="c-name">Riomare</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">22,05</span></p><p class="c-desc">Canelloni rellenos de cangrejo al ron y crema, gratinados con gruyère.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-postres">
+    <h3><span>POSTRES</span><small>Dolci</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Tiramisú</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">6,50</span></p><p class="c-desc">El verdadero tiramisú italiano de la casa.</p></li>
+      <li><p class="c-row"><span class="c-name">Devil&#x27;s Cake</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">8,00</span></p><p class="c-desc">Torta húmeda de chocolate con extra cremoso de chocolate y salsa de frutos rojos.</p></li>
+      <li><p class="c-row"><span class="c-name">Tarta Vasca de Pistacho</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">8,00</span></p><p class="c-desc">Cremosa tarta vasca de pistacho con lemon curd y ralladura de lima.</p></li>
+      <li><p class="c-row"><span class="c-name">Ravioli di Nutella</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">7,52</span></p><p class="c-desc">Ravioli fritos rellenos de Nutella, con azúcar impalpable.</p></li>
+    </ul>
+  </div>
+  <div class="c-sec" id="c-bebidas">
+    <h3><span>BEBIDAS</span><small>Para acompañar</small></h3>
+    <ul>
+      <li><p class="c-row"><span class="c-name">Sangría Artesanal</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">22,90</span></p><p class="c-desc">La famosa sangría de la casa, 750 ml, macerada, receta única.</p></li>
+      <li><p class="c-row"><span class="c-name">Agua</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">1,53</span></p></li>
+      <li><p class="c-row"><span class="c-name">Gaseosas</span><span class="c-dots" aria-hidden="true"></span><span class="c-price">3,10</span></p></li>
+    </ul>
+  </div>
+  <div id="pedir" class="pedir">
+    <p class="carta-script">¿hoy en casa?</p><h3 class="pedir-title">PÍDELO A DOMICILIO</h3>
+    <div class="pedir-btns">
+      <a class="btn pedir-own" href="https://www.pedidoscarloycarla.com/" target="_blank" rel="noopener">Pedir en línea</a>
+      <a class="btn pedir-wa" href="https://wa.me/593985258848?text=Hola%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn pedir-ue" href="https://www.ubereats.com/ec/store/carlo-&amp;-carla/_j2bbSoqQKWjIbzmFnJ5zg" target="_blank" rel="noopener">Uber Eats</a>
+    </div>
+    <p class="pedir-note">Envío a Samborondón, La Aurora y el norte de Guayaquil, o recoge en Plaza Lagos.</p>
+  </div>
+</section>
 
   <!-- ══════════════════ DIVIDER RIBBON ══════════════════ -->
   <div class="ribbon divider-ribbon" aria-hidden="true">
@@ -173,6 +328,24 @@
       <span class="ribbon-half">RESERVA TU MESA&nbsp;•&nbsp;CARLO &amp; CARLA&nbsp;•&nbsp;COME ITALIANO&nbsp;•&nbsp;04 501 9887&nbsp;•&nbsp;PLAZA LAGOS&nbsp;•&nbsp;</span>
     </div>
   </div>
+
+  <!-- ══════════════════ OPINIONES + CÓMO LLEGAR ══════════════════ -->
+  <section id="opiniones" aria-labelledby="op-title">
+    <div class="op-head">
+      <p class="op-kicker">lo que dicen en Google</p>
+      <h2 id="op-title"><span class="op-score">4,6</span><span class="op-stars" aria-hidden="true">★★★★★</span></h2>
+      <p class="op-count">1.019 opiniones en Google Maps</p>
+    </div>
+    <ul class="op-list">
+      <li><blockquote>“Delicioso restaurante italiano. Comí pasta Carbonara y aperol spritz. […] El lugar hermoso.”</blockquote><cite>Juliana P.</cite></li>
+      <li><blockquote>“Excelente ambiente y servicio, el menú muy variado y bueno.”</blockquote><cite>José G.</cite></li>
+      <li><blockquote>“La comida estuvo muy buena y la atención fue de primera.”</blockquote><cite>Héctor E.</cite></li>
+    </ul>
+    <a class="op-map" href="https://maps.app.goo.gl/w4D7D7jNTobW25dn6" target="_blank" rel="noopener" aria-label="Abrir Carlo &amp; Carla en Google Maps">
+      <span class="op-map-pin" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34"><path d="M12 2C8 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3-7-7-7z" fill="currentColor"/><circle cx="12" cy="9" r="2.6" fill="#f6ecda"/></svg></span>
+      <span class="op-map-text"><b>Plaza Lagos Town Center</b> Edif. Mirador, local 3 · Km 6,5 vía Samborondón <span class="op-map-cta">Cómo llegar →</span></span>
+    </a>
+  </section>
 
   <!-- ══════════════════ FOOTER / RESERVE ══════════════════ -->
   <footer id="reserve">
@@ -199,15 +372,16 @@
       </div>
       <div class="reserve-col" data-from="right">
         <h3>Reservas y delivery</h3>
-        <p><a href="tel:+59345019887">04 501 9887</a><br><a href="https://www.instagram.com/carloycarla/">@carloycarla</a></p>
+        <p><a href="tel:+59345019887">04 501 9887</a> · <a href="https://wa.me/593985258848" target="_blank" rel="noopener">WhatsApp 098 525 8848</a><br><a href="https://www.pedidoscarloycarla.com/" target="_blank" rel="noopener">Pedir en línea</a> · <a href="https://www.ubereats.com/ec/store/carlo-&amp;-carla/_j2bbSoqQKWjIbzmFnJ5zg" target="_blank" rel="noopener">Uber Eats</a><br><a href="https://www.instagram.com/carloycarla/">@carloycarla</a></p>
       </div>
       <div class="reserve-cta" data-from="right">
-        <a class="btn btn-big" href="tel:+59345019887">Reservar mesa</a>
+        <a class="btn btn-big" href="https://carloycarla.mesa247.ec/reservas/carlo-y-carla" target="_blank" rel="noopener">Reservar mesa</a>
       </div>
     </div>
     <div class="reserve-foot">
       <img src="assets/logo.webp" alt="Carlo &amp; Carla" class="foot-logo">
       <p>© 2026 Carlo &amp; Carla · Plaza Lagos, Samborondón</p>
+      <p class="foot-note">Imágenes recreadas a partir de sus platos.</p>
     </div>
   </footer>
 
@@ -220,10 +394,11 @@
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/MotionPathPlugin.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
 <script src="js/main.js"></script>
+<a class="sticky-wa" href="https://wa.me/593985258848?text=Hola%2C%20quisiera%20hacer%20un%20pedido" target="_blank" rel="noopener" aria-label="Pedir por WhatsApp">WhatsApp</a>
 <a class="sticky-call" href="tel:+59345019887" aria-label="Reservar mesa llamando al 04 501 9887">Reservar mesa · 04 501 9887</a>
 <script>
 (()=>{const n=document.getElementById("nav");const f=()=>n.classList.toggle("scrolled",scrollY>innerHeight*.8);addEventListener("scroll",f,{passive:true});f()})();
-(()=>{const sc=document.querySelector(".sticky-call"),hero=document.getElementById("hero"),foot=document.getElementById("reserve");let hv=true,fv=false;const up=()=>sc.classList.toggle("on",!hv&&!fv);new IntersectionObserver(e=>{hv=e[0].isIntersecting;up()}).observe(hero);new IntersectionObserver(e=>{fv=e[0].isIntersecting;up()}).observe(foot)})();
+(()=>{const sc=document.querySelector(".sticky-call"),hero=document.getElementById("hero"),foot=document.getElementById("reserve");let hv=true,fv=false;const wa=document.querySelector(".sticky-wa");const up=()=>{sc.classList.toggle("on",!hv&&!fv);wa&&wa.classList.toggle("on",!hv&&!fv)};new IntersectionObserver(e=>{hv=e[0].isIntersecting;up()}).observe(hero);new IntersectionObserver(e=>{fv=e[0].isIntersecting;up()}).observe(foot)})();
 (()=>{const r=matchMedia("(prefers-reduced-motion: reduce)").matches;const fs=document.querySelectorAll("#lugar .foto, #lugar .lugar-head");if(r){fs.forEach(f=>f.classList.add("in"));const v=document.getElementById("mesaVid");if(v){v.preload="metadata"}return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.2});fs.forEach(f=>io.observe(f));const v=document.getElementById("mesaVid");if(v){const vo=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.25});vo.observe(v)}})();
 </script>
 <script>
@@ -236,6 +411,12 @@ tl.fromTo(pl,{scale:matchMedia('(max-width:760px)').matches?.75:.55,rotation:-15
   .fromTo(k,{opacity:0,y:30},{opacity:1,y:0,duration:.2},.05)
   .fromTo([d,s.querySelector('.firma-cta')],{opacity:0,y:30},{opacity:1,y:0,duration:.2},.7);
 })();
+</script>
+<script>
+(()=>{const ch=[...document.querySelectorAll('.carta-chips a')];if(!ch.length||!('IntersectionObserver'in window))return;
+const m=new Map(ch.map(a=>[a.getAttribute('href').slice(1),a]));
+const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){ch.forEach(a=>a.classList.remove('on'));const a=m.get(e.target.id);if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'center'})}}})},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('.c-sec').forEach(s=>io.observe(s));})();
 </script>
 </body>
 </html>
