@@ -248,7 +248,7 @@ document.querySelectorAll('[data-s="1"] .opt').forEach(function(b){b.onclick=fun
 document.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){go(3)}});
 var dz=document.getElementById('dias');
 if(dz){var L=document.documentElement.lang=='en',DN=L?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],FN=L?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=L?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],x=new Date(),k=0;
-while(k<6){x.setDate(x.getDate()+1);if(x.getDay()==0)continue;(function(dd){var b=document.createElement('button');b.type='button';b.className='dia';b.innerHTML='<small>'+DN[dd.getDay()]+'</small><b>'+dd.getDate()+'</b>';
+while(k<6){x.setDate(x.getDate()+1);if(x.getDay()==0||(x.getMonth()==11&&x.getDate()==25)||(x.getMonth()==0&&x.getDate()==1))continue;(function(dd){var b=document.createElement('button');b.type='button';b.className='dia';b.innerHTML='<small>'+DN[dd.getDay()]+'</small><b>'+dd.getDate()+'</b>';
 b.onclick=function(){dz.querySelectorAll('.dia').forEach(function(o){o.classList.remove('sel')});b.classList.add('sel');sel.d=L?(FN[dd.getDay()]+', '+MN[dd.getMonth()]+' '+dd.getDate()):(FN[dd.getDay()]+' '+dd.getDate()+' de '+MN[dd.getMonth()]);
 document.getElementById('horas').style.display=''};dz.appendChild(b)})(new Date(x));k++}
 document.querySelectorAll('.hora').forEach(function(h){h.onclick=function(){sel.h=h.textContent;go(3)}})}
