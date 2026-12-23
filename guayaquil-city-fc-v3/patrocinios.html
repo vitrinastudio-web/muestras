@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patrocinios · Guayaquil City FC</title>
+<meta name="description" content="Patrocina al Guayaquil City FC: espacios para marcas, datos del club y un probador para ver tu logo en la valla del estadio.">
+<link rel="icon" href="assets/foto/escudo-64.png">
+<link rel="stylesheet" href="css/style.css?v=3b">
+<link rel="stylesheet" href="css/patro.css">
+</head>
+<body class="patro">
+
+<nav id="nav" class="solid">
+  <a class="brand" href="index.html"><img src="assets/foto/escudo-64.png" alt="" width="34" height="34">Guayaquil City</a>
+  <div class="links">
+    <a href="#espacios">Espacios</a><a href="#probador">Prueba tu logo</a><a href="#contacto">Hablemos</a>
+  </div>
+  <a class="cta" href="index.html">Volver al estadio</a>
+</nav>
+
+<header class="p-hero">
+  <img src="assets/valla-hero.webp" alt="Valla celeste en la banda del estadio con la hinchada detrás" width="1600" height="900">
+  <div class="p-hero-in">
+    <span class="kick">Patrocinios · Guayaquil City FC</span>
+    <h1 class="big">Tu marca,<br>en esta valla</h1>
+    <p class="txt">El City juega la Copa Sudamericana 2027 contra Barcelona SC. Pon tu marca delante de su hinchada, en la cancha y en sus redes.</p>
+    <div class="row"><a class="btn" href="#probador">Prueba tu logo</a><a class="btn ghost" href="#contacto">Hablemos</a></div>
+  </div>
+</header>
+
+<section class="p-data" aria-label="Datos del club">
+  <div><b>91,6 mil</b><span>seguidores en Instagram</span></div>
+  <div><b>10.152</b><span>asientos en el estadio</span></div>
+  <div><b>2020 · 2027</b><span>Copa Sudamericana</span></div>
+  <div><b>2025</b><span>campeón de la Serie B</span></div>
+</section>
+
+<section class="p-sec" id="espacios">
+  <span class="kick">Propuesta de espacios · por confirmar con el club</span>
+  <h2 class="big sm">Dónde puede ir tu marca</h2>
+  <ol class="spaces">
+    <li><b>Vallas de la banda</b><p>A la altura de la cancha, en los partidos de local en el Christian Benítez Betancourt.</p></li>
+    <li><b>Camiseta: manga y espalda</b><p>El pecho ya tiene patrocinador. Los demás espacios, a consultar con el club.</p></li>
+    <li><b>Sudamericana 2027</b><p>La ida contra Barcelona SC es el miércoles 24 de febrero; la vuelta, el 3 de marzo.</p></li>
+    <li><b>Redes del club</b><p>Contenido con tu marca en Instagram, TikTok, Facebook y X.</p></li>
+    <li><b>App City Club</b><p>Beneficios con tu marca para los socios de la app oficial.</p></li>
+    <li><b>Día de partido</b><p>Activaciones en la previa, en el Parque Samanes.</p></li>
+  </ol>
+</section>
+
+<section class="p-sec" id="probador">
+  <span class="kick">Probador de valla</span>
+  <h2 class="big sm">Sube tu logo y míralo en la cancha</h2>
+  <p class="txt">Tu logo no sale de tu dispositivo: se dibuja aquí mismo, en tu navegador. No se sube a ningún servidor.</p>
+  <div class="tester">
+    <div class="tv"><canvas id="vall" width="1220" height="630" aria-label="Vista de la valla con tu logo"></canvas></div>
+    <div class="tools">
+      <label class="btn file">Elegir mi logo<input type="file" id="logo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+      <fieldset>
+        <legend>Fondo de la valla</legend>
+        <label><input type="radio" name="bg" value="#7cc4ef" checked> Celeste</label>
+        <label><input type="radio" name="bg" value="#0b1e33"> Azul noche</label>
+        <label><input type="radio" name="bg" value="#f4f8fc"> Blanca</label>
+      </fieldset>
+      <label class="chk"><input type="checkbox" id="mono"> Logo en blanco</label>
+      <button type="button" class="btn ghost" id="dl">Descargar la imagen</button>
+      <small id="msg" aria-live="polite">Mientras no elijas un logo, verás «Tu marca».</small>
+    </div>
+  </div>
+</section>
+
+<section class="p-sec" id="contacto">
+  <span class="kick">Hablemos</span>
+  <h2 class="big sm">Prepara tu mensaje al club</h2>
+  <p class="txt">Rellena esto y te dejamos el mensaje listo y copiado. Se abrirá el chat oficial del club en Instagram para que lo pegues y lo envíes tú.</p>
+  <form class="pform" id="pform">
+    <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+    <label>Empresa o marca<input name="empresa" required autocomplete="organization"></label>
+    <fieldset>
+      <legend>Te interesa</legend>
+      <label><input type="checkbox" name="esp" value="vallas de la banda"> Vallas</label>
+      <label><input type="checkbox" name="esp" value="manga o espalda de la camiseta"> Camiseta</label>
+      <label><input type="checkbox" name="esp" value="los partidos de la Sudamericana 2027"> Sudamericana</label>
+      <label><input type="checkbox" name="esp" value="las redes del club"> Redes</label>
+      <label><input type="checkbox" name="esp" value="la app City Club"> App</label>
+      <label><input type="checkbox" name="esp" value="activaciones el día de partido"> Día de partido</label>
+    </fieldset>
+    <label class="wide">Algo más (opcional)<textarea name="extra" rows="3"></textarea></label>
+    <button class="btn" type="submit">Preparar mensaje y abrir Instagram</button>
+    <div class="out" id="out" hidden>
+      <p><b>Mensaje copiado.</b> Pégalo en el chat del club. Si no se copió, aquí lo tienes:</p>
+      <textarea id="outTxt" rows="4" readonly></textarea>
+      <a class="btn ghost" href="https://ig.me/m/guayaquilcityfc" target="_blank" rel="noopener">Abrir el chat del club</a>
+    </div>
+  </form>
+</section>
+
+<section class="p-sec p-now">
+  <span class="kick">Ya confían en el City</span>
+  <div class="logos">
+    <img src="assets/foto/sponsor_69bc810ca6337.png" alt="Patrocinador del club" loading="lazy">
+    <img src="assets/foto/sponsor_6b09c04916c38.png" alt="Patrocinador del club" loading="lazy">
+    <img src="assets/foto/sponsor_6b09c098771c5.png" alt="Patrocinador del club" loading="lazy">
+    <img src="assets/foto/sponsor_6b09c0af983e4.png" alt="Patrocinador del club" loading="lazy">
+  </div>
+</section>
+
+<footer id="foot">
+  <nav class="social">
+    <a href="https://www.instagram.com/guayaquilcityfc/">Instagram</a>
+    <a href="https://www.tiktok.com/@guayaquilcityfc">TikTok</a>
+    <a href="https://www.facebook.com/GuayaquilCityFC">Facebook</a>
+    <a href="https://x.com/GuayaquilCityFC">X</a>
+  </nav>
+  <small>Guayaquil City FC · Estadio Christian Benítez Betancourt, Parque Samanes, Guayaquil.</small>
+  <small>La imagen de la valla está recreada a partir de fotos del estadio real.</small>
+</footer>
+
+<script src="js/probador.js"></script>
+</body>
+</html>
