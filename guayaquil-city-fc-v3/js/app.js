@@ -41,12 +41,12 @@ const SIDE = new Set([4, 6, 7]);
 function setHeight() { cine.style.height = `${(U * 1.1 + 1) * 100}svh`; }
 setHeight();
 
-/* móvil: secuencia de imágenes en canvas (10 por segundo, con fundido entre vecinos) */
+/* móvil: secuencia de imágenes en canvas (20 por segundo, con fundido entre vecinos) */
 const SEQ = matchMedia("(pointer: coarse)").matches || matchMedia("(max-aspect-ratio: 4/5)").matches;
-const SEQ_FPS = 10, N = 403, frames = new Array(N);
+const SEQ_FPS = 20, N = 807, frames = new Array(N);
 const cv = document.getElementById("seq"), cx = cv.getContext("2d");
 let fpos = 0, drawn = "";
-const ok = (k) => frames[k] && frames[k].complete && frames[k].naturalWidth;
+const ok = (k) => k >= 0 && k < N && frames[k] && frames[k].complete && frames[k].naturalWidth;
 function sizeCv() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); drawn = "";
@@ -86,11 +86,12 @@ if (SEQ) {
   const worker = async () => {
     for (;;) {
       const i = pick(); if (i < 0) return; busy.add(i);
-      await new Promise((r) => { const im = new Image(); im.decoding = "async"; im.onload = im.onerror = r; im.src = `assets/seq/${String(i).padStart(3, "0")}.webp`; frames[i] = im; });
+      const im = new Image(); im.decoding = "async"; im.src = `assets/seq/${String(i).padStart(3, "0")}.webp`;
+      try { await im.decode(); frames[i] = im; } catch (e) { frames[i] = im; }  // decodificada fuera del hilo principal
       busy.delete(i); drawn = "";
     }
   };
-  for (let w = 0; w < 8; w++) worker();
+  for (let w = 0; w < 6; w++) worker();
 } else {
   film.src = "assets/film.mp4";
 }
