@@ -175,7 +175,7 @@ body.punto{--paper:#fafafa;--ink:#111;--line:#e2e2e2}
 .punto .pizarra i{flex:1;border-bottom:2px dotted rgba(255,255,255,.45)}
 .punto .cumple{text-align:center;font-family:'Space Mono',monospace;font-weight:700;margin:26px 0 0}
 .punto .pizarra .src{color:rgba(255,255,255,.5);text-align:center}
-.punto .rev{background:#111}
+.punto .rev{background:#111}.punto .rev .stars{filter:brightness(0) invert(1)}
 
 </style>
 </head>
@@ -187,7 +187,7 @@ body.punto{--paper:#fafafa;--ink:#111;--line:#e2e2e2}
 <div class="navr"><a class="t" href="tel:0987079739">098 707 9739</a><a class="btn p" href="#cotizar">Reservar cita</a></div>
 </div></header>
 <section class="hero" style="padding:0">
-<img src="img/g4.jpg" alt="">
+<img src="img/g6.jpg" alt="">
 <div class="hin">
 <p class="kick"><span class="stars">★★★★★</span> 5.0 · 142 reseñas en Google</p>
 <svg class="pin" viewBox="0 0 40 52" aria-hidden="true"><path d="M20 0C9 0 0 9 0 20c0 15 20 32 20 32s20-17 20-32C40 9 31 0 20 0z"/><path d="M10 14l14-8M8 21l20-12M10 27l20-12M15 31l15-9" stroke="#fff" stroke-width="3.2"/></svg><h1>Su barbería en el Office Center</h1>
@@ -205,9 +205,9 @@ body.punto{--paper:#fafafa;--ink:#111;--line:#e2e2e2}
 <div class="pizarra"><h3>La pizarra</h3><ul><li><span>Corte</span></li><li><span>Corte fade</span></li><li><span>Mantenimiento o ajuste de corte</span></li><li><span>Corte de niño (hasta 12 años)</span></li><li><span>Corte solo máquina</span></li><li><span>Barba</span></li><li><span>Barba rápida</span></li><li><span>Rasurada completa</span></li><li><span>Corte y barba</span></li></ul><p class="cumple">50 % de descuento si está de cumpleaños</p><p class="src">Servicios de su pizarra publicada en Google.</p></div>
 </div></section>
 
-<section style="padding-top:0"><div class="wrap"><h2>Nuestro trabajo</h2><div class="work n2"><figure><img src="img/g6.jpg" alt="" loading="lazy"></figure><figure><img src="img/g1.jpg" alt="" loading="lazy"></figure></div><p class="src">Fotos de su ficha de Google</p></div></section>
+<section style="padding-top:0"><div class="wrap"><h2>El local</h2><div class="work n2"><figure><img src="img/g4.jpg" alt="" loading="lazy"></figure><figure><img src="img/g1.jpg" alt="" loading="lazy"></figure></div><p class="src">Fotos de su ficha de Google</p></div></section>
 
-<section class="rev"><div class="wrap"><div class="rtop"><h2>142 reseñas en Google</h2><div class="score"><span class="n">5.0</span><span><span class="stars" style="font-size:22px">★★★★★</span><small>Google</small></span></div></div><div class="quotes"><figure class="q"><p>“Muy buen servicio, David y Alí son unos host tremendos. Me atendieron a tiempo, me dieron bebida de cortesía y estuvieron atentos durante todo el servicio. Recomendado”</p><footer>G. Z. · Hace un mes</footer></figure><figure class="q"><p>“Como siempre, un gusto venir a la barbería El Punto. Ali es un crack, siempre atento, amable y cuidando cada detalle. Da gusto ponerse en sus manos. ¡100% recomendado!”</p><footer>R. M. · Hace una semana</footer></figure><figure class="q"><p>“Es una excelente barbería, con un ambiente cálido. Hay play 5 para entretenerse mientras espera su turno o mientras se cortan. Es una barbería con una esencia clásica y un excelente servicio.”</p><footer>D. O. · Hace 2 semanas</footer></figure></div><p class="src">Reseñas de Google, tal como las escribieron los clientes.</p></div></section>
+<section class="rev"><div class="wrap"><div class="rtop"><h2>142 reseñas en Google</h2><div class="score"><span class="n">5.0</span><span><span class="stars" style="font-size:22px">★★★★★</span><small>Google</small></span></div></div><div class="quotes"><figure class="q"><p>“Muy buen servicio, David y Alí son unos host tremendos. Me atendieron a tiempo, me dieron bebida de cortesía y estuvieron atentos durante todo el servicio. Recomendado”</p><footer>G. Z.</footer></figure><figure class="q"><p>“Como siempre, un gusto venir a la barbería El Punto. Ali es un crack, siempre atento, amable y cuidando cada detalle. Da gusto ponerse en sus manos. ¡100% recomendado!”</p><footer>R. M.</footer></figure><figure class="q"><p>“Es una excelente barbería, con un ambiente cálido. Hay play 5 para entretenerse mientras espera su turno o mientras se cortan. Es una barbería con una esencia clásica y un excelente servicio.”</p><footer>D. O.</footer></figure></div><p class="src">Reseñas de Google, tal como las escribieron los clientes.</p></div></section>
 
 
 <section><div class="wrap zona">
@@ -216,6 +216,7 @@ body.punto{--paper:#fafafa;--ink:#111;--line:#e2e2e2}
 <dl class="dl">
 <div><dt>Teléfono</dt><dd><a href="tel:0987079739">098 707 9739</a></dd></div>
 <div><dt>Dirección</dt><dd>Samborondón Office Center, local 6</dd></div>
+<div><dt>Horario</dt><dd>Lunes a viernes, 10:00 a 19:30<br>Sábado, 10:00 a 17:30<br>Domingo, cerrado</dd></div>
 
 </dl>
 </div>
@@ -254,7 +255,7 @@ document.querySelectorAll('[data-s="1"] .opt').forEach(function(b){b.onclick=fun
 document.querySelectorAll('[data-next]').forEach(function(b){b.onclick=function(){go(3)}});
 var dz=document.getElementById('dias');
 if(dz){var L=document.documentElement.lang=='en',DN=L?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],FN=L?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=L?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],x=new Date(),k=0;
-while(k<6){x.setDate(x.getDate()+1);if(x.getDay()==0)continue;(function(dd){var b=document.createElement('button');b.type='button';b.className='dia';b.innerHTML='<small>'+DN[dd.getDay()]+'</small><b>'+dd.getDate()+'</b>';
+while(k<6){x.setDate(x.getDate()+1);if(x.getDay()==0||(x.getMonth()==11&&x.getDate()==25)||(x.getMonth()==0&&x.getDate()==1))continue;(function(dd){var b=document.createElement('button');b.type='button';b.className='dia';b.innerHTML='<small>'+DN[dd.getDay()]+'</small><b>'+dd.getDate()+'</b>';
 b.onclick=function(){dz.querySelectorAll('.dia').forEach(function(o){o.classList.remove('sel')});b.classList.add('sel');sel.d=L?(FN[dd.getDay()]+', '+MN[dd.getMonth()]+' '+dd.getDate()):(FN[dd.getDay()]+' '+dd.getDate()+' de '+MN[dd.getMonth()]);
 document.getElementById('horas').style.display=''};dz.appendChild(b)})(new Date(x));k++}
 document.querySelectorAll('.hora').forEach(function(h){h.onclick=function(){sel.h=h.textContent;go(3)}})}
