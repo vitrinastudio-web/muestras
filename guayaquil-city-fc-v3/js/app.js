@@ -41,34 +41,56 @@ const SIDE = new Set([4, 6, 7]);
 function setHeight() { cine.style.height = `${(U * 1.1 + 1) * 100}svh`; }
 setHeight();
 
-/* móvil: secuencia de imágenes en canvas (8 por segundo) */
+/* móvil: secuencia de imágenes en canvas (10 por segundo, con fundido entre vecinos) */
 const SEQ = matchMedia("(pointer: coarse)").matches || matchMedia("(max-aspect-ratio: 4/5)").matches;
 const SEQ_FPS = 10, N = 403, frames = new Array(N);
 const cv = document.getElementById("seq"), cx = cv.getContext("2d");
-let fpos = 0, drawn = -1;
+let fpos = 0, drawn = "";
+const ok = (k) => frames[k] && frames[k].complete && frames[k].naturalWidth;
 function sizeCv() {
-  const dpr = Math.min(devicePixelRatio || 1, 3);
-  cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); drawn = -1;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  cv.width = Math.round(cv.clientWidth * dpr); cv.height = Math.round(cv.clientHeight * dpr); drawn = "";
 }
-function drawFrame(i) {
-  let k = i; while (k > 0 && !(frames[k] && frames[k].complete && frames[k].naturalWidth)) k--;
-  const im = frames[k]; if (!im || !im.naturalWidth || k === drawn) return;
+function nearest(i) {                       // el fotograma cargado más cercano
+  for (let d = 0; d < N; d++) { if (ok(i - d)) return i - d; if (ok(i + d)) return i + d; }
+  return -1;
+}
+function paint(im, alpha) {
   const s = Math.max(cv.width / im.naturalWidth, cv.height / im.naturalHeight);
   const w = im.naturalWidth * s, h = im.naturalHeight * s;
-  cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); drawn = k;
+  cx.globalAlpha = alpha; cx.drawImage(im, (cv.width - w) / 2, (cv.height - h) / 2, w, h); cx.globalAlpha = 1;
+}
+/* fundido entre dos fotogramas vecinos: el movimiento sale continuo aunque haya 10 por segundo */
+function drawFrame(f) {
+  const i = Math.floor(f), j = Math.min(N - 1, i + 1), fr = Math.round((f - i) * 12) / 12;
+  if (ok(i) && ok(j)) {
+    const key = i + ":" + fr; if (key === drawn) return;
+    paint(frames[i], 1); if (fr > 0 && j !== i) paint(frames[j], fr); drawn = key; return;
+  }
+  const k = nearest(Math.round(f)); if (k < 0 || drawn === "n" + k) return;
+  paint(frames[k], 1); drawn = "n" + k;
 }
 if (SEQ) {
   document.body.classList.add("seq-mode");
   film.removeAttribute("src"); film.preload = "none";
   sizeCv(); addEventListener("resize", sizeCv);
-  const load = (i) => new Promise((r) => { const im = new Image(); im.decoding = "async"; im.onload = im.onerror = () => { drawn = -1; r(); }; im.src = `assets/seq/${String(i).padStart(3, "0")}.webp`; frames[i] = im; });
-  (async () => {
-    await load(0);
-    for (const step of [16, 8, 4, 2, 1]) {
-      const todo = []; for (let i = 0; i < N; i += step) if (!frames[i]) todo.push(i);
-      for (let j = 0; j < todo.length; j += 6) await Promise.all(todo.slice(j, j + 6).map(load));
+  /* carga primero los fotogramas cerca de donde está el usuario, sobre todo los de delante */
+  const busy = new Set();
+  const pick = () => {
+    const c = Math.round(fpos);
+    for (let d = 0; d < N; d++) {
+      for (const k of [c + d, c - (d >> 1)]) if (k >= 0 && k < N && !frames[k] && !busy.has(k)) return k;
     }
-  })();
+    return -1;
+  };
+  const worker = async () => {
+    for (;;) {
+      const i = pick(); if (i < 0) return; busy.add(i);
+      await new Promise((r) => { const im = new Image(); im.decoding = "async"; im.onload = im.onerror = r; im.src = `assets/seq/${String(i).padStart(3, "0")}.webp`; frames[i] = im; });
+      busy.delete(i); drawn = "";
+    }
+  };
+  for (let w = 0; w < 8; w++) worker();
 } else {
   film.src = "assets/film.mp4";
 }
@@ -128,8 +150,8 @@ function tick(now) {
 
     if (SEQ) {
       const t = st.t * SEQ_FPS;
-      fpos = Math.abs(t - fpos) < 0.05 ? t : fpos + (t - fpos) * 0.25;
-      drawFrame(Math.min(N - 1, Math.round(fpos)));
+      fpos = Math.abs(t - fpos) < 0.02 ? t : fpos + (t - fpos) * 0.18;
+      drawFrame(Math.min(N - 1, Math.max(0, fpos)));
     } else if (dur && !REDUCED) {
       const target = Math.min(st.t, dur - 0.05);
       const d = target - vpos;
