@@ -101,6 +101,7 @@ input{display:block;width:100%;margin-top:6px;padding:14px;border:1.5px solid va
 .nota{font-size:13px;color:var(--mut);margin:12px 0 0}
 .fup{display:flex;align-items:center;gap:12px;border:1.5px dashed var(--line);padding:12px;margin-bottom:16px;font-weight:400;color:var(--mut);cursor:pointer}
 .fup input{display:none}.fup img{width:54px;height:54px;object-fit:cover;display:none}
+.qgrid>*{min-width:0}
 .dias{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
 .dia{flex:none;min-width:62px;background:#fff;border:1.5px solid var(--line);padding:9px 6px;font:inherit;text-align:center;cursor:pointer;color:var(--ink)}
 .dia small{display:block;font-size:12px;color:var(--mut)}.dia b{font-size:19px}
@@ -191,7 +192,7 @@ body.javier{--paper:#f7f9fc;--ink:#132550;--line:#dbe2ef}
 
 <section id="servicios"><div class="wrap">
 <div class="svh"><h2>Tratamientos en Samborondón</h2><p>Reserve la cita de toda la familia.</p></div>
-<div class="rows"><div class="row"><span class="n">01</span><h3>Ortodoncia</h3><p>Brackets y alineadores con especialista.</p><span></span></div><div class="row"><span class="n">02</span><h3>Implantes y rehabilitación</h3><p>Carillas, coronas y puentes.</p><span></span></div><div class="row"><span class="n">03</span><h3>Niños</h3><p>Doctoras con calidez en el trato a los más pequeños.</p><span></span></div></div>
+<div class="rows"><div class="row"><span class="n">01</span><h3>Ortodoncia</h3><p>También preventiva, para niños.</p><span></span></div><div class="row"><span class="n">02</span><h3>Implantes y rehabilitación</h3><p>Carillas, coronas y puentes.</p><span></span></div><div class="row"><span class="n">03</span><h3>Niños</h3><p>Doctoras con calidez en el trato a los más pequeños.</p><span></span></div></div>
 <div class="control"><div><h3>¿Cuándo le toca su próximo control?</h3><p>Se recomienda una revisión cada seis meses. Elija cuándo fue la última vez.</p></div><div><select id="ult" aria-label="Última visita"><option value="">Mi última visita fue en…</option><option value="0">Enero</option><option value="1">Febrero</option><option value="2">Marzo</option><option value="3">Abril</option><option value="4">Mayo</option><option value="5">Junio</option><option value="6">Julio</option><option value="7">Agosto</option><option value="8">Septiembre</option><option value="9">Octubre</option><option value="10">Noviembre</option><option value="11">Diciembre</option></select><p id="prox" class="prox"></p></div></div><script>(function(){var M=["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],s=document.getElementById("ult"),p=document.getElementById("prox");s.onchange=function(){if(s.value===""){p.textContent="";return}var n=new Date(),m=+s.value,y=n.getFullYear();if(m>n.getMonth())y--;var d=new Date(y,m+6,1);p.innerHTML=(d<new Date(n.getFullYear(),n.getMonth(),1)?"Ya le toca: su control era en <b>":"Su próximo control: <b>")+M[d.getMonth()]+" de "+d.getFullYear()+"</b>"}})()</script>
 </div></section>
 
@@ -219,7 +220,7 @@ body.javier{--paper:#f7f9fc;--ink:#132550;--line:#dbe2ef}
 </div>
 <div class="qbox">
 <div class="qs on" data-s="1"><div class="step">1 / 3</div><h3>¿Qué necesita?</h3><div class="opts"><button class="opt" type="button" data-v="Ortodoncia">Ortodoncia</button><button class="opt" type="button" data-v="Implantes y rehabilitación">Implantes y rehabilitación</button><button class="opt" type="button" data-v="Niños">Niños</button><button class="opt" type="button" data-v="">Otra cosa</button></div></div>
-<div class="qs" data-s="2"><div class="step">2 / 3</div><h3>¿Cuándo le viene bien?</h3><p class="paso2">Elija el día</p><div class="dias" id="dias"></div><div id="horas" style="display:none"><p class="paso2">Y la hora</p><div class="horas"><button class="hora" type="button">09:00</button><button class="hora" type="button">10:30</button><button class="hora" type="button">12:00</button><button class="hora" type="button">15:00</button><button class="hora" type="button">16:30</button><button class="hora" type="button">18:00</button></div></div></div>
+<div class="qs" data-s="2"><div class="step">2 / 3</div><h3>¿Cuándo le viene bien?</h3><p class="paso2">Elija el día</p><div class="dias" id="dias"></div><div id="horas" style="display:none"><p class="paso2">¿En qué momento?</p><div class="horas"><button class="hora" type="button">Mañana</button><button class="hora" type="button">Mediodía</button><button class="hora" type="button">Tarde</button></div></div></div>
 <form class="qs" data-s="3" id="qf"><div class="step">3 / 3</div><h3>¿A qué número le confirmamos?</h3>
 <label>Nombre<input required autocomplete="name"></label>
 <label>Teléfono<input required type="tel" autocomplete="tel"></label>
@@ -227,7 +228,7 @@ body.javier{--paper:#f7f9fc;--ink:#132550;--line:#dbe2ef}
 <button class="btn p" style="width:100%" type="submit">Confirmar cita</button>
 <p class="nota">Esto es una muestra: la cita no se guarda todavía.</p>
 </form>
-<div class="qs" data-s="4"><h3>Enviado.</h3><p class="nota" style="margin:0">En la web real, este mensaje le llega al cliente por WhatsApp en menos de un minuto y Clínica Dental San Javier recibe un aviso al instante.</p>
+<div class="qs" data-s="4"><h3>Enviado.</h3><p class="nota" style="margin:0">En la web real, este mensaje le llega al cliente por WhatsApp y Clínica Dental San Javier recibe un aviso al instante.</p>
 <div class="phone"><div class="who">Clínica Dental San Javier · ahora</div><div class="sms">Hola, le escribe Clínica Dental San Javier. Recibimos su solicitud de [SERV]. En un momento le confirmamos el día y la hora.</div></div></div>
 </div>
 </div></section>
@@ -246,7 +247,7 @@ var dz=document.getElementById('dias');
 if(dz){var L=document.documentElement.lang=='en',DN=L?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'],FN=L?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],MN=L?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],x=new Date(),k=0;
 while(k<6){x.setDate(x.getDate()+1);if(x.getDay()==0)continue;(function(dd){var b=document.createElement('button');b.type='button';b.className='dia';b.innerHTML='<small>'+DN[dd.getDay()]+'</small><b>'+dd.getDate()+'</b>';
 b.onclick=function(){dz.querySelectorAll('.dia').forEach(function(o){o.classList.remove('sel')});b.classList.add('sel');sel.d=L?(FN[dd.getDay()]+', '+MN[dd.getMonth()]+' '+dd.getDate()):(FN[dd.getDay()]+' '+dd.getDate()+' de '+MN[dd.getMonth()]);
-document.querySelectorAll('.hora').forEach(function(h,i){h.classList.toggle('no',(dd.getDate()*7+i*3)%5==0)});document.getElementById('horas').style.display=''};dz.appendChild(b)})(new Date(x));k++}
+document.getElementById('horas').style.display=''};dz.appendChild(b)})(new Date(x));k++}
 document.querySelectorAll('.hora').forEach(function(h){h.onclick=function(){sel.h=h.textContent;go(3)}})}
 document.getElementById('qf').onsubmit=function(e){e.preventDefault();var m=document.querySelector('.sms');
 if(m){m.innerHTML=m.innerHTML.replace(sel.s?'[SERV]':/ (de|for) \[SERV\]/,sel.s?sel.s.toLowerCase():'').replace('[DIA]',sel.d).replace('[HORA]',sel.h)}go(4)};
