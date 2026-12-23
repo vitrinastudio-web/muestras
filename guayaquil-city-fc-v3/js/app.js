@@ -6,24 +6,31 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const ease = (t) => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
 
-const KEY_T = [0, 5.042, 10.083, 15.125, 20.167, 23.408, 26.6, 31.6];  // segundo de cada escena en el vídeo
+const KEY_T = [0, 5.09, 10.0, 15.125, 20.167, 23.45, 26.54, 31.6];  // segundo de cada escena en el vídeo
 const HOLD = 0.7, MOVE = 1;                            // peso en el scroll de cada pausa y cada tramo
+const SHEET = 5, RIVER = 2.7;                           // tras el vestuario, el río sube y enseña la tienda
 const units = [];                                      // [inicio, fin] de cada pausa en unidades de scroll
 let U = 0;
-KEY_T.forEach((t, i) => { units.push([U, U + HOLD]); U += HOLD; if (i < KEY_T.length - 1) U += MOVE; });
+KEY_T.forEach((t, i) => { units.push([U, U + HOLD]); U += HOLD; if (i < KEY_T.length - 1) U += i === SHEET ? RIVER : MOVE; });
 
 /* scroll (0..U) -> segundo del vídeo y escena activa.
    En las pausas la cámara no se congela: sigue avanzando muy despacio (DRIFT) y enlaza
    con el tramo a la misma velocidad. En el vestuario sí se para, para poder tocar las camisetas. */
 const LAST = KEY_T.length - 1;
 const DRIFT = KEY_T.map((t, i) => (i === 5 ? 0 : 0.22));
-const tIn = (i) => (i === 0 ? 0 : KEY_T[i] - DRIFT[i]);
-const tOut = (i) => (i === LAST ? KEY_T[i] : KEY_T[i] + DRIFT[i]);
+/* en 1, 2 y 6 la película une dos tomas: la pausa se queda entera a un lado de la unión */
+const tIn = (i) => (i === 0 || i === 1 ? KEY_T[i] : KEY_T[i] - DRIFT[i]);
+const tOut = (i) => (i === LAST || i === 2 || i === 6 ? KEY_T[i] : KEY_T[i] + DRIFT[i]);
+const river01 = (u) => clamp01((u - units[SHEET][1]) / RIVER);
 function timeAt(u) {
   for (let i = 0; i <= LAST; i++) {
     const [a, b] = units[i];
     if (u > b) continue;
     if (u >= a) return { t: lerp(tIn(i), tOut(i), (u - a) / HOLD), s: i };
+    if (i - 1 === SHEET) {                               // el cambio de lugar pasa tapado por el río
+      const g = river01(u);
+      return g < 0.5 ? { t: tOut(SHEET), s: SHEET } : { t: lerp(tIn(i) - 0.8, tIn(i), (g - 0.5) * 2), s: i };
+    }
     const p = (u - units[i - 1][1]) / MOVE, p2 = p * p, p3 = p2 * p;
     const t0 = tOut(i - 1), t1 = tIn(i);
     const m0 = ((t0 - tIn(i - 1)) / HOLD) * MOVE, m1 = ((tOut(i) - t1) / HOLD) * MOVE;
@@ -95,7 +102,7 @@ if (SEQ) {
   document.body.classList.add("seq-mode");
   film.removeAttribute("src"); film.preload = "none";
   sizeCv(); addEventListener("resize", sizeCv);
-  const PACK = 10, url = (p) => `assets/pk/${String(p).padStart(2, "0")}.bin`;   // 10 fotogramas por archivo
+  const PACK = 10, url = (p) => `assets/pk/${String(p).padStart(2, "0")}.bin?v=3c`;   // 10 fotogramas por archivo
   const bitmap = async (b, w) => {
     if (self.createImageBitmap) { try { return await createImageBitmap(b, w ? { resizeWidth: w, resizeQuality: "medium" } : undefined); } catch (e) {} }
     const im = new Image(); im.src = URL.createObjectURL(b); await im.decode(); return im;
@@ -144,7 +151,7 @@ if (SEQ) {
     }
   };
 } else {
-  film.src = "assets/film.mp4?v=3b";
+  film.src = "assets/film.mp4?v=3c";
 }
 
 let top0 = 0, len = 1, dur = 0;
@@ -175,6 +182,8 @@ const FPS = 24;
 let vpos = 0, lastFrame = -1, lastSeek = 0;
 function seek(t) { if (film.fastSeek) film.fastSeek(t); else film.currentTime = t; }
 
+const river = document.getElementById("river"), rack = [...river.querySelectorAll(".rack li")];
+let riverOn = false, ink = false;
 let prev = 0, dotOn = -1;
 /* suavizado según el tiempo real: igual de fluido a 60 que a 120 imágenes por segundo */
 const follow = (cur, goal, dt, tau) => cur + (goal - cur) * (1 - Math.exp(-dt / tau));
@@ -186,7 +195,7 @@ function tick(now) {
     const st = timeAt(P * U);
     bar.style.transform = `scaleX(${P.toFixed(4)})`;
     if (dotOn !== st.s) { dotOn = st.s; dots.forEach((d, i) => d.classList.toggle("on", i === st.s)); }
-    const near = caps.find((c) => SIDE.has(c.s) && !(SEQ && c.s === 2) && c.el.classList.contains("live"));
+    const near = caps.find((c) => SIDE.has(c.s) && !(SEQ && (c.s === 2 || c.s === 4)) && c.el.classList.contains("live"));
     side.classList.toggle("on", !!near);
     if (st.s !== 5 && zoom.classList.contains("on")) closeZoom();
 
@@ -205,15 +214,28 @@ function tick(now) {
       c.el.classList.toggle("live", o > 0.6);
     }
 
+    /* el río: sube, se queda con la tienda y sigue hacia arriba */
+    const g = river01(P * U), on = g > 0 && g < 1;
+    if (on || riverOn) {
+      const up = ease(clamp01(g / 0.3)), out = ease(clamp01((g - 0.7) / 0.3)), y = on ? 122 * (1 - up) - 122 * out : 122;
+      river.style.visibility = on ? "visible" : "hidden";
+      river.style.transform = `translate3d(0,${y.toFixed(2)}%,0)`;
+      rack.forEach((li, i) => { li.style.transform = `translate3d(0,${((1 - up) * (14 + i * 16) - out * (6 + i * 7) + [4, -4, 3][i] * (SEQ ? 0 : 1)).toFixed(2)}vh,0)`; });
+      riverOn = on; ink = on && y < 4 && y > -95;
+      nav.classList.toggle("ink", ink);
+    }
+
     if (SEQ) {
       const t = Math.min(N - 1, st.t * SEQ_FPS);
       if (Math.abs(t - ftarget) > 0.01) dir = t > ftarget ? 1 : -1;
       const moved = Math.round(t) !== Math.round(ftarget) || Math.floor(fpos) !== tick.f; ftarget = t; tick.f = Math.floor(fpos);
+      if (Math.abs(t - fpos) > 200 || (Math.abs(t - fpos) > 30 && riverOn)) fpos = t;
       if (moved) pump();
       fpos = Math.abs(t - fpos) < 0.02 ? t : follow(fpos, t, dt, 85);
       drawFrame(Math.min(N - 1, Math.max(0, fpos)));
     } else if (dur && !REDUCED) {
       const target = Math.min(st.t, dur - 0.05);
+      if (riverOn && Math.abs(target - vpos) > 1) vpos = target;
       const d = target - vpos;
       if (Math.abs(d) > 0.004) vpos = Math.abs(d) < 0.04 ? target : follow(vpos, target, dt, 75);
       const fr = Math.floor(vpos * FPS);
