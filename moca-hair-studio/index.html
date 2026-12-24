@@ -321,6 +321,7 @@ footer .w{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
   const DIAS=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
   const f=m=>{m%=1440;return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')};
   const fila=document.querySelector('.hor tr[data-d="'+d+'"]'); if(fila) fila.classList.add('hoy');
+  const fest=x=>(x.getMonth()===11&&x.getDate()===25)||(x.getMonth()===0&&x.getDate()===1); // 25-dic y 1-ene: sin citas ni «Abierto ahora»
   let txt=null, abierto=false;
   if(h&&Array.isArray(h[d])){
     const tr=h[d], a=tr.find(([x,y])=>min>=x&&min<y);
@@ -329,10 +330,11 @@ footer .w{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
     else{const s=tr.find(([x])=>x>min); if(s) txt='Cerrado ahora · abre hoy a las '+f(s[0]);
       else for(let k=1;k<8;k++){const dd=(d+k)%7;if(h[dd]&&h[dd].length){txt='Cerrado ahora · abre '+(k===1?'mañana':'el '+DIAS[dd])+' a las '+f(h[dd][0][0]);break}}}
   }
+  if(fest(ahora)){txt='Hoy es festivo · confirma el horario';abierto=false}
   document.querySelectorAll('#estado,.js-estado').forEach(e=>{if(txt)e.textContent=txt});
   document.querySelectorAll('#vivo,.js-vivo').forEach(e=>{if(txt&&!abierto)e.classList.add('no');if(!txt)e.style.display='none'});
   const corto=['dom','lun','mar','mié','jue','vie','sáb'], largo=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'], o2=document.getElementById('o2');
-  for(let k=0,n=0;k<12&&n<5;k++){const x=new Date(ahora);x.setDate(x.getDate()+k);const dd=(x.getDay()+6)%7;
+  for(let k=0,n=0;k<12&&n<5;k++){const x=new Date(ahora);x.setDate(x.getDate()+k);const dd=(x.getDay()+6)%7;if(fest(x))continue;
     if(h&&Array.isArray(h[dd])&&!h[dd].length) continue;
     const b=document.createElement('button');b.type='button';b.className='opt';
     b.dataset.v=k===0?'hoy':k===1?'mañana':'el '+largo[x.getDay()]+' '+x.getDate();
