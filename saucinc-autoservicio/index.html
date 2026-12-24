@@ -41,10 +41,12 @@ footer{background:#000;color:#a9adb5;padding:30px 0 calc(98px + env(safe-area-in
 document.documentElement.classList.add('js');if(cap)document.documentElement.style.setProperty('--alto',innerHeight+'px');
 {const e=document.querySelectorAll('[data-rev]');if(calma||!('IntersectionObserver' in window))e.forEach(x=>x.classList.add('v'));else{const o=new IntersectionObserver(a=>a.forEach(n=>{if(n.isIntersecting){n.target.classList.add('v');o.unobserve(n.target)}}),{rootMargin:'0px 0px -6% 0px'});e.forEach(x=>o.observe(x))}}
 function madrid(){return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}))}
+const fest=x=>(x.getMonth()===11&&x.getDate()===25)||(x.getMonth()===0&&x.getDate()===1);
 function estado(){const d=madrid(),k=(d.getDay()+6)%7,m=d.getHours()*60+d.getMinutes(),f=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0'),N=['el lunes','el martes','el miércoles','el jueves','el viernes','el sábado','el domingo'];
+if(fest(d))return[false,'Hoy es festivo, confirma el horario'];
 const a=H[k].find(t=>m>=t[0]&&m<t[1]);if(a)return[true,'Abierto ahora, hasta las '+f(a[1])];
 const p=H[k].find(t=>t[0]>m);if(p)return[false,'Cerrado ahora, abre a las '+f(p[0])];
-for(let i=1;i<8;i++){const q=H[(k+i)%7];if(q.length)return[false,'Cerrado ahora, abre '+(i==1?'mañana':N[(k+i)%7])+' a las '+f(q[0][0])]}return[false,'']}
+for(let i=1;i<9;i++){const q=H[(k+i)%7],z=new Date(d);z.setDate(z.getDate()+i);if(q.length&&!fest(z))return[false,'Cerrado ahora, abre '+(i==1?'mañana':N[(k+i)%7])+' a las '+f(q[0][0])]}return[false,'']}
 {const e=estado();document.querySelectorAll('[data-estado]').forEach(x=>{x.textContent=e[1];x.classList.toggle('si',e[0])});const r=document.querySelector('.hor tr[data-d="'+(madrid().getDay()+6)%7+'"]');if(r)r.classList.add('hoy')}
 
 {const D=[["elevador.webp", "Camioneta negra sobre el elevador de tijera", "«He realizado cambio de aceite, cambio de llantas, balanceo y alineación.»", "E. B., reseña en Google"], ["aceite.webp", "Aceite vertiéndose en el motor con un embudo rojo", "«Cuentan con todas las marcas de aceite, incluso te asesoran respecto al modelo de carro.»", "J. C., reseña en Google"], ["drenaje.webp", "Aceite usado cayendo al recipiente de extracción", "«Rápidos, limpios y muy profesionales.»", "A. R., reseña en Google"], ["marcas.webp", "Aceites Valvoline y Kendall en el mostrador", "«Ya llevo 2 cambios de aceite y seguro volveré por más.»", "A. D., reseña en Google"]];
