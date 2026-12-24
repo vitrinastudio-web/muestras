@@ -358,8 +358,10 @@ document.documentElement.classList.add('js');
  var hh=function(x){x%=1440;return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
  var tr=CFG.horario[String(k)],el=document.querySelector('[data-estado]');if(!el||tr==null)return;
  var ab=(tr||[]).find(function(t){return m>=t[0]&&m<t[1]});
- if(ab){el.textContent='Abierto ahora · hasta las '+hh(ab[1]);el.classList.add('abierto')}
- else{var sig=(tr||[]).find(function(t){return t[0]>m});el.textContent=sig?'Cerrado ahora · abre a las '+hh(sig[0]):'';if(!sig){var ds=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];for(var j=1;j<7;j++){var pr=CFG.horario[String((k+j)%7)];if(pr&&pr.length){el.textContent='Cerrado · abre '+(j===1?'mañana':'el '+ds[(k+j)%7])+' a las '+hh(pr[0][0]);break}}if(!el.textContent)el.textContent='Cerrado ahora'}}
+ var fest=function(j){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate()+(j||0));return(x.getMonth()===11&&x.getDate()===25)||(x.getMonth()===0&&x.getDate()===1)};
+ if(fest(0)){el.textContent='Hoy es festivo · confirma el horario'}
+ else if(ab){el.textContent='Abierto ahora · hasta las '+hh(ab[1]);el.classList.add('abierto')}
+ else{var sig=(tr||[]).find(function(t){return t[0]>m});el.textContent=sig?'Cerrado ahora · abre a las '+hh(sig[0]):'';if(!sig){var ds=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];for(var j=1;j<7;j++){var pr=CFG.horario[String((k+j)%7)];if(pr&&pr.length&&!fest(j)){el.textContent='Cerrado · abre '+(j===1?'mañana':'el '+ds[(k+j)%7])+' a las '+hh(pr[0][0]);break}}if(!el.textContent)el.textContent='Cerrado ahora'}}
  el.hidden=false;
 })();
 </script>
