@@ -47,6 +47,7 @@ document.documentElement.classList.add('js');if(cap)document.documentElement.sty
 {const e=document.querySelectorAll('[data-rev]');if(calma||!('IntersectionObserver' in window))e.forEach(x=>x.classList.add('v'));else{const o=new IntersectionObserver(a=>a.forEach(n=>{if(n.isIntersecting){n.target.classList.add('v');o.unobserve(n.target)}}),{rootMargin:'0px 0px -6% 0px'});e.forEach(x=>o.observe(x))}}
 function madrid(){return new Date(new Date().toLocaleString('en-US',{timeZone:'America/Guayaquil'}))}
 function estado(){const d=madrid(),k=(d.getDay()+6)%7,m=d.getHours()*60+d.getMinutes(),f=x=>Math.floor(x/60)+':'+String(x%60).padStart(2,'0'),N=['el lunes','el martes','el miércoles','el jueves','el viernes','el sábado','el domingo'];
+if((d.getMonth()===11&&d.getDate()===25)||(d.getMonth()===0&&d.getDate()===1))return[false,'Hoy es festivo, confirma el horario'];
 const a=H[k].find(t=>m>=t[0]&&m<t[1]);if(a)return[true,'Abierto ahora, hasta las '+f(a[1])];
 const p=H[k].find(t=>t[0]>m);if(p)return[false,'Cerrado ahora, abre a las '+f(p[0])];
 for(let i=1;i<8;i++){const q=H[(k+i)%7];if(q.length)return[false,'Cerrado ahora, abre '+(i==1?'mañana':N[(k+i)%7])+' a las '+f(q[0][0])]}return[false,'']}
