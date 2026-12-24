@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%23b0321f%22/%3E%3C/svg%3E">
+  <title>Mey-Jing Spa · Masajes con técnicas chinas en Guayaquil</title>
+<meta name="description" content="Masaje tradicional chino, reflexología podal, masaje craneocervical y gua sha en Guayaquil. Lunes a sábado con cita.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@700&text=美一二三四五&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="muestra">Muestra · no oficial</div>
+
+<header class="cab">
+  <a class="marca" href="#inicio" aria-label="Mey-Jing Spa, inicio">
+    <span class="sello" aria-hidden="true">美</span>
+    <span class="marca__txt">Mey-Jing<small>Spa · Guayaquil</small></span>
+  </a>
+  <nav class="cab__nav" aria-label="Secciones">
+    <a href="#meridiano">Dónde lo sientes</a>
+    <a href="#tecnicas">Técnicas</a>
+    <a href="#visita">Visítanos</a>
+  </nav>
+  <a class="btn btn--tinta cab__cta" href="https://ig.me/m/meyjingspaoficial" target="_blank" rel="noopener">Reservar</a>
+</header>
+
+<main id="inicio">
+  <!-- PORTADA: puerta de luna que se abre con el scroll -->
+  <section class="luna" aria-label="Portada">
+    <div class="luna__fijo">
+      <div class="luna__texto">
+        <p class="eti">Técnicas ancestrales chinas</p>
+        <h1 class="titulo"><span class="linea">Tu cuerpo</span> <span class="linea">pide una</span> <span class="linea">pausa.</span></h1>
+        <p class="sub">Regálale bienestar. Masajes relajantes y terapéuticos en Guayaquil, de lunes a sábado y con cita.</p>
+        <div class="acciones">
+          <a class="btn btn--sello" href="#meridiano">Elegir mi masaje</a>
+          <a class="btn btn--linea" href="https://ig.me/m/meyjingspaoficial" target="_blank" rel="noopener">Reservar por Instagram</a>
+        </div>
+        <p class="nota"><span class="estrella" aria-hidden="true">★</span> 4,8 de 5 · 44 opiniones en Google</p>
+      </div>
+      <div class="escena" aria-hidden="true"><canvas class="escena__lienzo"></canvas></div>
+      <svg class="luna__anillo" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="98"/></svg>
+      <p class="luna__guia" aria-hidden="true"><span></span>Desliza y abre la puerta</p>
+      <p class="luna__frase" aria-hidden="true">Reserva tu masaje.</p>
+    </div>
+  </section>
+
+  <!-- MERIDIANO: elige dónde lo sientes y arma el mensaje -->
+  <section class="meridiano" id="meridiano" aria-labelledby="mer-t">
+    <div class="meridiano__cab">
+      <p class="eti">Paso 1 de 2</p>
+      <h2 id="mer-t" class="h2">¿Dónde lo sientes?</h2>
+      <p class="lead">Toca la zona y te decimos con qué técnica empezar. El mensaje para reservar se escribe solo.</p>
+    </div>
+    <div class="meridiano__cuerpo">
+      <ol class="puntos" role="radiogroup" aria-label="Zona del cuerpo">
+        <li><button type="button" class="punto" role="radio" aria-checked="false" data-zona="cabeza"><i aria-hidden="true"></i><span>Cabeza y cuello</span></button></li>
+        <li><button type="button" class="punto" role="radio" aria-checked="false" data-zona="espalda"><i aria-hidden="true"></i><span>Espalda</span></button></li>
+        <li><button type="button" class="punto" role="radio" aria-checked="false" data-zona="todo"><i aria-hidden="true"></i><span>Todo el cuerpo</span></button></li>
+        <li><button type="button" class="punto" role="radio" aria-checked="false" data-zona="pies"><i aria-hidden="true"></i><span>Pies</span></button></li>
+      </ol>
+      <div class="ficha" aria-live="polite">
+        <div class="ficha__vacia">
+          <span class="ficha__sello" aria-hidden="true">美</span>
+          <p>Elige una zona del meridiano.</p>
+        </div>
+        <div class="ficha__llena" hidden>
+          <p class="eti">Para empezar</p>
+          <h3 class="ficha__nombre"></h3>
+          <p class="ficha__desc"></p>
+          <p class="eti eti--mt">Paso 2 de 2 · tu mensaje</p>
+          <blockquote class="ficha__msg"></blockquote>
+          <div class="acciones">
+            <a class="btn btn--sello" data-enviar href="https://ig.me/m/meyjingspaoficial" target="_blank" rel="noopener">Enviar por Instagram</a>
+            <a class="btn btn--linea" href="tel:+593997535435">Llamar</a>
+          </div>
+          <p class="ficha__aviso" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TÉCNICAS -->
+  <section class="tecnicas" id="tecnicas" aria-labelledby="tec-t">
+    <div class="tecnicas__lado">
+      <p class="eti">Lo que hacemos</p>
+      <h2 id="tec-t" class="h2">Técnicas ancestrales<br>chinas.</h2>
+      <figure class="tecnicas__sello">
+        <img src="assets/manos.webp" alt="Manos de una terapeuta de Mey-Jing trabajando la planta del pie" width="540" height="720" loading="lazy">
+        <figcaption>Reflexología podal, en el local</figcaption>
+      </figure>
+    </div>
+    <div class="tecnicas__lista">
+      <ul class="carta">
+        <li><b class="num" aria-hidden="true">一</b><div><h3>Masaje tradicional chino</h3><p>Presión firme, a la manera china, para descargar contracturas.</p></div></li>
+        <li><b class="num" aria-hidden="true">二</b><div><h3>Reflexología podal</h3><p>Masaje en los pies siguiendo el mapa yin yang que tenemos en la pared.</p></div></li>
+        <li><b class="num" aria-hidden="true">三</b><div><h3>Masaje craneocervical</h3><p>Cabeza, nuca y cuello.</p></div></li>
+        <li><b class="num" aria-hidden="true">四</b><div><h3>Terapia gua sha</h3><p>En la espalda, con la técnica china de raspado.</p></div></li>
+        <li><b class="num" aria-hidden="true">五</b><div><h3>Tratamiento reafirmante de busto</h3><p>Pregúntanos por mensaje.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- OPINIONES REALES DE GOOGLE -->
+  <section class="voces" aria-labelledby="voc-t">
+    <h2 id="voc-t" class="voces__nota"><span>4,8</span> de 5 en Google<small>44 opiniones</small></h2>
+    <figure class="voz voz--sec">
+      <blockquote>«La calidad de masajes que brindan es genial, personal bien preparado y sales extremadamente relajado.»</blockquote>
+      <figcaption>Crisler H. · Google</figcaption>
+    </figure>
+    <figure class="voz voz--grande">
+      <blockquote>«El masaje chino duele pero se siente el día siguiente un alivio total.»</blockquote>
+      <figcaption>Frank D. · Google</figcaption>
+    </figure>
+  </section>
+
+  <!-- VISITA -->
+  <section class="visita" id="visita" aria-labelledby="vis-t">
+    <h2 id="vis-t" class="h2">Te esperamos.</h2>
+    <dl class="datos">
+      <div><dt>Dónde</dt><dd>C. 8A 135, Guayaquil<br><a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=Mey+Jing+Spa+(masajes)+Guayaquil" target="_blank" rel="noopener">Cómo llegar</a></dd></div>
+      <div><dt>Cuándo</dt><dd>Lunes a sábado, por la tarde<br>Domingo cerrado · siempre con cita</dd></div>
+      <div><dt>Reservas</dt><dd><a class="enlace" href="https://ig.me/m/meyjingspaoficial" target="_blank" rel="noopener">@meyjingspaoficial</a><br><a class="enlace" href="tel:+593997535435">+593 99 753 5435</a></dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="pie">
+  <span class="sello sello--peq" aria-hidden="true">美</span>
+  <p>Mey-Jing Spa · Masajes con técnicas chinas · Guayaquil</p>
+  <p class="pie__muestra">Muestra no oficial preparada para Mey-Jing Spa.</p>
+</footer>
+
+<nav class="barra" aria-label="Reservar">
+  <a href="#meridiano">Elegir masaje</a>
+  <a class="barra__cta" href="https://ig.me/m/meyjingspaoficial" target="_blank" rel="noopener">Reservar</a>
+</nav>
+
+<script src="js/main.js"></script>
+</body>
+</html>
