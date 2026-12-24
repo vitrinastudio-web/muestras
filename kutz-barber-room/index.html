@@ -37,7 +37,7 @@ header.s{background:rgba(244,237,228,.94);backdrop-filter:blur(10px);box-shadow:
 .hero .bg{position:absolute;inset:0;background:url(img/trabajo1.jpg) center 35%/cover;transform:scale(1.08);animation:zoom 14s ease-out forwards}
 @keyframes zoom{to{transform:scale(1)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(42,29,20,.92) 0%,rgba(42,29,20,.7) 40%,rgba(42,29,20,.15) 80%)}
-.hin{position:relative;z-index:2;padding-top:170px;padding-bottom:110px}
+.hin{position:relative;z-index:2;width:100%;padding-top:170px;padding-bottom:110px}
 .hlogo{width:150px;height:150px;border-radius:12px;margin-bottom:30px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .rate{display:inline-flex;align-items:center;gap:12px;font-family:system-ui,sans-serif;font-size:14px;color:#f1e6d8;border:1px solid rgba(255,255,255,.25);padding:8px 14px;margin-bottom:26px;background:rgba(0,0,0,.25);border-radius:40px}
 .rate .st{color:#f2b31f;letter-spacing:2px}
@@ -95,8 +95,8 @@ header.s{background:rgba(244,237,228,.94);backdrop-filter:blur(10px);box-shadow:
 .q p{font-size:18.5px;margin:12px 0 20px;line-height:1.55}
 .q footer{font-size:13.5px;font-weight:700;letter-spacing:.04em;opacity:.6}
 .rev .fuente{color:inherit;opacity:.6}
-.reserva{background:var(--bg3)}
-.rgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}
+.reserva{background:var(--bg3)}.reserva h2{color:#fff}.reserva .sub{color:#e6d9c9}.reserva .eyebrow{color:var(--acc2)}.reserva .eyebrow:before{background:var(--acc2)}
+.rgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:start}.rgrid>*{min-width:0}
 .box{background:#fff;color:#1b1a18;padding:38px;box-shadow:0 30px 60px rgba(0,0,0,.3);border-radius:18px}
 .box h3{font-size:22px;margin-bottom:18px;color:#1b1a18;text-transform:none;letter-spacing:0}
 .prog{display:flex;gap:6px;margin-bottom:22px}.prog i{flex:1;height:3px;background:#e2dccf}.prog i.on{background:var(--acc)}
@@ -135,6 +135,7 @@ footer.f .lema{font-weight:700;letter-spacing:.24em;text-transform:uppercase;fon
 .lb.on{display:flex}.lb img{max-height:90vh;max-width:92vw}
 .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}.rv.on{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero .bg{animation:none;transform:none}}
+header:not(.s) .logo,header:not(.s) .links a{color:#fff}
 @media (max-width:960px){
  body{font-size:17px}section{padding:70px 0}.wrap{padding:0 20px}
  .links,.nav .btn{display:none}.logo{font-size:16px}.logo img{width:40px;height:40px}
@@ -199,7 +200,7 @@ footer.f .lema{font-weight:700;letter-spacing:.24em;text-transform:uppercase;fon
 <section class="rev" id="resenas"><div class="wrap">
 <div class="rtop"><div><p class="eyebrow">Lo que dicen</p><h2>32 reseñas en Google</h2></div>
 <div class="nota5"><span class="n">4.8</span><span><span class="st">★★★★★</span><small>Promedio en Google</small></span></div></div>
-<div class="quotes"><figure class="q rv"><span class="st">★★★★★</span><p>Gran tertulia y corte de cabello realizado por José. Ya no quedan tantos estilistas así en la ciudad. 10/10</p><footer>K. M. · Hace 3 semanas</footer></figure><figure class="q rv"><span class="st">★★★★★</span><p>Increíble servicio, muy amables y el lugar es impecable.</p><footer>P. R. · Hace un año</footer></figure><figure class="q rv"><span class="st">★★★★★</span><p>Súper buena la atención! Muy recomendado.</p><footer>V. B. · Hace un año</footer></figure></div>
+<div class="quotes"><figure class="q rv"><span class="st">★★★★★</span><p>Gran tertulia y corte de cabello realizado por José. Ya no quedan tantos estilistas así en la ciudad. 10/10</p><footer>K. M. · reseña de Google</footer></figure><figure class="q rv"><span class="st">★★★★★</span><p>Increíble servicio, muy amables y el lugar es impecable.</p><footer>P. R. · reseña de Google</footer></figure><figure class="q rv"><span class="st">★★★★★</span><p>Súper buena la atención! Muy recomendado.</p><footer>V. B. · reseña de Google</footer></figure></div>
 <p class="fuente">Reseñas de Google, tal como las escribieron sus clientes.</p>
 </div></section>
 
