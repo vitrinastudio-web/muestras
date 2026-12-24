@@ -131,7 +131,8 @@ body:after{content:"";position:fixed;inset:-50%;pointer-events:none;z-index:90;o
 .chips.fotos button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55;transition:opacity .3s,transform .6s}
 .chips.fotos button span{position:absolute;left:10px;right:10px;bottom:10px;font:600 13px/1.15 "Inter Tight";text-align:left;color:var(--hueso)}
 .chips.fotos button.on{background:#000;border:2px solid var(--laton)}.chips.fotos button.on img{opacity:.9;transform:scale(1.06)}
-.chips.fotos button.on span{color:var(--laton)}
+.chips.fotos button span{z-index:1;text-shadow:0 1px 6px #000,0 0 2px #000}.chips.fotos button.on span{color:#fff}.chips.fotos button:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,rgba(12,10,9,.9),transparent)}.chips.fotos{margin-bottom:22px}
+@media(max-width:820px){.etq{line-height:1.5;letter-spacing:.18em}.b,.c{min-height:230px}.b figcaption,.c figcaption{left:14px;right:14px;bottom:14px}.b figcaption span,.c figcaption span{line-height:1.35}.bento{grid-auto-rows:minmax(46vw,auto)}}
 @media(max-width:520px){.chips.fotos{grid-template-columns:repeat(2,1fr)}.chips.fotos button{aspect-ratio:4/3}}
 .form input,.form select{width:100%;font:500 16px "Inter Tight";padding:14px;border-radius:2px;border:1px solid var(--linea);background:var(--negro);color:var(--hueso);color-scheme:dark}
 .fila2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -214,18 +215,18 @@ footer{padding:50px var(--pad) 100px;display:flex;justify-content:space-between;
 </section>
 
 <section class="sec" id="resenas">
-  <div class="cab rv"><h2 class="disp">5.0 <span class="ser">en Google</span></h2><p>31 reseñas, tal como las escribieron sus clientes.</p></div>
+  <div class="cab rv"><h2 class="disp">5.0 <span class="ser">en Google</span></h2><p>31 reseñas. Estas son tres de ellas.</p></div>
   <div class="res">
-    <div class="r rv"><span class="est">★★★★★</span><p>«Excelente servicio por parte de Manuel, también muy bueno el local, con buena onda.»</p><small>Jorge Arbeláez · Google</small></div>
+    <div class="r rv"><span class="est">★★★★★</span><p>«Excelente servicio por parte de Manuel, también muy bueno el local, con buena onda.»</p><small>Jorge A. · Google</small></div>
     <div class="r rv"><span class="est">★★★★★</span><p>«El lugar súper lindo y tranquilo, la atención muy buena y súper rápida.»</p><small>ec.imp.ventas · Google</small></div>
-    <div class="r rv"><span class="est">★★★★★</span><p>«Muy buen lugar. Atención 10/10. Tienen bebidas, sillón de masajes y Play.»</p><small>Jessica Sotomayor · Google</small></div>
+    <div class="r rv"><span class="est">★★★★★</span><p>«Muy buen lugar. Atención 10/10. Tienen bebidas, sillón de masajes y Play.»</p><small>Jessica S. · Google</small></div>
   </div>
 </section>
 
 <section class="sec reserva" id="reserva" style="padding-top:6vh">
   <div class="rv">
     <div class="etq">Reservas</div>
-    <h2 class="disp" style="font-size:clamp(52px,7vw,112px);margin-top:20px">Agenda tu turno <span class="ser" style="color:var(--laton)">y eleva tu estilo.</span></h2>
+    <h2 class="disp" style="font-size:clamp(52px,7vw,112px);margin-top:20px">Agenda tu turno <span class="ser" style="color:var(--laton)">y juega mientras esperas.</span></h2>
     <p style="opacity:.7;margin-top:22px;max-width:40ch">Elige el servicio, el día y la hora. Se abre WhatsApp con tu cita ya escrita y Classicman te confirma.</p>
   </div>
   <form class="form rv" id="form">
@@ -237,7 +238,7 @@ footer{padding:50px var(--pad) 100px;display:flex;justify-content:space-between;
     </div>
     <label for="nom">Tu nombre</label><input id="nom" placeholder="Nombre" autocomplete="given-name" required>
     <button class="btn" type="submit">Confirmar por WhatsApp</button>
-    <p class="nota2">Lunes a sábado 8:00 – 19:30 · Domingos y feriados 8:30 – 18:00</p>
+    <p class="nota2">Todos los días 8:00 – 20:00 · En feriados, confirma por WhatsApp</p>
   </form>
 </section>
 
@@ -245,7 +246,7 @@ footer{padding:50px var(--pad) 100px;display:flex;justify-content:space-between;
   <div class="cab rv"><h2 class="disp">Dónde <span class="ser">estamos</span></h2><div class="acc"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=Barberia+Classicman+Plaza+Vizcaya+Ciudad+Celeste">Cómo llegar</a><a class="btn borde" href="tel:+593983608419">Llamar</a></div></div>
   <div class="donde">
     <div class="rv"><small>Dirección</small><p>Plaza Vizcaya, local 70 (piso 2)<br>Ciudad Celeste, Samborondón</p></div>
-    <div class="rv"><small>Horario</small><p>Lunes a sábado 8:00 – 19:30<br>Domingos y feriados 8:30 – 18:00</p></div>
+    <div class="rv"><small>Horario</small><p>Todos los días 8:00 – 20:00<br>En feriados, confirma por WhatsApp</p></div>
     <div class="rv"><small>Contacto</small><p><a href="tel:+593983608419">098 360 8419</a><br><a href="https://www.instagram.com/barberia_classicman.ec/">@barberia_classicman.ec</a></p></div>
   </div>
 </section>
@@ -268,9 +269,14 @@ function elegir(t){serv=t;chips.forEach(b=>b.classList.toggle('on',b.dataset.s==
 chips.forEach(b=>b.onclick=()=>elegir(b.dataset.s));
 document.querySelectorAll('.s').forEach(a=>a.addEventListener('click',()=>elegir(a.dataset.s)));
 const dia=document.getElementById('dia'),hora=document.getElementById('hora');
-const hoy=new Date();dia.min=hoy.toISOString().slice(0,10);dia.value=dia.min;
-function horas(){const d=new Date(dia.value+'T12:00');const dom=d.getDay()===0;const [a,b]=dom?[8.5,17.5]:[8,19];hora.innerHTML='';
-  for(let t=a;t<=b;t+=.5){const hh=Math.floor(t),mm=t%1?'30':'00';const o=document.createElement('option');o.textContent=`${hh}:${mm}`;hora.append(o)}}
+// fecha y hora de Guayaquil (UTC-5), sin horas pasadas ni citas en festivo
+const gye=()=>new Date(Date.now()-5*36e5),iso=d=>d.toISOString().slice(0,10),FEST=['12-25','01-01'];
+const libre=()=>{const d=gye();if(d.getUTCHours()+d.getUTCMinutes()/60>=19)d.setUTCDate(d.getUTCDate()+1);while(FEST.includes(iso(d).slice(5)))d.setUTCDate(d.getUTCDate()+1);return iso(d)};
+dia.min=iso(gye());dia.value=libre();
+function horas(){const g=gye(),esHoy=dia.value===iso(g),ya=g.getUTCHours()+g.getUTCMinutes()/60,fest=FEST.includes(dia.value.slice(5));hora.innerHTML='';
+  if(!fest)for(let t=8;t<=19.5;t+=.5){if(esHoy&&t<ya+.5)continue;const o=document.createElement('option');o.textContent=`${Math.floor(t)}:${t%1?'30':'00'}`;hora.append(o)}
+  const no=!hora.options.length;if(no)hora.innerHTML='<option value="">Sin citas</option>';
+  dia.setCustomValidity(fest?'Es feriado: elige otro día o pregunta por WhatsApp.':no?'Ya no quedan horas ese día: elige otro.':'')}
 dia.onchange=horas;horas();
 document.getElementById('form').onsubmit=e=>{e.preventDefault();const n=document.getElementById('nom').value.trim();if(!n)return;
   const f=new Date(dia.value+'T12:00').toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'});
