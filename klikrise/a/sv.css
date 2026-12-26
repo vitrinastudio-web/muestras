@@ -1,0 +1,56 @@
+@font-face{font-family:Rib;src:url(rib.ttf);font-display:block}@font-face{font-family:Bra;src:url(bra.ttf);font-display:block}
+#sv{display:none}
+@media(min-width:701px){
+#sv{display:block;position:fixed;inset:0;z-index:4;visibility:hidden;pointer-events:none;color:#fff;--m:3.6vw}#sv.on{visibility:visible}
+#sv *{box-sizing:border-box;margin:0}:where(#sv) button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;letter-spacing:inherit}#sv button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+#svo{position:absolute;inset:0;background:#07090c;opacity:0}
+#mk{position:absolute;inset:0;clip-path:inset(100% 0 0 0);will-change:clip-path;background:#000}
+#mk>.we,#mk>.vi{position:absolute;overflow:hidden}
+#mk>.vi{inset:0;opacity:0;will-change:transform,opacity;transform-origin:0 0}#mk>.we{transform-origin:0 0}#mk .vi::after{content:"";position:absolute;inset:0 0 auto;height:24vh;background:linear-gradient(#0009,#0000)}#mk .vi video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#mk>.we{left:24vw;top:13.5vh;width:72.4vw;height:80vh;font-size:1vw;visibility:hidden}#mk>.we.a{visibility:visible;pointer-events:auto}
+.we .fo{position:absolute;inset:0}.we .fo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.045);transition:opacity .7s,transform 1.6s cubic-bezier(.16,1,.3,1)}.we .fo img.vv{opacity:1;transform:none}
+/* rotulo pequeño de cada servicio */
+#sl_{position:absolute;left:var(--m);bottom:6.5vh;width:17vw}#sl_ div{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .6s cubic-bezier(.16,1,.3,1)}#sl_ div.vv{opacity:1;transform:none;transition-delay:.12s}
+#sl_ b{display:block;font-weight:600;font-size:clamp(26px,2.3vw,40px);letter-spacing:-.04em;line-height:1}#sl_ p{font-size:clamp(18px,1.3vw,23px);line-height:1.2;letter-spacing:-.015em;margin-top:.7em}
+#sv .nt_{position:absolute;right:var(--m);bottom:6.5vh;font-size:clamp(16px,1.1vw,20px);opacity:0;transition:opacity .3s}
+#sv #sl_ div:nth-child(2){text-shadow:0 0 .8em #000c,0 0 .25em #0009}.mesa #sl_ div:nth-child(2){bottom:19.5vh}
+#mk .vi::before{content:"";position:absolute;z-index:1;inset:0 auto 0 0;width:34vw;background:linear-gradient(90deg,#000000b0,#0000)}
+/* textos del anuncio */
+#ca{position:absolute;inset:0;z-index:2}#ca>*{position:absolute;opacity:0;transition:opacity .16s}#ca>.vv{opacity:1}
+/* piezas */
+#pi{position:absolute;inset:0;font-size:1vw}#pi>*{position:absolute;overflow:hidden;will-change:transform;visibility:hidden}#sv.p #pi>*{visibility:visible}#pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#pi .ms{background:#fff;color:#111;border-radius:1.3em;padding:1em 1.2em 1.1em;font:600 1.45em/1.15 I;letter-spacing:-.025em}#pi .ms small{display:block;font-weight:600;font-size:.72em;color:#5a5f57;margin-bottom:.35em;letter-spacing:-.01em}
+
+#pi .ms{top:12vh;width:var(--mw)}.garza{--mw:17.8em}.garza .ms{left:48.7em}.mesa{--mw:15.45em}.mesa .ms{left:51.03em}#c{z-index:6}.sv #c{max-width:12.5vw!important;line-height:1.2}
+/* ===== GARZA ===== */
+.garza .we,.garza #ca,.garza #pi{font-family:Rib,serif;letter-spacing:-.012em}
+.garza .we .so{position:absolute;inset:0;background:linear-gradient(#0a0b0899,#0000 26%,#0000 48%,#0a0b08d9)}
+.garza .we nav{position:absolute;left:2.2em;right:2.2em;top:1.7em;display:flex;gap:2.4em;align-items:baseline;font-size:1.32em}.garza .we nav b{font-weight:400;font-size:1.9em;letter-spacing:-.03em;margin-right:auto;line-height:.8}
+.garza .we h3{position:absolute;left:.27em;bottom:1.12em;font-weight:400;font-size:7.6em;line-height:.86;letter-spacing:-.045em}
+.garza .we .pi{position:absolute;left:2.4em;right:2.4em;bottom:1.7em;padding-top:1.1em;border-top:1px solid #ffffff80;display:flex;align-items:center;gap:1.9em;font-size:1.32em}
+.garza .we .pi button{opacity:.62;transition:opacity .3s}.garza .we .pi button[aria-pressed=true]{opacity:1;text-decoration:underline;text-underline-offset:.38em;text-decoration-thickness:1px}.garza .we .pi .n{margin-left:auto}.garza .we .pi .r{background:#efe6d6;color:#1d1a14;padding:.72em 1.25em .8em;opacity:1!important}
+.garza #ca .t{left:0;right:0;text-align:center;bottom:6vh;font-size:11vw;line-height:1;letter-spacing:-.05em}#ca::before{content:"";position:absolute;inset:auto 0 0;height:52vh;background:linear-gradient(#0000,#000000b8)}
+.garza #ca .f{left:0;right:0;top:19vh;text-align:center;font-size:19vw;line-height:.8;letter-spacing:-.055em}.garza #ca .s{left:0;right:0;bottom:9vh;text-align:center;font-size:2.2vw}
+.garza .p1{left:46.4vw;top:12vh;width:22.6vw;height:50vh}.garza .p2{left:46.4vw;top:64.5vh;width:22.6vw;height:29vh;background:#d9c7a7;color:#231d13}.garza .p3{left:70.6vw;top:30vh;width:25.8vw;height:63.5vh}
+.garza .p2 p{position:absolute;left:.75em;top:.62em;font-size:2.1em;line-height:1.02;letter-spacing:-.03em}.garza .p2 i{position:absolute;right:.06em;bottom:-.04em;font-style:normal;font-size:15.5em;line-height:.8;letter-spacing:-.07em;background:url(../obra/p12.jpg) 55% 42%/250%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.garza .p3 p{position:absolute;left:.5em;right:.5em;top:.5em;font-size:2.95em;line-height:1;letter-spacing:-.035em}.garza .p3 span{position:absolute;left:1.3em;bottom:1.1em;font-size:1.35em}.garza .p3::after{content:"";position:absolute;inset:0;background:linear-gradient(#07101ed0,#0000 55%)}.garza .p3 p,.garza .p3 span{z-index:1}
+.garza .p3 img{object-position:58% 50%}
+/* ===== MESA LARGA ===== */
+.mesa .we,.mesa #ca,.mesa #pi{font-family:Bra,sans-serif;letter-spacing:-.045em;text-transform:none}
+.mesa .we{background:#d8381b}.mesa .we .fo{left:35%}.mesa .we .pa{position:absolute;left:0;top:0;bottom:0;width:35%;background:#d8381b;color:#fff3df}
+.mesa .we .pa b{position:absolute;left:.62em;top:.62em;font-size:2.6em;line-height:.84}.mesa .we .pl{position:absolute;left:1.62em;top:9.2em;display:grid;gap:.16em;justify-items:start}.mesa .we .pl button{font-size:3.15em;line-height:1;color:#7d1605;transition:color .25s,transform .5s cubic-bezier(.16,1,.3,1);letter-spacing:-.055em}.mesa .we .pl button[aria-pressed=true]{color:#fff3df;transform:translateX(.12em)}
+.mesa .we .de{position:absolute;right:1.4em;font-size:1.3em;line-height:1.2;letter-spacing:-.03em;left:1.3em;top:15.9em}
+.mesa .we .re{position:absolute;left:1.62em;right:1.62em;bottom:1.7em;display:flex;gap:.6em;align-items:stretch}.mesa .we .re>*{font-size:1.32em}.mesa .we .re .q{display:flex;align-items:center;gap:.65em;border:2px solid #fff3df;padding:.55em .7em;white-space:nowrap}.mesa .we .re .r{background:#fff3df;color:#a3200a;padding:.7em 1.1em;flex:1;white-space:nowrap}
+.mesa #ca .t{left:3.6vw;bottom:9vh;font-size:6.3vw;line-height:.92}.mesa #ca .g{left:0;right:0;text-align:center;bottom:3vh;font-size:14.6vw;line-height:.9;letter-spacing:-.07em;color:#fff3df}
+.mesa #ca .f{left:0;right:0;text-align:center;top:19vh;font-size:12.6vw;line-height:.86;letter-spacing:-.07em;color:#fff3df}.mesa #ca .s{left:0;right:0;bottom:7vh;text-align:center;font-size:2vw}
+.mesa .p1{left:46.4vw;top:12vh;width:26vw;height:52vh;background:#d8381b;color:#fff3df}.mesa .p1 p{position:absolute;left:.12em;top:.2em;font-size:5.1em;line-height:.86;letter-spacing:-.07em}.mesa #pi .p1 img{inset:auto;left:-5%;top:auto;bottom:-6%;width:128%;height:auto;object-fit:contain;max-width:none}
+.mesa .p2{left:74vw;top:30vh;width:22.4vw;height:34vh}.mesa .p2 p{position:absolute;left:.3em;bottom:.24em;font-size:3.2em;line-height:.9;z-index:1}.mesa .p2::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#1a0703d9)}
+.mesa .p3{left:46.4vw;top:66.5vh;width:50vw;height:27vh}.mesa .p3 p{position:absolute;left:.3em;bottom:.24em;font-size:5.4em;line-height:.86;z-index:1;color:#fff3df}.mesa .p3::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1a0703d9,#0000 70%)}
+/* v33: el comercial es la pieza grande; las demás salen de detrás */
+#sv #pi .ms{left:36.9vw;top:auto;bottom:9.6vh;width:13.2em;z-index:3}
+#sv #pi .p1{left:58.1vw;top:12vh;width:22.6vw;height:50vh}
+.garza #pi .p3,.mesa #pi .p2{left:81.8vw;top:12vh;width:14.6vw;height:50vh}
+.garza #pi .p2,.mesa #pi .p3{left:58.1vw;top:64vh;width:38.3vw;height:29.5vh}
+.garza #pi .p3 p{font-size:2.15em}.garza #pi .p2 p{font-size:2.9em}.garza #pi .p3 span{left:1em}
+.mesa #pi .p1 p{font-size:4.9em}.mesa #pi .p2 p{font-size:2.45em}.mesa #pi .p3 p{font-size:4.6em}
+}

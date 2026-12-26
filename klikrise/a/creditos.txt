@@ -1,0 +1,2 @@
+Tipografias con licencia SIL Open Font License 1.1: Instrument Sans, League Gothic, Noto Serif Display, Archivo.
+three.js: licencia MIT.
