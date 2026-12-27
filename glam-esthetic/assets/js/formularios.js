@@ -93,8 +93,8 @@
     let vista = new Date(hoy()); vista.setDate(1);
     let ini = null, fin = null, hora = null;
 
-    const ocupado = (d) => modo === 'estancia' ? ruido(iso(d) + 'n') > .78 : ruido(iso(d)) > .86;
-    const pocas = (d) => !ocupado(d) && ruido(iso(d) + 'p') > .62;
+    const ocupado = (d) => modo === 'estancia' ? ruido(iso(d) + 'n') > .78 : false; // en citas no se inventa ocupación
+    const pocas = (d) => modo === 'estancia' && !ocupado(d) && ruido(iso(d) + 'p') > .62;
     const dows = [...Array(7)].map((_, i) => new Date(2024, 0, i + 1).toLocaleDateString(L, { weekday: 'short' }).slice(0, 2));
 
     function pintar() {
@@ -115,7 +115,7 @@
         <span class="cal__nav"><button type="button" data-mes="-1" aria-label="${T('Mes anterior', 'Previous month')}">&larr;</button>
         <button type="button" data-mes="1" aria-label="${T('Mes siguiente', 'Next month')}">&rarr;</button></span></div>
         <div class="cal__rejilla">${celdas}</div>
-        <div class="cal__leyenda"><span><i></i>${modo === 'cita' ? T('Últimos huecos', 'Few slots left') : T('Últimas habitaciones', 'Last rooms')}</span><span>${T('Tachado: no disponible', 'Struck: unavailable')}</span></div>`;
+        <div class="cal__leyenda">${modo === 'cita' ? `<span>${T('Calendario de ejemplo: los horarios reales los confirma el equipo', 'Sample calendar: the team confirms actual times')}</span>` : `<span><i></i>${T('Últimas habitaciones', 'Last rooms')}</span><span>${T('Tachado: no disponible', 'Struck: unavailable')}</span>`}</div>`;
       const ahora = new Date(hoy()); ahora.setDate(1);
       raiz.querySelector('[data-mes="-1"]').disabled = +vista <= +ahora;
     }
@@ -124,7 +124,7 @@
       if (!cajaHoras) return;
       if (!ini) { cajaHoras.innerHTML = `<p class="suave">${T('Elige primero un día.', 'Pick a day first.')}</p>`; return; }
       cajaHoras.innerHTML = horas.map((h) => {
-        const lleno = ruido(iso(ini) + h) > .7;
+        const lleno = modo === 'estancia' && ruido(iso(ini) + h) > .7;
         return `<button type="button" data-h="${h}" ${lleno ? 'disabled' : ''} aria-pressed="${h === hora}">${h}</button>`;
       }).join('');
     }
