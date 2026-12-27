@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0b0d">
+<title>Barbershop Venezuela · Barbería en Los Álamos, Guayaquil</title>
+<meta name="description" content="Barbershop Venezuela, barbería en Los Álamos III, Guayaquil. Más que un corte, un estilo único. Abierto todos los días.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%226%22 fill=%22%230b0b0d%22/%3E%3Cpath d=%22M12 4h8v24h-8z%22 fill=%22%23fff%22/%3E%3Cpath d=%22M12 8l8-4v4l-8 4zM12 16l8-4v4l-8 4zM12 24l8-4v4l-8 4z%22 fill=%22%23e3242b%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/logo-neon.jpg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="muestra">Muestra · no oficial</div>
+
+<!-- poste de barbero: avance del scroll -->
+<div class="poste-avance" aria-hidden="true"><i></i></div>
+
+<header class="cab">
+  <a class="marca" href="#inicio" aria-label="Barbershop Venezuela, inicio">
+    <img src="assets/logo.jpg" alt="" width="480" height="520">
+    <span>Barbershop<br><b>Venezuela</b></span>
+  </a>
+  <nav class="cab__nav" aria-label="Secciones">
+    <a href="#trabajo">El trabajo</a>
+    <a href="#local">El local</a>
+    <a href="#tienda">Tienda</a>
+    <a href="#visita">Visítanos</a>
+  </nav>
+  <a class="btn btn--rojo cab__cta" href="#turno">Arma tu turno</a>
+</header>
+
+<main id="inicio">
+  <!-- PORTADA -->
+  <section class="portada" aria-label="Portada">
+    <div class="portada__foto" aria-hidden="true">
+      <img src="assets/logo-neon.jpg" alt="" width="1080" height="1180">
+    </div>
+    <svg class="portada__neon" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path d="M40 60 L260 60 L150 180 Z"/>
+      <path d="M330 30 L560 30 L445 150 Z"/>
+      <path d="M200 250 L420 250 L310 370 Z"/>
+    </svg>
+    <div class="portada__texto">
+      <p class="eti"><span class="bandera" aria-hidden="true"><i></i><i></i><i></i></span>Barbería · Los Álamos, Guayaquil</p>
+      <h1 class="titulo"><span class="linea">Más que</span> <span class="linea">un corte,</span> <span class="linea linea--color">un estilo único.</span></h1>
+      <p class="estado" data-estado><span class="punto" aria-hidden="true"></span><span data-estado-txt>Abierto todos los días</span></p>
+      <div class="acciones acciones--portada">
+        <a class="btn btn--rojo" href="#turno">Arma tu turno</a>
+        <a class="btn btn--linea" href="tel:+593979037035">Llamar</a>
+      </div>
+      <p class="nota"><span aria-hidden="true">★</span> 4,9 de 5 · 26 reseñas en Google</p>
+    </div>
+    <figure class="portada__poste">
+      <video src="assets/poste.mp4" poster="assets/poste.jpg" autoplay muted loop playsinline preload="metadata" aria-label="El poste de barbero girando en la entrada del local"></video>
+    </figure>
+    <a class="portada__baja" href="#turno" aria-label="Bajar a armar tu turno"><span></span></a>
+  </section>
+
+  <!-- CINTA -->
+  <div class="cinta" aria-hidden="true">
+    <div class="cinta__pista">
+      <span>Corte</span><span>Barba</span><span>Afeitado</span><span>Tinte</span><span>Billar</span><span>Gorras</span><span>Zapatillas</span>
+      <span>Corte</span><span>Barba</span><span>Afeitado</span><span>Tinte</span><span>Billar</span><span>Gorras</span><span>Zapatillas</span>
+    </div>
+  </div>
+
+  <!-- ARMA TU TURNO -->
+  <section class="turno" id="turno" aria-labelledby="turno-t">
+    <div class="turno__cab">
+      <h2 id="turno-t" class="h2">¿Qué te hacemos, pana?</h2>
+      <p class="lead">Marca el servicio y el día. El mensaje para pedir turno se escribe solo y lo mandas por su Instagram.</p>
+    </div>
+    <div class="turno__panel">
+      <fieldset class="grupo">
+        <legend><b>1</b> ¿Qué te hacemos?</legend>
+        <div class="chips" data-grupo="servicio">
+          <button type="button" class="chip" data-valor="un corte" aria-pressed="false">Corte</button>
+          <button type="button" class="chip" data-valor="corte y barba" aria-pressed="false">Corte + barba</button>
+          <button type="button" class="chip" data-valor="arreglo de barba o afeitado" aria-pressed="false">Barba / afeitado</button>
+          <button type="button" class="chip" data-valor="un tinte" aria-pressed="false">Tinte</button>
+        </div>
+      </fieldset>
+      <fieldset class="grupo">
+        <legend><b>2</b> ¿Cuándo?</legend>
+        <div class="chips" data-grupo="cuando">
+          <button type="button" class="chip" data-valor="hoy" aria-pressed="false" data-hoy>Hoy</button>
+          <button type="button" class="chip" data-valor="mañana" aria-pressed="false">Mañana</button>
+          <button type="button" class="chip" data-valor="este fin de semana" aria-pressed="false">Fin de semana</button>
+        </div>
+      </fieldset>
+      <div class="mensaje" aria-live="polite">
+        <p class="mensaje__eti">Tu mensaje</p>
+        <p class="mensaje__txt" data-mensaje>Hola, Barbershop Venezuela. Quisiera un turno para…</p>
+      </div>
+      <div class="acciones acciones--turno">
+        <a class="btn btn--rojo btn--ancho" data-enviar href="https://ig.me/m/barbershop.vnzla" target="_blank" rel="noopener">Enviar por Instagram</a>
+        <a class="btn btn--linea btn--ancho" href="tel:+593979037035">Llamar · 097 903 7035</a>
+      </div>
+      <p class="aviso" data-aviso></p>
+    </div>
+  </section>
+
+  <!-- EL TRABAJO -->
+  <section class="trabajo" id="trabajo" aria-labelledby="trab-t">
+    <figure class="trabajo__video">
+      <video data-perezoso src="assets/corte.mp4" poster="assets/corte.jpg" muted loop playsinline preload="none" aria-label="Un degradado terminado, visto de espaldas"></video>
+      <figcaption>Un degradado de la casa</figcaption>
+    </figure>
+    <div class="trabajo__lista">
+      <h2 id="trab-t" class="h2">Del corte<br>al tinte.</h2>
+      <div class="silla" data-silla>
+        <div class="silla__menu" role="tablist" aria-label="Servicios">
+          <button type="button" class="silla__op" role="tab" id="op-corte" aria-selected="true" aria-controls="sv-corte" data-sv="un corte" data-nombre="corte">Corte</button>
+          <button type="button" class="silla__op" role="tab" id="op-barba" aria-selected="false" aria-controls="sv-barba" data-sv="arreglo de barba o afeitado" data-nombre="barba">Barba</button>
+          <button type="button" class="silla__op" role="tab" id="op-tinte" aria-selected="false" aria-controls="sv-tinte" data-sv="un tinte" data-nombre="tinte">Tinte</button>
+          <span class="silla__poste" aria-hidden="true"></span>
+        </div>
+        <div class="silla__panel" role="tabpanel" id="sv-corte" aria-labelledby="op-corte">
+          <p class="silla__txt">El degradado del vídeo es de la casa: bajo, limpio y hecho a tu medida.</p>
+        </div>
+        <div class="silla__panel" role="tabpanel" id="sv-barba" aria-labelledby="op-barba" hidden>
+          <p class="silla__txt">Arreglo de barba y afeitado en la misma silla.</p>
+          <blockquote class="cita-mini">«Me afeito con el pana Jean.»<cite>Elvis H. · Google</cite></blockquote>
+        </div>
+        <div class="silla__panel" role="tabpanel" id="sv-tinte" aria-labelledby="op-tinte" hidden>
+          <p class="silla__txt">También te tiñen el cabello, sin salir de la barbería.</p>
+          <blockquote class="cita-mini">«El lugar que te hacen de cortes hasta teñir tu cabello es excelente.»<cite>Gloriana S. · Google</cite></blockquote>
+        </div>
+        <a class="btn btn--rojo silla__pedir" href="#turno" data-pedir><span>Pedir turno de <span data-pedir-txt>corte</span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EL LOCAL -->
+  <section class="local" id="local" aria-labelledby="local-t">
+    <div class="local__cab">
+      <h2 id="local-t" class="h2">Como en casa,<br>pero con billar.</h2>
+    </div>
+    <div class="bento">
+      <figure class="bento__billar">
+        <video data-perezoso src="assets/billar.mp4" poster="assets/billar.jpg" muted loop playsinline preload="none" aria-label="La mesa de billar roja del local"></video>
+        <figcaption><b>Mesa de billar</b> para la espera.</figcaption>
+      </figure>
+      <figure class="bento__fachada">
+        <img src="assets/fachada.jpg" alt="Fachada de Barbershop Venezuela con el poste de barbero en la entrada" width="619" height="820" loading="lazy">
+        <figcaption><b>Los Álamos III</b>, diagonal al Tía.</figcaption>
+      </figure>
+      <div class="bento__dato">
+        <p class="bento__num">7/7</p>
+        <p>Abren todos los días, también domingo.<br><span>Entrada accesible en silla de ruedas.</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESEÑAS -->
+  <section class="resenas" aria-labelledby="res-t">
+    <div class="resenas__nota">
+      <p class="resenas__num" id="res-t">4,9</p>
+      <p class="resenas__estrellas" aria-hidden="true">★★★★★</p>
+      <p>26 reseñas en Google</p>
+    </div>
+    <div class="resenas__pista">
+      <blockquote class="resena resena--grande">«Los mejores cortes y estilos los tiran esos panas.»<cite>Elvis H. · Google</cite></blockquote>
+      <blockquote class="resena">«Excelente atención al público, local muy agradable, personal sumamente profesional y los precios son muy accesibles. 100% recomendado.»<cite>Javier A. · Google</cite></blockquote>
+      <blockquote class="resena">«Muy buen servicio. Como en casa, totalmente recomendado.»<cite>Mauricio F. · Google</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- TIENDA -->
+  <section class="tienda" id="tienda" aria-labelledby="tienda-t">
+    <div class="tienda__fondo" aria-hidden="true">
+      <span>Gorras</span><span>Zapatillas</span><span>Ropa</span>
+    </div>
+    <div class="tienda__caja">
+      <h2 id="tienda-t" class="h2">Sal con el corte<br>y con el outfit.</h2>
+      <p class="lead">Gorras y zapatillas a la venta en el mismo local, y ropa y calzado en su tienda de Instagram.</p>
+      <a class="btn btn--amarillo" href="https://www.instagram.com/barbershopvenezuelasport/" target="_blank" rel="noopener">Ver la tienda · @barbershopvenezuelasport</a>
+    </div>
+  </section>
+
+  <!-- VISITA -->
+  <section class="visita" id="visita" aria-labelledby="vis-t">
+    <figure class="visita__mural" aria-hidden="true"><img src="assets/logo-neon.jpg" alt="" width="1080" height="1180" loading="lazy"></figure>
+    <h2 id="vis-t" class="h2">Diagonal<br>al Tía.</h2>
+    <div class="visita__rejilla">
+      <div class="dato">
+        <p class="dato__eti">Dónde</p>
+        <p class="dato__txt">Urb. Los Álamos III, Mz. 25, solar 3<br>diagonal al Tía · Guayaquil</p>
+        <a class="enlace" href="https://www.google.com/maps/search/?api=1&amp;query=V39R%2B2Q%20Guayaquil" target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="dato">
+        <p class="dato__eti">Horario</p>
+        <ul class="horario" data-horario>
+          <li data-dias="1,2,3,4,5,6"><span>Lunes a sábado</span><span>9:00 – 21:00</span></li>
+          <li data-dias="0"><span>Domingo</span><span>10:00 – 20:00</span></li>
+        </ul>
+      </div>
+      <div class="dato">
+        <p class="dato__eti">Turnos</p>
+        <p class="dato__txt"><a class="enlace" href="tel:+593979037035">097 903 7035</a><br><a class="enlace" href="https://ig.me/m/barbershop.vnzla" target="_blank" rel="noopener">@barbershop.vnzla</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <img src="assets/logo.jpg" alt="" width="480" height="520">
+  <p>Barbershop Venezuela · Más que un corte, un estilo único · Guayaquil</p>
+  <p class="pie__muestra">Muestra no oficial preparada para Barbershop Venezuela.</p>
+</footer>
+
+<nav class="barra" aria-label="Acciones rápidas">
+  <a href="tel:+593979037035">Llamar</a>
+  <a class="barra__cta" href="#turno">Arma tu turno</a>
+</nav>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
