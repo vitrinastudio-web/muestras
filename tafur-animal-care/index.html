@@ -188,9 +188,9 @@ body.tafur{--paper:#f7f7f7;--ink:#1a1a1a}
 <img src="img/g2.jpg" alt="">
 <div class="hin">
 <p class="kick"><span class="stars">★★★★★</span> 4.7 · 349 reseñas en Google</p>
-<p class="reloj"><span class="dot"></span>Abierto ahora · <b id="hora">--:--</b></p><h1>Clínica veterinaria abierta las 24 horas</h1>
+<p class="reloj"><span class="dot"></span><span id="est">Abierto ahora</span> · <b id="hora">--:--</b></p><h1>Clínica veterinaria abierta las 24 horas</h1>
 <p class="lead">Veterinarios especializados y equipos para hacer los exámenes en la propia clínica. A cualquier hora, porque las urgencias no avisan.</p>
-<svg class="latido" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34h210l14-22 18 44 16-50 14 28h328"/></svg><script>(function(){function t(){var e=document.getElementById("hora");if(e)e.textContent=new Date().toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit",timeZone:"America/Guayaquil"})}t();setInterval(t,15000)})()</script>
+<svg class="latido" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34h210l14-22 18 44 16-50 14 28h328"/></svg><script>(function(){function t(){var e=document.getElementById("hora");if(e)e.textContent=new Date().toLocaleTimeString("es-EC",{hour:"2-digit",minute:"2-digit",timeZone:"America/Guayaquil"});var f=new Date().toLocaleDateString("en-CA",{timeZone:"America/Guayaquil"}).slice(5),s=document.getElementById("est");if(s&&(f=="01-01"||f=="12-25"))s.parentNode.innerHTML='<span class="dot"></span>Hoy es festivo, confirma antes de venir'}t();setInterval(t,15000)})()</script>
 <div class="ctas"><a class="btn p" href="#cotizar">Pedir cita</a><a class="btn o" href="tel:042834988">Llamar 04 283 4988</a></div>
 </div>
 
